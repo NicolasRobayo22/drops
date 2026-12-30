@@ -1,0 +1,133 @@
+"""Riftbound drop watcher. Sends phone alerts through ntfy. Standard library only."""
+import json, os, re, sys, time, datetime as dt, urllib.request
+
+SITEMAP = "https://merch.riotgames.com/sitemap.xml"
+NEWS = "https://playriftbound.com/en-us/news/announcements/"
+STATE = "state.json"
+# Announced sign-up windows (UTC). Add new ones as Riot announces them.
+WINDOWS = [("Legacy display drawing (NA/Europe)", "2027-01-06T17:00", "2027-01-08T17:00",
+            NEWS + "january-merch-store-update")]
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal drop alert)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+def notify(title, body, url, priority="high"):
+    req = urllib.request.Request("https://ntfy.sh/" + os.environ["NTFY_TOPIC"], data=body.encode(),
+                                 headers={"Title": title, "Click": url, "Priority": priority})
+    urllib.request.urlopen(req, timeout=30).close()
+
+EVENTS = []  # alerts sent this run, shown in the app
+
+def alert(title, body, url, priority="high"):
+    notify(title, body, url, priority)
+    at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    EVENTS.append({"title": title, "body": body, "url": url, "at": at})
+
+def product_urls(url=SITEMAP, depth=0):
+    found = set()
+    for loc in re.findall(r"<loc>\s*(.*?)\s*</loc>", fetch(url)):
+        if loc.endswith(".xml") and depth < 2:
+            found |= product_urls(loc, depth + 1)
+        elif "/en-us/product/" in loc and "riftbound" in loc.lower():
+            found.add(loc)
+    return found
+
+def news_urls():
+    html = fetch(NEWS)
+    slugs = re.findall(r"/en-us/news/announcements/([a-z0-9][a-z0-9-]+)", html)
+    return {NEWS + s for s in slugs}
+
+def stock(html):
+    """'in', 'out' or 'unknown'. Structured data first, page wording second."""
+    tags = re.findall(r'"availability"\s*:\s*"[^"]*?(InStock|PreOrder|OutOfStock|SoldOut)"', html)
+    if tags:
+        return "in" if {"InStock", "PreOrder"} & set(tags) else "out"
+    text = html.lower()
+    if "out of stock" in text or "sold out" in text:
+        return "out"
+    return "in" if "add to cart" in text else "unknown"
+
+def name(url):
+    return url.rstrip("/").split("/")[-1].replace("-", " ").title()
+
+def main():
+    EVENTS.clear()
+    try:
+        with open(STATE) as f:
+            state = json.load(f)
+    except FileNotFoundError:
+        state = {}
+    first = not state
+    now = dt.datetime.now(dt.timezone.utc)
+    problems = []
+
+    try:
+        urls = news_urls()
+        if not urls:
+            raise ValueError("no articles found")
+        if "news" in state:
+            for u in sorted(urls - set(state["news"])):
+                alert("New Riftbound announcement", name(u), u)
+        state["news"] = sorted(urls | set(state.get("news", [])))
+    except (OSError, ValueError) as e:
+        problems.append(f"Riot news: {e}")
+
+    try:
+        urls = product_urls()
+        if not urls:
+            raise ValueError("no products found")
+        known = state.get("products")
+        products = dict(known or {})
+        unknown = 0
+        for u in sorted(urls):
+            try:
+                s = stock(fetch(u))
+            except OSError:
+                s = "unknown"
+            unknown += s == "unknown"
+            old = products.get(u)
+            if known is not None and old is None:
+                alert("New on Riot store", f"{name(u)} (stock: {s})", u, "urgent")
+            elif s == "in" and old in ("out", "unknown"):
+                alert("IN STOCK at Riot", name(u), u, "urgent")
+            # A failed read must not erase the last real status
+            products[u] = old if s == "unknown" and old else s
+            time.sleep(1)
+        state["products"] = products
+        if unknown > len(urls) / 2:
+            problems.append(f"Riot store: stock unreadable on {unknown} of {len(urls)} pages")
+    except (OSError, ValueError) as e:
+        problems.append(f"Riot store: {e}")
+
+    sent = state.setdefault("reminded", [])
+    for label, start, end, url in WINDOWS:
+        a, b = (dt.datetime.fromisoformat(x).replace(tzinfo=dt.timezone.utc) for x in (start, end))
+        for key, due, msg in (("soon", a - dt.timedelta(days=1), "Opens within 24 hours"),
+                              ("open", a, "Sign-up is OPEN"),
+                              ("last", b - dt.timedelta(hours=6), "Closes within 6 hours")):
+            tag = f"{label}:{key}"
+            if due <= now < (a if key == "soon" else b) and tag not in sent:
+                alert(msg, label, url, "urgent")
+                sent.append(tag)
+
+    today = now.date().isoformat()
+    if problems and state.get("warned") != today:
+        notify("Watcher problem", "\n".join(problems), NEWS)
+        state["warned"] = today
+    week = "%d-%d" % now.isocalendar()[:2]
+    if first or state.get("week") != week:
+        count = len(state.get("products", {}))
+        notify("Watcher is running", f"Tracking {count} Riot products. Problems: {len(problems)}",
+               NEWS, "default")
+        state["week"] = week
+
+    state["events"] = (EVENTS[::-1] + state.get("events", []))[:30]
+    state.update(checked=now.isoformat(timespec="seconds"), problems=problems, windows=WINDOWS)
+    with open(STATE, "w") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+    print("\n".join(problems) or "OK", file=sys.stderr)
+
+if __name__ == "__main__":
+    main()
