@@ -1,6 +1,7 @@
 {
- "checked": "2026-12-30T23:43:28+00:00",
+ "checked": "2026-12-30T23:49:52+00:00",
  "events": [],
+ "listing": true,
  "news": [
   "https://playriftbound.com/en-us/news/announcements/2026-creator-activations",
   "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images",
@@ -86,12 +87,43 @@
   "https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks",
   "https://playriftbound.com/en-us/news/announcements/what-to-expect-during-preview-season"
  ],
- "problems": [
-  "Riot store: no products found"
- ],
+ "problems": [],
+ "products": {
+  "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-kda-couture-collection/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-lunar-revel-bundle-2026/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-booster-display/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-jinx/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-leesin/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-viktor/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-radiance-booster-display/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-radiance-evelynn-seraphine-showdown/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-booster-display/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-champion-deck-fiora/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-champion-deck-rumble/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-t1-2025-worlds-player-bundle/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-t1-2025-worlds-signature-edition/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-booster-display/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vex/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vi/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-playmat/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-sleeves/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-playmat/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-sleeves/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-playmat/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-sleeves/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vault/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-playmat/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-sleeves/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-booster-display/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-zed-shen-showdown/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-worlds-2026-edition/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-worlds-bundle-2025/": "out"
+ },
  "reminded": [],
  "warned": "2026-12-30",
- "week": "2026-53",
+ "week": "v2-2026-53",
  "windows": [
   [
    "Legacy display drawing (NA/Europe)",
