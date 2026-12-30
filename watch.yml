@@ -1,0 +1,21 @@
+name: riftbound-watch
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 monitor.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - run: |
+          git add state.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=watcher -c user.email=watcher@users.noreply.github.com commit -m state
+          git push

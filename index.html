@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0E1320">
+<title>Drop alerts</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0;background:#0E1320;color:#F2F4F8;font-family:system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 100px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0 0 8px;font-size:30px} h2{margin:0;font-size:18px} p{margin:0;color:#A9B3C7;font-size:14px;line-height:1.5}
+.card{background:#1A2235;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+.tag{color:#E8B84A;font-size:12px;font-weight:700;letter-spacing:.08em}
+.btn,input{min-height:48px;border-radius:12px;font:700 16px system-ui;box-sizing:border-box;padding:0 14px}
+.btn{background:#E8B84A;color:#14100A;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+input{background:#0E1320;color:#F2F4F8;border:1px solid #55617A}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0E1320;border-top:1px solid #2A344A;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;height:52px;background:none;border:0;color:#A9B3C7;font:700 14px system-ui}
+nav button[aria-current]{color:#E8B84A}
+</style></head><body>
+<main id="app"></main>
+<nav><button data-v="alerts">Alerts</button><button data-v="calendar">Calendar</button><button data-v="sources">Sources</button></nav>
+<script>
+const app=document.getElementById('app');
+let data=null,error='',view='alerts';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safe=u=>/^https:\/\//.test(u)?esc(u):'#';
+const when=d=>new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const utc=s=>new Date(s+'Z');
+const card=(tag,title,text,url)=>`<${url?'a href="'+safe(url)+'"':'div'} class="card">${tag?'<span class="tag">'+esc(tag)+'</span>':''}<h2>${esc(title)}</h2><p>${esc(text)}</p></${url?'a':'div'}>`;
+function windows(){return (data?.windows||[["Legacy display drawing (NA/Europe)","2027-01-06T17:00","2027-01-08T17:00","https://playriftbound.com/en-us/news/announcements/january-merch-store-update"]]).filter(w=>utc(w[2])>new Date())}
+function status(){
+  if(!data) return card('NOT CONNECTED','No watcher data yet',error||'Loading…');
+  const mins=Math.round((Date.now()-new Date(data.checked))/60000);
+  if(mins>60) return card('CHECK YOUR WATCHER','Data is old',`Last check ${when(data.checked)}`);
+  if(data.problems.length) return card('PROBLEM','Some checks failed',data.problems.join('; '));
+  return card('WATCHING',`${Object.keys(data.products||{}).length} Riot products`,`Last check ${when(data.checked)}`);
+}
+function ics(i){
+  const w=windows()[i],f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//drop-alerts//EN','BEGIN:VEVENT','UID:drop-'+f(utc(w[1])),'DTSTAMP:'+f(new Date()),
+  'DTSTART:'+f(utc(w[1])),'DTEND:'+f(new Date(+utc(w[1])+18e5)),'SUMMARY:Sign-up opens: '+w[0],'URL:'+w[3],
+  'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Riftbound drop','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(t);
+}
+function topic(){try{return localStorage.getItem('topic')||''}catch{return ''}}
+async function test(){
+  const t=document.getElementById('topic').value.trim(),out=document.getElementById('out');
+  if(!/^[\w-]{1,64}$/.test(t)){out.textContent='Enter your ntfy topic name (letters, numbers, - or _).';return}
+  try{localStorage.setItem('topic',t)}catch{}
+  try{const r=await fetch('https://ntfy.sh/'+t,{method:'POST',body:'Test from your drop alerts app'});
+    out.textContent=r.ok?'Sent. Check your phone for it.':'Failed: '+r.status}
+  catch{out.textContent='Could not reach ntfy.'}
+}
+function render(){
+  let h='';
+  if(view==='alerts'){
+    const w=windows()[0];
+    h='<h1>Drop alerts</h1>'+status()+(w?card(utc(w[1])>new Date()?'NEXT DROP':'OPEN NOW',w[0],'Opens '+when(utc(w[1])),w[3]):'')
+      +((data?.events||[]).map(e=>card(when(e.at),e.title,e.body,e.url)).join('')||'<p>No alerts yet. New ones will show here.</p>');
+  }else if(view==='calendar'){
+    h='<h1>Calendar</h1>'+(windows().map((w,i)=>card('SIGN-UP WINDOW',w[0],`${when(utc(w[1]))} to ${when(utc(w[2]))}`,w[3])
+      +`<a class="btn" download="riftbound-drop.ics" href="${ics(i)}">Add to my calendar</a>`).join('')||'<p>No announced windows.</p>');
+  }else{
+    h='<h1>Sources</h1>'+status()+card('WATCHED','Riot Merch Store','New products and restocks','https://merch.riotgames.com')
+      +card('WATCHED','Riftbound news','New announcements','https://playriftbound.com/en-us/news/announcements/')
+      +card('NOT WATCHED HERE','Amazon, Walmart, Target, Best Buy','Set alerts on Restock Buddy','https://restockbuddy.app/brands/riftbound')
+      +`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
+  }
+  app.innerHTML=h;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+async function load(){
+  const owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
+  const url=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${owner}/${repo}/main/state.json`:'state.json';
+  try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.checked)throw 0;data=d;error=''}
+  catch{error='Run the watcher once, then reopen this app.'}
+  if(!(view==='sources'&&document.activeElement?.id==='topic'))render();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+render();load();
+document.addEventListener('visibilitychange',()=>document.hidden||load());
+</script></body></html>
