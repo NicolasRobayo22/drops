@@ -25,13 +25,29 @@ def alert(title, body, url, priority="high"):
     at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     EVENTS.append({"title": title, "body": body, "url": url, "at": at})
 
-def product_urls(url=SITEMAP, depth=0):
-    found = set()
-    for loc in re.findall(r"<loc>\s*(.*?)\s*</loc>", fetch(url)):
-        if loc.endswith(".xml") and depth < 2:
-            found |= product_urls(loc, depth + 1)
-        elif "/en-us/product/" in loc and "riftbound" in loc.lower():
-            found.add(loc)
+STORE = "https://merch.riotgames.com/en-us/"
+# Known product pages, so tracking works even if discovery finds nothing
+SEEDS = {STORE + "product/riftbound-" + s + "/" for s in (
+    "radiance-booster-display", "vendetta-booster-display", "spiritforged-booster-display",
+    "unleashed-vi-playmat", "proving-grounds", "vendetta-zed-shen-showdown")}
+LINK = re.compile(r"product(?:/|\\/|\\u002F)(riftbound-[a-z0-9-]+)", re.I)
+
+def discover():
+    """Product pages listed by the store's sitemap or listing pages."""
+    found, todo, seen = set(), [SITEMAP, STORE + "category/riftbound/", STORE + "shop-all/?sort=dateDesc"], set()
+    while todo and len(seen) < 25:
+        url = todo.pop(0)
+        seen.add(url)
+        try:
+            text = fetch(url)
+        except (OSError, ValueError) as e:
+            print("read failed:", url, e)
+            continue
+        found |= {STORE + "product/" + slug.lower() + "/" for slug in LINK.findall(text)}
+        locs = [x.replace("&amp;", "&") for x in re.findall(r"<loc>\s*(.*?)\s*</loc>", text)]
+        more = [x for x in locs if ("sitemap" in x or ".xml" in x) and x not in seen]
+        todo = more + todo
+        print(f"looked at {url}: {len(text)} characters, {len(locs)} entries, sample {locs[:3]}")
     return found
 
 def news_urls():
@@ -75,9 +91,12 @@ def main():
         problems.append(f"Riot news: {e}")
 
     try:
-        urls = product_urls()
-        if not urls:
-            raise ValueError("no products found")
+        listed = discover()
+        had_listing = state.get("listing", False)
+        if not listed:
+            problems.append("Riot store: cannot find new products, only checking known ones")
+        state["listing"] = had_listing or bool(listed)
+        urls = SEEDS | listed | set(state.get("products", {}))
         known = state.get("products")
         products = dict(known or {})
         unknown = 0
@@ -87,8 +106,9 @@ def main():
             except OSError:
                 s = "unknown"
             unknown += s == "unknown"
+            print(s, u)
             old = products.get(u)
-            if known is not None and old is None:
+            if had_listing and old is None:
                 alert("New on Riot store", f"{name(u)} (stock: {s})", u, "urgent")
             elif s == "in" and old in ("out", "unknown"):
                 alert("IN STOCK at Riot", name(u), u, "urgent")
@@ -112,11 +132,11 @@ def main():
                 alert(msg, label, url, "urgent")
                 sent.append(tag)
 
-    today = now.date().isoformat()
+    today = "v2 " + now.date().isoformat()
     if problems and state.get("warned") != today:
         notify("Watcher problem", "\n".join(problems), NEWS)
         state["warned"] = today
-    week = "%d-%d" % now.isocalendar()[:2]
+    week = "v2-%d-%d" % now.isocalendar()[:2]
     if first or state.get("week") != week:
         count = len(state.get("products", {}))
         notify("Watcher is running", f"Tracking {count} Riot products. Problems: {len(problems)}",
