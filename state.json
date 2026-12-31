@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T18:40:20+00:00",
+ "checked": "2026-12-31T18:48:13+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,157 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T18:40:20+00:00",
+ "events_checked": "2026-12-31T18:48:13+00:00",
+ "glossary": {
+  "date": "2026-10-09",
+  "keywords": {
+   "Accelerate": {
+    "hash": "1b0cb7c54a64",
+    "rule": 805,
+    "text": "functionally short for \"As you play me, you may pay [1][C] as an additional cost."
+   },
+   "Action": {
+    "hash": "4503484eaa9a",
+    "rule": 806,
+    "text": "functionally short for the following: 806."
+   },
+   "Ambush": {
+    "hash": "27cb30ec371c",
+    "rule": 822,
+    "text": "functionally short for \"I may be played to a battlefield where you control Units\" and \u201cI have [Reaction] as long as I\u2019m being played to a battlefield where you control Units."
+   },
+   "Assault": {
+    "hash": "e6a20ab7119d",
+    "rule": 807,
+    "text": "functionally short for \"While I am an attacker, I have +X [M]."
+   },
+   "Backline": {
+    "hash": "333013b83648",
+    "rule": 826,
+    "text": "functionally short for \u201cI must be assigned lethal damage after any other unit with the same controller as me that does not have [Backline] during the Combat Damage step."
+   },
+   "Deathknell": {
+    "hash": "5c7b05dd8332",
+    "rule": 808,
+    "text": "functionally short for \"When I die, [Effect]."
+   },
+   "Deflect": {
+    "hash": "9f7d5be5fa69",
+    "rule": 809,
+    "text": "functionally short for \"Spells and abilities an opponent controls that target [me/this] cost an amount of Power equal to [Deflect Value] more to play as an additional cost for each time they choose [me/this]."
+   },
+   "Deploy": {
+    "hash": "ff48e8e25abc",
+    "rule": 830,
+    "text": "is short for \u201cThis may be played or created to any battlefield,\u201d \u201cPlay or create this only to a battlefield,\u201d \u201cIf this is not a unit, it is not recalled in cleanups,\u201d and \u201cWhen an opponent holds here, kill this."
+   },
+   "Disarm": {
+    "hash": "d113a1256748",
+    "rule": 831,
+    "text": "functionally short for \u201cWhen I attack, give an enemy unit here -X [M] this turn."
+   },
+   "Empower": {
+    "hash": "3a790709c0b6",
+    "rule": 827,
+    "text": "functionally short for \u201c[Cost]: Empower this."
+   },
+   "Empowered": {
+    "hash": "6a02fe1758ba",
+    "rule": 828,
+    "text": "functionally short for \u201cWhile I have the Empowered status, this card gains \u2018[Text]\u2019."
+   },
+   "Equip": {
+    "hash": "f5666cd41e99",
+    "rule": 818,
+    "text": "functionally short for \u201c[Cost]: Attach this gear to a unit you control."
+   },
+   "Flow": {
+    "hash": "bd9ea44b9148",
+    "rule": 829,
+    "text": "functionally short for \u201cYou may play this from your trash for its flow cost."
+   },
+   "Ganking": {
+    "hash": "9e1138b1d718",
+    "rule": 810,
+    "text": "functionally short for \"I may move to a battlefield from another battlefield with a standard move."
+   },
+   "Hidden": {
+    "hash": "f1240ea95207",
+    "rule": 811,
+    "text": ""
+   },
+   "Hunt": {
+    "hash": "305af2d224b7",
+    "rule": 823,
+    "text": "functionally short for: \u201cWhen I Conquer or Hold, my controller gains X XP."
+   },
+   "Legion": {
+    "hash": "9455a3abc6af",
+    "rule": 812,
+    "text": "functionally short for \u201cIf you have played another card this turn, this card gains [Text]."
+   },
+   "Level": {
+    "hash": "29175a13af46",
+    "rule": 824,
+    "text": "functionally short for \u201cWhile you have [N] or more XP, this card gains \u2018[Text]\u2019."
+   },
+   "Quick-Draw": {
+    "hash": "e893700346da",
+    "rule": 819,
+    "text": "functionally short for \u201c[Reaction]\u201d and \u201cWhen you play this, attach it to a Unit you control."
+   },
+   "Reaction": {
+    "hash": "14a893788434",
+    "rule": 813,
+    "text": "functionally short for the following: 813."
+   },
+   "Repeat": {
+    "hash": "2a6539d61ff1",
+    "rule": 820,
+    "text": "functionally short for \u201cYou may pay [Cost] as an additional cost as you play this."
+   },
+   "Shield": {
+    "hash": "e21a55fd32ab",
+    "rule": 814,
+    "text": "functionally short for \"While I am a defender, I have +X [M]."
+   },
+   "Show Off": {
+    "hash": "eddc6412f6a9",
+    "rule": 832,
+    "text": "functionally short for \u201cAs you play [me/this], you may reveal [Object] from your hand and/or pick [Object] from among friendly game objects on the board."
+   },
+   "Tank": {
+    "hash": "80af6fd0cde5",
+    "rule": 815,
+    "text": "functionally short for \"I must be assigned lethal damage before any other unit with the same controller as me that does not have [Tank] during the Combat Damage step."
+   },
+   "Temporary": {
+    "hash": "bf58cbc19628",
+    "rule": 816,
+    "text": "functionally short for \"At the start of this permanent's controller's Beginning Phase, before scoring, kill this."
+   },
+   "Unique": {
+    "hash": "03af9ca90f22",
+    "rule": 825,
+    "text": "functionally short for any rules text, and instead provides a restriction to players during Deck Construction."
+   },
+   "Vision": {
+    "hash": "5ad05365cb38",
+    "rule": 817,
+    "text": "functionally short for \"When this is played, [Predict]."
+   },
+   "Weaponmaster": {
+    "hash": "677329bcaf1f",
+    "rule": 821,
+    "text": "functionally short for: \u201cWhen you play me, you may choose a Card you control with the Equipment tag."
+   }
+  },
+  "links": [
+   "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/5c7946f7c3b8c6e0faff85ab6dadc6d2e721ea94.pdf",
+   "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/861752822d217edf37d9febaeaf77a7d924c1bb6.pdf"
+  ],
+  "url": "https://cmsassets.rgpub.io/sanity/files/dsfx7636/news_live/5c7946f7c3b8c6e0faff85ab6dadc6d2e721ea94.pdf"
+ },
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -659,17 +809,6 @@
    "url": "https://playriftbound.com/en-us/events/117751232366996598"
   },
   {
-   "address": "75 Chrystie St, New York, NY 10002, USA",
-   "id": "117876537558573170",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 6:30pm at Niu Gaming  (First game of the New Year)",
-   "seats": 16,
-   "start": "2027-01-01T23:30:00Z",
-   "store": "Niu Gaming By Niu Shop",
-   "url": "https://playriftbound.com/en-us/events/117876537558573170"
-  },
-  {
    "address": "37-20 Prince St, Flushing, NY 11354, USA",
    "id": "117730939188303775",
    "joined": null,
@@ -778,17 +917,6 @@
    "start": "2027-01-02T21:00:00Z",
    "store": "Hasty Goblin Games",
    "url": "https://playriftbound.com/en-us/events/117870369368921522"
-  },
-  {
-   "address": "75 Chrystie St, New York, NY 10002, USA",
-   "id": "117876545746476153",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 5:00pm at Niu Gaming!",
-   "seats": 16,
-   "start": "2027-01-02T22:00:00Z",
-   "store": "Niu Gaming By Niu Shop",
-   "url": "https://playriftbound.com/en-us/events/117876545746476153"
   },
   {
    "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
