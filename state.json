@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T02:43:09+00:00",
+ "checked": "2026-12-31T02:57:35+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T02:43:09+00:00",
+ "events_checked": "2026-12-31T02:57:35+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -870,7 +870,7 @@
   {
    "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
    "id": "117740911886142801",
-   "joined": 1,
+   "joined": 2,
    "kind": "NEXUS_NIGHT",
    "name": "Nexus Night",
    "seats": 32,
@@ -2784,7 +2784,7 @@
   {
    "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
    "id": "117520601816921801",
-   "joined": 22,
+   "joined": 23,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 32,
