@@ -1,6 +1,61 @@
 {
- "checked": "2026-12-30T23:49:52+00:00",
- "events": [],
+ "checked": "2026-12-31T00:18:53+00:00",
+ "events": [
+  {
+   "at": "2026-12-31T00:19:35+00:00",
+   "body": "Riftbound Vendetta Zed Shen Showdown",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-vendetta-zed-shen-showdown/"
+  },
+  {
+   "at": "2026-12-31T00:19:30+00:00",
+   "body": "Riftbound Unleashed Vi Playmat",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-playmat/"
+  },
+  {
+   "at": "2026-12-31T00:19:28+00:00",
+   "body": "Riftbound Unleashed Poppy Sleeves",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-sleeves/"
+  },
+  {
+   "at": "2026-12-31T00:19:27+00:00",
+   "body": "Riftbound Unleashed Poppy Playmat",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-playmat/"
+  },
+  {
+   "at": "2026-12-31T00:19:26+00:00",
+   "body": "Riftbound Unleashed Master Yi Sleeves",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-sleeves/"
+  },
+  {
+   "at": "2026-12-31T00:19:24+00:00",
+   "body": "Riftbound Unleashed Master Yi Playmat",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-playmat/"
+  },
+  {
+   "at": "2026-12-31T00:19:21+00:00",
+   "body": "Riftbound Unleashed Leblanc Sleeves",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-sleeves/"
+  },
+  {
+   "at": "2026-12-31T00:19:19+00:00",
+   "body": "Riftbound Unleashed Leblanc Playmat",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-playmat/"
+  },
+  {
+   "at": "2026-12-31T00:19:04+00:00",
+   "body": "Riftbound Proving Grounds",
+   "title": "IN STOCK at Riot",
+   "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
+  }
+ ],
  "listing": true,
  "news": [
   "https://playriftbound.com/en-us/news/announcements/2026-creator-activations",
@@ -96,7 +151,7 @@
   "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-jinx/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-leesin/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-viktor/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/": "in",
   "https://merch.riotgames.com/en-us/product/riftbound-radiance-booster-display/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-radiance-evelynn-seraphine-showdown/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-booster-display/": "out",
@@ -107,23 +162,23 @@
   "https://merch.riotgames.com/en-us/product/riftbound-unleashed-booster-display/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vex/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vi/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-playmat/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-sleeves/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-playmat/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-sleeves/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-playmat/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-sleeves/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-playmat/": "in",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-sleeves/": "in",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-playmat/": "in",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-sleeves/": "in",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-playmat/": "in",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-sleeves/": "in",
   "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vault/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-playmat/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-playmat/": "in",
   "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-sleeves/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-vendetta-booster-display/": "out",
-  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-zed-shen-showdown/": "out",
+  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-zed-shen-showdown/": "in",
   "https://merch.riotgames.com/en-us/product/riftbound-worlds-2026-edition/": "out",
   "https://merch.riotgames.com/en-us/product/riftbound-worlds-bundle-2025/": "out"
  },
  "reminded": [],
  "warned": "2026-12-30",
- "week": "v2-2026-53",
+ "week": "v3-2026-53",
  "windows": [
   [
    "Legacy display drawing (NA/Europe)",
