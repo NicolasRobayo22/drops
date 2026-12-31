@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T19:24:14+00:00",
+ "checked": "2026-12-31T19:30:17+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T19:24:14+00:00",
+ "events_checked": "2026-12-31T19:30:17+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1440,7 +1440,7 @@
    "id": "117876559697158360",
    "joined": null,
    "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 5:00pm at Niu Gaming on 1/09/27",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming on Saturday 1/09/27",
    "seats": 16,
    "start": "2027-01-09T22:00:00Z",
    "store": "Niu Gaming By Niu Shop",
@@ -1748,7 +1748,7 @@
    "id": "117876569664069858",
    "joined": null,
    "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night at 6:30pm @ Niu Gamingon 1/15/27",
+   "name": "Nexus Night at 6:30pm @ Niu Gaming on Friday 1/15/27",
    "seats": 16,
    "start": "2027-01-15T23:30:00Z",
    "store": "Niu Gaming By Niu Shop",
@@ -1814,7 +1814,7 @@
    "id": "117876581743468882",
    "joined": null,
    "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 5:00pm at Niu Gaming on 1/16/27",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming on Saturday 1/16/27",
    "seats": 16,
    "start": "2027-01-16T22:00:00Z",
    "store": "Niu Gaming By Niu Shop",
@@ -2274,7 +2274,7 @@
   {
    "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
    "id": "117555702226386720",
-   "joined": 6,
+   "joined": 7,
    "kind": "PRE_RIFT",
    "name": "Friday Legacy PreRift Event",
    "seats": 24,
@@ -3893,7 +3893,7 @@
    "id": "117876589854039218",
    "joined": null,
    "kind": "NEXUS_NIGHT",
-   "name": "Nexu Night @ 6:30pm at Niu gaming 1/29/27",
+   "name": "Nexu Night @ 6:30pm at Niu gaming on Friday  1/29/27",
    "seats": 16,
    "start": "2027-01-29T23:30:00Z",
    "store": "Niu Gaming By Niu Shop",
