@@ -108,6 +108,41 @@ def details(html, url):
         out["price"] = float(price.group(1))
     return out
 
+MONTHS = "January February March April May June July August September October November December".split()
+M = "(" + "|".join(MONTHS) + ")"
+CLOCK = r"(\d{1,2}):(\d\d)\s*([AP])\.?M\.?\s*(?:PT\b|PST|PDT|Pacific)"
+SIGNUP = re.compile(r"Sign[- ]?Up Window\s*:?\s*" + M + r"\s+(\d{1,2})\s*(?:-|–|—|to)\s*(?:" + M + r"\s+)?(\d{1,2}),?\s*(?:at\s+)?" + CLOCK, re.I)
+PICKS = re.compile(r"Selection Begins\s*:?\s*" + M + r"\s+(\d{1,2}),?\s*(?:at\s+)?(?:approximately\s+)?" + CLOCK, re.I)
+
+def drawing_dates(page, published):
+    """Sign-up window and selection start, in UTC, from Riot's usual wording."""
+    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]*>", " ", page)).replace("*", ""))
+    base = dt.date.fromisoformat(published) if published else dt.date.today()
+
+    def utc(month, day, hour, minute, half):
+        m = MONTHS.index(month.title()) + 1
+        year = base.year + (m < base.month)  # a December post about January
+        local = dt.datetime(year, m, int(day), int(hour) % 12 + (12 if half.upper() == "P" else 0), int(minute))
+        try:
+            from zoneinfo import ZoneInfo
+            zoned = local.replace(tzinfo=ZoneInfo("America/Los_Angeles"))
+        except (ImportError, KeyError):
+            zoned = local.replace(tzinfo=dt.timezone(dt.timedelta(hours=-8)))
+        return zoned.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+
+    out = {}
+    try:
+        found = SIGNUP.search(text)
+        if found:
+            m1, d1, m2, d2, *clock = found.groups()
+            out["window"] = [utc(m1, d1, *clock), utc(m2 or m1, d2, *clock)]
+        found = PICKS.search(text)
+        if found:
+            out["picks"] = utc(*found.groups())
+    except ValueError:
+        return {}
+    return out
+
 def article(url):
     """Headline and, when the page states one, the publish date."""
     page = fetch(url)
@@ -116,8 +151,12 @@ def article(url):
     if title:
         out["title"] = unescape(title.group(1)).split(" | ")[0].strip()
     date = re.search(r'(?:"datePublished"\s*:\s*"|"publishedAt\\?"\s*:\s*\\?"|article:published_time"\s+content="|<time[^>]+datetime=")(\d{4}-\d\d-\d\d)', page)
+    date = date or re.search(r"(20\d\d-\d\d-\d\d)T\d\d:\d\d:\d\d\.\d{3}Z", page)  # header stamp
     if date:
         out["date"] = date.group(1)
+    out.update(drawing_dates(page, out["date"]))
+    if "window" not in out and re.search(r"sign[- ]?up window", page, re.I):
+        out["unread"] = True
     return out
 
 def latest(listed, cache):
@@ -156,7 +195,8 @@ def main():
             for u in sorted(urls - set(state["news"])):
                 alert("New Riftbound announcement", name(u), u)
         state["news"] = sorted(urls | set(state.get("news", [])))
-        state["articles"] = latest(listed, state.setdefault("article_info", {}))
+        state["articles"] = latest(listed, state.setdefault("article_info2", {}))
+        state.pop("article_info", None)
         print("news:", [(a["date"], a["title"]) for a in state["articles"]])
     except (OSError, ValueError) as e:
         problems.append(f"Riot news: {e}")
@@ -196,8 +236,29 @@ def main():
     except (OSError, ValueError) as e:
         problems.append(f"Riot store: {e}")
 
+    # Drawing dates read from Riot's posts are added to the built-in ones
+    windows, picks = [list(w) for w in WINDOWS], {}
+    known = state.get("known_windows", [w[1] for w in WINDOWS])
+    for a in state.get("article_info2", {}).values():
+        if a.get("unread"):
+            if a["url"] not in state.setdefault("unread", []):
+                alert("Check this drawing post", "I could not read its dates", a["url"])
+                state["unread"].append(a["url"])
+        if "window" not in a:
+            continue
+        start, end = a["window"]
+        if a.get("picks"):
+            picks[a["picks"]] = [a["picks"], a["title"], a["url"]]
+        if start not in [w[1] for w in windows]:
+            windows.append([a["title"], start, end, a["url"]])
+            if start not in known and end > now.strftime("%Y-%m-%dT%H:%M"):
+                alert("New drawing date added", a["title"], a["url"])
+    windows.sort(key=lambda w: w[1])
+    state["known_windows"] = sorted(set(known) | {w[1] for w in windows})
+    state["picks"] = sorted(picks.values())
+
     sent = state.setdefault("reminded", [])
-    for label, start, end, url in WINDOWS:
+    for label, start, end, url in windows:
         a, b = (dt.datetime.fromisoformat(x).replace(tzinfo=dt.timezone.utc) for x in (start, end))
         for key, due, msg in (("soon", a - dt.timedelta(days=1), "Opens within 24 hours"),
                               ("open", a, "Sign-up is OPEN"),
@@ -219,7 +280,7 @@ def main():
         state["week"] = week
 
     state["events"] = (EVENTS[::-1] + state.get("events", []))[:30]
-    state.update(checked=now.isoformat(timespec="seconds"), problems=problems, windows=WINDOWS)
+    state.update(checked=now.isoformat(timespec="seconds"), problems=problems, windows=windows)
     with open(STATE, "w") as f:
         json.dump(state, f, indent=1, sort_keys=True)
     print("\n".join(problems) or "OK", file=sys.stderr)

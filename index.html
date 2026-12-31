@@ -164,16 +164,23 @@ function news(){
   if(!list.length) return '<p>News shows here after the watcher next runs.</p>';
   return list.map(n=>card(n.date?local(n.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'',n.title,'Read on Riot\'s site',n.url)).join('');
 }
+// Built-in dates plus any the watcher read from Riot's posts
+function dates(){
+  const have=new Set(DATES.map(e=>e[0])),extra=[];
+  for(const [name,a,b,url] of data?.windows||[]) if(!have.has(a)) extra.push([a,b,name+': sign-up opens','Closes '+when(utc(b)),url]);
+  for(const [a,name,url] of data?.picks||[]) if(!have.has(a)) extra.push([a,a,name+': picks start','Check your email',url]);
+  return [...DATES,...extra].sort((x,y)=>x[0].localeCompare(y[0]));
+}
 function calendar(){
   let month='';
-  const rows=DATES.filter(e=>ends(e[1])>new Date()).slice(0,more?99:3).map(([a,b,name,note,url])=>{
+  const rows=dates().filter(e=>ends(e[1])>new Date()).slice(0,more?99:3).map(([a,b,name,note,url])=>{
     const d=local(a),m=d.toLocaleDateString([], {month:'long',year:'numeric'}),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
     const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
     const soon=days<0?'Happening now':days===0?'Today':days===1?'Tomorrow':`In ${days} days`;
     const time=a.includes('T')?d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):(a===b?'All day':'Through '+short(b));
     return head+`<a class="card event" href="${safe(url)}"><div class="day"><b>${d.getDate()}</b>${esc(d.toLocaleDateString([], {weekday:'short'}))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`;
   }).join('');
-  const total=DATES.filter(e=>ends(e[1])>new Date()).length;
+  const total=dates().filter(e=>ends(e[1])>new Date()).length;
   const toggle=total>3?`<button class="clear" data-more="1">${more?'Show fewer dates':`Show all ${total} dates`}</button>`:'';
   return '<h1>News</h1><h2 class="section">Coming up</h2>'+(rows||'<p>No announced dates.</p>')+toggle+'<h2 class="section">Riftbound news</h2>'+news();
 }
