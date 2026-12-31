@@ -23,7 +23,8 @@ def notify(title, body, url, priority="high"):
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic:
         sends.append(("ntfy", urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(),
-            headers={"Title": title, "Click": url, "Priority": priority})))
+            headers={"Title": title, "Click": url, "Priority": priority,
+                     **({"Tags": "rotating_light"} if priority == "urgent" else {})})))
     sent = 0
     for label, req in sends:
         try:
@@ -48,6 +49,25 @@ SEEDS = {STORE + "product/riftbound-" + s + "/" for s in (
     "radiance-booster-display", "vendetta-booster-display", "spiritforged-booster-display",
     "unleashed-vi-playmat", "proving-grounds", "vendetta-zed-shen-showdown")}
 LINK = re.compile(r"product(?:/|\\/|\\u002F)(riftbound-[a-z0-9-]+)", re.I)
+
+# Which products get a loud alert. Edit watchlist.txt to change it.
+MUST_HAVE = ["booster display", "bundle", "collection", "box set", "vault", "t1", "worlds",
+             "signature", "edition", "-playmat", "-sleeves"]
+
+def watchlist():
+    try:
+        with open("watchlist.txt", encoding="utf-8-sig") as f:
+            return [x.strip().lower() for x in f if x.strip() and not x.startswith("#")]
+    except FileNotFoundError:
+        return MUST_HAVE
+
+def wanted(url, words):
+    """True if the product's name has a listed word and no muted one."""
+    text = url.rstrip("/").split("/")[-1].replace("-", " ").lower()
+    has = lambda w: re.search(r"\b" + re.escape(w.replace("-", " ").strip()) + r"\b", text)
+    if any(has(w[1:]) for w in words if w.startswith("-") and w[1:].strip()):
+        return False
+    return any(has(w) for w in words if not w.startswith("-"))
 
 def discover():
     """Product pages listed by the store's sitemap or listing pages."""
@@ -501,7 +521,11 @@ def main():
         known = state.get("products")
         products = dict(known or {})
         unknown = 0
-        for u in sorted(urls):
+        words = watchlist()
+        print("loud alerts for:", [name(u) for u in sorted(urls) if wanted(u, words)])
+        # Must-haves are checked first, so their alerts arrive soonest
+        for u in sorted(urls, key=lambda x: (not wanted(x, words), x)):
+            level = "urgent" if wanted(u, words) else "default"
             try:
                 page = fetch(u)
                 s = stock(page)
@@ -514,9 +538,9 @@ def main():
             print(s, u)
             old = products.get(u)
             if had_listing and old is None:
-                alert("New on Riot store", f"{name(u)} (stock: {s})", u, "urgent")
+                alert("New on Riot store", f"{name(u)} (stock: {s})", u, level)
             elif s == "in" and old in ("out", "unknown"):
-                alert("IN STOCK at Riot", name(u), u, "urgent")
+                alert("IN STOCK at Riot", name(u), u, level)
             # A failed read must not erase the last real status
             products[u] = old if s == "unknown" and old else s
             time.sleep(1)

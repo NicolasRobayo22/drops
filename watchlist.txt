@@ -1,0 +1,15 @@
+# Products you don't want to miss. One word or phrase per line.
+# A product whose name contains one of these gets a LOUD alert.
+# A line starting with - means "never loud", even if another line matches.
+# Lines starting with # are notes.
+booster display
+bundle
+collection
+box set
+vault
+t1
+worlds
+signature
+edition
+-playmat
+-sleeves
