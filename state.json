@@ -1,5 +1,35 @@
 {
  "article_info2": {
+  "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images": {
+   "date": "2026-07-17",
+   "title": "A Note on Vendetta Card Images",
+   "url": "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images"
+  },
+  "https://playriftbound.com/en-us/news/announcements/all-eyes-on-hartford": {
+   "date": "2026-06-08",
+   "title": "All Eyes on Hartford",
+   "url": "https://playriftbound.com/en-us/news/announcements/all-eyes-on-hartford"
+  },
+  "https://playriftbound.com/en-us/news/announcements/all-eyes-on-utrecht": {
+   "date": "2026-06-01",
+   "title": "All Eyes on Utrecht",
+   "url": "https://playriftbound.com/en-us/news/announcements/all-eyes-on-utrecht"
+  },
+  "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap": {
+   "date": "2026-08-05",
+   "title": "Riftbound Roadmap 2026-2027",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap"
+  },
+  "https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game": {
+   "date": "2026-08-03",
+   "title": "August 2026 State of the Game",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-state-of-the-game"
+  },
+  "https://playriftbound.com/en-us/news/announcements/august-merch-store-updates": {
+   "date": "2026-08-06",
+   "title": "August Merch Store Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-merch-store-updates"
+  },
   "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship": {
    "date": "2026-12-17",
    "title": "Best-Ofs for the North American Championship",
@@ -15,6 +45,16 @@
    "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
    "url": "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
   },
+  "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes": {
+   "date": "2026-07-17",
+   "title": "Core Rules: Vendetta Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes"
+  },
+  "https://playriftbound.com/en-us/news/announcements/introducing-the-new-playriftboundcom": {
+   "date": "2026-09-04",
+   "title": "Introducing the New PlayRiftbound.com",
+   "url": "https://playriftbound.com/en-us/news/announcements/introducing-the-new-playriftboundcom"
+  },
   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update": {
    "date": "2026-12-14",
    "picks": "2027-01-11T17:00",
@@ -24,6 +64,32 @@
     "2027-01-06T17:00",
     "2027-01-08T17:00"
    ]
+  },
+  "https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog": {
+   "date": "2026-07-17",
+   "title": "July 2026 Tournament Rules Update & Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates": {
+   "date": "2026-07-17",
+   "title": "July Ban List Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/june-merch-store-updates": {
+   "date": "2026-06-26",
+   "title": "June Merch Store Updates",
+   "unread": true,
+   "url": "https://playriftbound.com/en-us/news/announcements/june-merch-store-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/korea-enters-the-rift": {
+   "date": "2026-06-26",
+   "title": "Korea Enters the Rift",
+   "url": "https://playriftbound.com/en-us/news/announcements/korea-enters-the-rift"
+  },
+  "https://playriftbound.com/en-us/news/announcements/koreas-rift-opens-on-september-18": {
+   "date": "2026-09-02",
+   "title": "Korea\u2019s Rift Opens on September 18",
+   "url": "https://playriftbound.com/en-us/news/announcements/koreas-rift-opens-on-september-18"
   },
   "https://playriftbound.com/en-us/news/announcements/legacy-preview-season": {
    "date": "2026-12-18",
@@ -40,10 +106,20 @@
    "title": "Preparing for the Radiance Pre-Rift",
    "url": "https://playriftbound.com/en-us/news/announcements/preparing-for-the-radiance-pre-rift"
   },
+  "https://playriftbound.com/en-us/news/announcements/preparing-for-the-vendetta-pre-rift": {
+   "date": "2026-07-20",
+   "title": "Preparing for the Vendetta Pre-Rift",
+   "url": "https://playriftbound.com/en-us/news/announcements/preparing-for-the-vendetta-pre-rift"
+  },
   "https://playriftbound.com/en-us/news/announcements/product-drawing-faq": {
    "date": "2026-11-06",
    "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
    "url": "https://playriftbound.com/en-us/news/announcements/product-drawing-faq"
+  },
+  "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027": {
+   "date": "2026-08-03",
+   "title": "Products and Sets into 2027",
+   "url": "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027"
   },
   "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026": {
    "date": "2026-11-13",
@@ -55,15 +131,90 @@
    "title": "Radiance Errata Updates",
    "url": "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates"
   },
+  "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update": {
+   "date": "2026-09-17",
+   "picks": "2026-10-05T16:00",
+   "title": "Radiance Merch Store Update",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update",
+   "window": [
+    "2026-09-25T16:00",
+    "2026-09-30T16:00"
+   ]
+  },
+  "https://playriftbound.com/en-us/news/announcements/radiance-preview-season": {
+   "date": "2026-09-18",
+   "title": "Radiance Preview Season",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-preview-season"
+  },
+  "https://playriftbound.com/en-us/news/announcements/riftbound-at-gen-con-2026": {
+   "date": "2026-07-17",
+   "title": "Riftbound at Gen Con 2026",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbound-at-gen-con-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/riftbound-at-pax-west-2026": {
+   "date": "2026-08-28",
+   "title": "Riftbound at PAX West 2026",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbound-at-pax-west-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/riftbound-vendetta-wild-rift-and-you": {
+   "date": "2026-07-17",
+   "title": "Riftbound: Vendetta, Wild Rift, and You!",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbound-vendetta-wild-rift-and-you"
+  },
   "https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings": {
    "date": "2026-10-22",
    "title": "Riftbound\u2019s 2026 Drawings",
    "url": "https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings"
   },
+  "https://playriftbound.com/en-us/news/announcements/riftbounds-creators-in-2027": {
+   "date": "2026-08-05",
+   "title": "Riftbound\u2019s Creators in 2027",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbounds-creators-in-2027"
+  },
+  "https://playriftbound.com/en-us/news/announcements/secret-garden-bundle-events": {
+   "date": "2026-09-11",
+   "title": "Secret Garden Bundle Events",
+   "url": "https://playriftbound.com/en-us/news/announcements/secret-garden-bundle-events"
+  },
+  "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026": {
+   "date": "2026-09-15",
+   "title": "September Ban List Updates (Effective September 18, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/september-merch-store-update": {
+   "date": "2026-09-03",
+   "picks": "2026-09-14T16:00",
+   "title": "September Merch Store Update",
+   "url": "https://playriftbound.com/en-us/news/announcements/september-merch-store-update",
+   "window": [
+    "2026-09-08T16:00",
+    "2026-09-10T16:00"
+   ]
+  },
   "https://playriftbound.com/en-us/news/announcements/the-radiance-overview": {
    "date": "2026-09-25",
    "title": "The Radiance Overview",
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
+  },
+  "https://playriftbound.com/en-us/news/announcements/the-riftbound-x-t1-2025-worlds-champion-collection": {
+   "date": "2026-07-03",
+   "title": "The Riftbound x T1 2025 Worlds Champion Collection",
+   "url": "https://playriftbound.com/en-us/news/announcements/the-riftbound-x-t1-2025-worlds-champion-collection"
+  },
+  "https://playriftbound.com/en-us/news/announcements/the-vendetta-overview": {
+   "date": "2026-07-07",
+   "title": "The Vendetta Overview",
+   "url": "https://playriftbound.com/en-us/news/announcements/the-vendetta-overview"
+  },
+  "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates": {
+   "date": "2026-07-23",
+   "title": "Vendetta Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/vendetta-preview-season": {
+   "date": "2026-06-26",
+   "title": "Vendetta Preview Season",
+   "url": "https://playriftbound.com/en-us/news/announcements/vendetta-preview-season"
   }
  },
  "articles": [
@@ -133,8 +284,14 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T01:37:43+00:00",
+ "checked": "2026-12-31T01:44:00+00:00",
  "events": [
+  {
+   "at": "2026-12-31T01:44:47+00:00",
+   "body": "I could not read its dates",
+   "title": "Check this drawing post",
+   "url": "https://playriftbound.com/en-us/news/announcements/june-merch-store-updates"
+  },
   {
    "at": "2026-12-31T00:19:35+00:00",
    "body": "Riftbound Vendetta Zed Shen Showdown",
@@ -379,6 +536,8 @@
   }
  },
  "known_windows": [
+  "2026-09-08T16:00",
+  "2026-09-25T16:00",
   "2027-01-06T17:00"
  ],
  "listing": true,
@@ -469,6 +628,16 @@
  ],
  "picks": [
   [
+   "2026-09-14T16:00",
+   "September Merch Store Update",
+   "https://playriftbound.com/en-us/news/announcements/september-merch-store-update"
+  ],
+  [
+   "2026-10-05T16:00",
+   "Radiance Merch Store Update",
+   "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update"
+  ],
+  [
    "2027-01-11T17:00",
    "January Merch Store Update",
    "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
@@ -509,9 +678,24 @@
   "https://merch.riotgames.com/en-us/product/riftbound-worlds-bundle-2025/": "out"
  },
  "reminded": [],
+ "unread": [
+  "https://playriftbound.com/en-us/news/announcements/june-merch-store-updates"
+ ],
  "warned": "2026-12-30",
  "week": "v3-2026-53",
  "windows": [
+  [
+   "September Merch Store Update",
+   "2026-09-08T16:00",
+   "2026-09-10T16:00",
+   "https://playriftbound.com/en-us/news/announcements/september-merch-store-update"
+  ],
+  [
+   "Radiance Merch Store Update",
+   "2026-09-25T16:00",
+   "2026-09-30T16:00",
+   "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update"
+  ],
   [
    "Legacy display drawing (NA/Europe)",
    "2027-01-06T17:00",
