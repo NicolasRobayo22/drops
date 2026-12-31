@@ -138,6 +138,12 @@ def drawing_dates(page, published):
             out["picks"] = utc(*found.groups())
     except ValueError:
         return {}
+    # What is being drawn: "...sign up to be selected to purchase one Legacy Booster Display."
+    found = re.search(r"selected to (?:purchase|buy) (?:one |an? |the )?([^.!]{3,90}?)(?: from the [^.!]*)?[.!]", text, re.I)
+    if "window" in out and found:
+        out["item"] = re.sub(r"\s+", " ", found.group(1)).strip()
+        if re.search(r"North America and Europe", text):
+            out["region"] = "North America and Europe"
     return out
 
 def article(url):
@@ -408,10 +414,11 @@ def main():
             for u in sorted(urls - set(state["news"])):
                 alert("New Riftbound announcement", name(u), u)
         state["news"] = sorted(urls | set(state.get("news", [])))
-        state["articles"] = latest(listed, state.setdefault("article_info2", {}))
+        state["articles"] = latest(listed, state.setdefault("article_info3", {}))
         state.pop("article_info", None)
+        state.pop("article_info2", None)
         print("posts on the news page:", len(listed))
-        for a in state["article_info2"].values():
+        for a in state["article_info3"].values():
             if "window" in a or "picks" in a or a.get("unread"):
                 print("drawing dates:", a["title"], a.get("window"), a.get("picks"), "UNREAD" if a.get("unread") else "")
         print("news:", [(a["date"], a["title"]) for a in state["articles"]])
@@ -522,7 +529,7 @@ def main():
     # Drawing dates read from Riot's posts are added to the built-in ones
     windows, picks = [], {}
     known = state.get("known_windows", [])
-    for a in state.get("article_info2", {}).values():
+    for a in state.get("article_info3", {}).values():
         if a.get("unread"):
             if a["url"] not in state.setdefault("unread", []):
                 alert("Check this drawing post", "I could not read its dates", a["url"])
@@ -531,17 +538,18 @@ def main():
             continue
         start, end = a["window"]
         if a.get("picks"):
-            picks[a["picks"]] = [a["picks"], a["title"], a["url"]]
+            picks[a["picks"]] = [a["picks"], f"{a['item']} drawing" if a.get("item") else a["title"], a["url"]]
         if start not in [w[1] for w in windows]:
-            windows.append([a["title"], start, end, a["url"]])
+            label = f"{a['item']} drawing" if a.get("item") else a["title"]
+            windows.append([label, start, end, a["url"], a.get("item", ""), a.get("region", "")])
             if start not in known and end > now.strftime("%Y-%m-%dT%H:%M"):
-                alert("New drawing date added", a["title"], a["url"])
+                alert("New drawing date added", label, a["url"])
     windows.sort(key=lambda w: w[1])
     state["known_windows"] = sorted(set(known) | {w[1] for w in windows})
     state["picks"] = sorted(picks.values())
 
     sent = state.setdefault("reminded", [])
-    for label, start, end, url in windows:
+    for label, start, end, url, *_ in windows:
         a, b = (dt.datetime.fromisoformat(x).replace(tzinfo=dt.timezone.utc) for x in (start, end))
         for key, due, msg in (("soon", a - dt.timedelta(days=1), "Opens within 24 hours"),
                               ("open", a, "Sign-up is OPEN"),

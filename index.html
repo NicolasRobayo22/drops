@@ -58,6 +58,12 @@ h1{padding-right:52px}
 .del{position:absolute;top:0;bottom:0;right:0;width:84px;border:0;border-radius:16px;background:#D93A3A;color:#fff;font:700 15px system-ui;visibility:hidden}
 .open .del{visibility:visible}
 a.card{-webkit-touch-callout:none}
+.shopchips{flex-wrap:nowrap;gap:6px}
+.shopchips button{padding:0 11px;white-space:nowrap}
+.chips .tune{margin-left:auto;width:44px;padding:0;flex:none;position:relative;display:flex;align-items:center;justify-content:center}
+.chips .tune[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+.tune svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tune i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#14100A;font:700 11px/18px system-ui}
 </style></head><body>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
 <button id="gear" aria-label="Sources and settings">⚙</button>
@@ -86,7 +92,16 @@ function countdown(){
   const parts=[[Math.floor(m/1440),'days'],[Math.floor(m/60)%24,'hours'],[m%60,'min']];
   return `<span class="tag ${open?'green':''}">${open?'Open now, closes in':'Next drawing opens in'}</span><div class="count">${parts.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`;
 }
-function hero(){const w=windows()[0];return w?`<a class="card hero" href="${safe(w[3])}"><div id="count">${countdown()}</div><h2>${esc(w[0])}</h2><p>Opens ${esc(when(utc(w[1])))}</p></a>`:''}
+function hero(){
+  const w=windows()[0]; if(!w) return '';
+  const [name,start,end,url,item,region]=w,picks=(data.picks||[]).find(p=>p[2]===url);
+  const line=(label,value)=>`<p><b style="color:var(--text)">${label}:</b> ${esc(value)}</p>`;
+  return `<a class="card hero" href="${safe(url)}"><div id="count">${countdown()}</div><h2>${esc(name)}</h2>`
+    +(item?line('If picked, you can buy','1 '+item):'')
+    +line('Sign up',when(utc(start))+' to '+when(utc(end)))
+    +(picks?line('Picks start',when(utc(picks[0]))):'')
+    +(region?line('Open to',region):'')+'</a>';
+}
 const kind=t=>/IN STOCK/.test(t)?['Restock','green']:/New on/.test(t)?['New listing','pink']:/Learn to Play/.test(t)?['Event','green']:/rules update/i.test(t)?['Rules','blue']:/official tournament/i.test(t)?['Tournament','pink']:/announcement/i.test(t)?['Announcement','blue']:['Drawing reminder',''];
 const slug=u=>u.replace(/\/$/,'').split('/').pop();
 const title=u=>data?.info?.[u]?.name||slug(u).replace(/^riftbound-/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
@@ -101,7 +116,7 @@ function feed(){
     return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`);
   }).join('')+restore('a:');
 }
-let filter='in',query='',stars=[];
+let filter='in',query='',stars=[],panel=false;
 const fresh=()=>({type:'',set:'',max:'',sort:'default'});
 let pick=fresh();
 const SETS=['Origins','Spiritforged','Unleashed','Vendetta','Radiance','Legacy'];
@@ -121,10 +136,11 @@ function select(key,label,options){
 function filters(){
   const all=Object.keys(data.products);
   const uniq=f=>[...new Set(all.map(f))].sort().map(x=>[x,x]);
-  return '<div class="filters">'+select('type','Product type',[['','All types'],...uniq(typeOf)])
+  return '<div class="card"><div class="filters">'+select('type','Product type',[['','All types'],...uniq(typeOf)])
     +select('set','Set',[['','All sets'],...uniq(setOf)])
     +select('max','Price',[['','Any price'],['30','Up to $30'],['50','Up to $50'],['100','Up to $100'],['150','Up to $150']])
-    +select('sort','Sort by',[['default','Starred first'],['new','Newest'],['low','Price: low to high'],['high','Price: high to low'],['az','Name: A to Z'],['za','Name: Z to A']])+'</div>';
+    +select('sort','Sort by',[['default','Starred first'],['new','Newest'],['low','Price: low to high'],['high','Price: high to low'],['az','Name: A to Z'],['za','Name: Z to A']])+'</div>'
+    +'<button class="clear" data-clear="1">Clear filters</button></div>';
 }
 try{stars=JSON.parse(localStorage.getItem('stars'))||[]}catch{}
 function toggle(u){
@@ -143,23 +159,26 @@ function results(){
     const label=s==='in'?['In stock','green']:s==='out'?['Out of stock','dim']:['Unknown',''];
     return `<div class="item"><a class="card" href="${safe(u)}"><div class="pic">${img}</div><span class="tag ${label[1]}">${label[0]}</span><h2>${esc(title(u))}</h2>${i.price?'<p>$'+Number(i.price).toFixed(2)+'</p>':''}</a><button class="star" data-star="${esc(u)}" aria-pressed="${on}" aria-label="Star ${esc(title(u))}">${on?'★':'☆'}</button></div>`}).join('');
   const used=query||pick.type||pick.set||pick.max||pick.sort!=='default';
-  const top=`<p>${list.length} shown${used?' <button class="clear" data-clear="1">Clear filters</button>':''}</p>`;
+  const top=`<p>${list.length} shown${used?' · filtered':''}</p>`;
   if(items) return top+'<div class="grid">'+items+'</div>';
   if(used) return top+'<p>No matches. Try the All button or clear the filters.</p>';
   return `<p>${words.length?'No matches. Try the All button.':filter==='star'?'Tap ☆ on a product to save it here.':'Nothing in stock right now.'}</p>`;
 }
+function filterButton(){
+  const n=['type','set','max'].filter(k=>pick[k]).length+(pick.sort!=='default'?1:0);
+  return `<button class="tune" data-filters="1" aria-expanded="${panel}" aria-label="Filters${n?', '+n+' on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>${n?'<i>'+n+'</i>':''}</button>`;
+}
 function chips(){
   const all=Object.entries(data.products);
   return [['in','In stock',all.filter(x=>x[1]==='in').length],['all','All',all.length],['star','★ Starred',all.filter(x=>stars.includes(x[0])).length]]
-    .map(c=>`<button data-f="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]} (${c[2]})</button>`).join('');
+    .map(c=>`<button data-f="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]} (${c[2]})</button>`).join('')+filterButton();
 }
 function shop(){
   if(!Object.keys(data?.products||{}).length) return '<h1>Shop</h1>'+status();
   const old=Date.now()-new Date(data.checked)>36e5;
   return `<h1>Shop</h1><p>Riot Merch Store, as of ${esc(when(data.checked))}${old?'. This data is old.':''}</p>
   <input id="search" type="search" placeholder="Search products" aria-label="Search products" value="${esc(query)}">
-  ${filters()}
-  <div class="chips" id="chips">${chips()}</div><div id="results">${results()}</div>`;
+  <div class="chips shopchips" id="chips">${chips()}</div>${panel?filters():''}<div id="results">${results()}</div>`;
 }
 function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
 const local=d=>new Date(d.includes('T')?d+'Z':d+'T00:00');
@@ -297,7 +316,7 @@ async function load(){
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
 document.getElementById('gear').onclick=()=>{view='sources';render();scrollTo(0,0)};
-app.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){view='events';show_kind=go.dataset.go;limit=20;render();scrollTo(0,0);return}
+app.addEventListener('click',e=>{if(e.target.closest('[data-filters]')){panel=!panel;render();return}const go=e.target.closest('[data-go]');if(go){view='events';show_kind=go.dataset.go;limit=20;render();scrollTo(0,0);return}
 const d=e.target.dataset||{};if(d.k){show_kind=d.k;limit=20;render()}if(d.w){where=d.w;render()}if(d.r){region=d.r;render()}
 if(d.restore){gone=gone.filter(k=>!k.startsWith(d.restore));saveGone();render()}if(d.next){limit+=20;render()}if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
 app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
