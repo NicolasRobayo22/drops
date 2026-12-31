@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T02:57:35+00:00",
+ "checked": "2026-12-31T07:10:59+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T02:57:35+00:00",
+ "events_checked": "2026-12-31T07:10:59+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -639,7 +639,7 @@
   {
    "address": "41-11 Haight St, Flushing, NY 11355, USA",
    "id": "117702120371650412",
-   "joined": null,
+   "joined": 1,
    "kind": "NEXUS_NIGHT",
    "name": "Thursday Nexus night at Project TCG",
    "seats": 32,
@@ -738,7 +738,7 @@
   {
    "address": "30 Mott St, New York, NY 10013, USA",
    "id": "117219932356848905",
-   "joined": 4,
+   "joined": 5,
    "kind": "NEXUS_NIGHT",
    "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
    "seats": 32,
@@ -811,6 +811,17 @@
    "start": "2027-01-02T23:30:00Z",
    "store": "HOLOSQ LLC",
    "url": "https://playriftbound.com/en-us/events/117765076288946800"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117878998832162884",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-03 - Sunday Afternoon Nexus",
+   "seats": 8,
+   "start": "2027-01-03T16:30:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117878998832162884"
   },
   {
    "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
@@ -903,7 +914,7 @@
   {
    "address": "50 Bowery, New York, NY 10013, USA",
    "id": "117812030167458161",
-   "joined": null,
+   "joined": 1,
    "kind": "NEXUS_NIGHT",
    "name": "Nexus Nights @ OS NYC",
    "seats": 32,
@@ -1244,7 +1255,7 @@
   {
    "address": "148 Pierrepont St, Brooklyn, NY 11201, USA",
    "id": "117164880254925796",
-   "joined": 23,
+   "joined": 24,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Brooklyn Strategist Radiance Summoner Skirmish 2!",
    "seats": 32,
@@ -1328,6 +1339,17 @@
    "start": "2027-01-10T15:30:00Z",
    "store": "Sip & Play Boardgame Cafe",
    "url": "https://playriftbound.com/en-us/events/117106179277795988"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117879002294026989",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-10 - Sunday Afternoon Nexus",
+   "seats": 8,
+   "start": "2027-01-10T16:30:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117879002294026989"
   },
   {
    "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
@@ -1669,6 +1691,17 @@
    "start": "2027-01-16T22:00:00Z",
    "store": "Niu Gaming By Niu Shop",
    "url": "https://playriftbound.com/en-us/events/117876581743468882"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117879014279709422",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-17 - Sunday Afternoon Nexus",
+   "seats": 8,
+   "start": "2027-01-17T16:30:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117879014279709422"
   },
   {
    "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
@@ -3675,7 +3708,7 @@
   {
    "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
    "id": "117573380336777511",
-   "joined": 17,
+   "joined": 18,
    "kind": "PRE_RIFT",
    "name": "Cards Corner Legacy Pre-Rift",
    "seats": 32,
