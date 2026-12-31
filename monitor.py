@@ -14,9 +14,28 @@ def fetch(url):
         return r.read().decode("utf-8", "replace")
 
 def notify(title, body, url, priority="high"):
-    req = urllib.request.Request("https://ntfy.sh/" + os.environ["NTFY_TOPIC"], data=body.encode(),
-                                 headers={"Title": title, "Click": url, "Priority": priority})
-    urllib.request.urlopen(req, timeout=30).close()
+    """Send to Discord and/or ntfy, whichever is set up. Fails only if all fail."""
+    sends = []
+    hook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if hook:
+        data = {"content": f"@everyone **{title}**\n{body}\n<{url}>"[:1900],
+                "allowed_mentions": {"parse": ["everyone"]}}
+        sends.append(("Discord", urllib.request.Request(hook, data=json.dumps(data).encode(),
+            headers={"Content-Type": "application/json", "User-Agent": "drop-alerts/1.0"})))
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if topic:
+        sends.append(("ntfy", urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(),
+            headers={"Title": title, "Click": url, "Priority": priority})))
+    sent = 0
+    for label, req in sends:
+        try:
+            urllib.request.urlopen(req, timeout=30).close()
+            sent += 1
+        except OSError as e:
+            print(label, "alert failed:", e)
+    if not sent:
+        raise OSError("no alert could be sent")
+    time.sleep(1)  # stay under Discord's rate limit
 
 EVENTS = []  # alerts sent this run, shown in the app
 
@@ -76,6 +95,10 @@ def details(html, url):
     title = re.search(q+"title"+q+":"+q+text+q+","+q+"trackingTitle"+q+".{0,300}?"+q+"slug"+q+":"+q+slug+q, html, re.S)
     image = re.search(q+"slug"+q+":"+q+slug+q+".{0,900}?"+q+"assets"+q+r":\[\{"+q+"src"+q+":"+q+r"(https://cdn[^\"\\]+)", html, re.S)
     price = re.search(q+"product"+q+r":\{"+q+"name"+q+".{0,300}?"+q+"amount"+q+r":([0-9.]+)", html, re.S)
+    # The date must belong to this product, so no other createdAt may sit in between
+    created = re.search(q+"createdAt"+q+":"+q+r"(\d{4}-\d\d-\d\d)(?:(?!createdAt).){0,700}?"+q+"slug"+q+":"+q+slug+q, html, re.S)
+    if created:
+        out["created"] = created.group(1)
     if title:
         out["name"] = title.group(1).replace("Riftbound: League of Legends TCG", "").strip(" -")
     if image:
@@ -95,6 +118,8 @@ def main():
     except FileNotFoundError:
         state = {}
     first = not state
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        notify("Test alert", "You started this run yourself. Alerts are working.", NEWS)
     now = dt.datetime.now(dt.timezone.utc)
     problems = []
 

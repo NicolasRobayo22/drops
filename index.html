@@ -34,6 +34,10 @@ input{background:var(--bg);color:var(--text);border:1px solid #55617A}
 .star{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#0A0F1Ce6;color:var(--dim);font-size:22px;line-height:1}
 .star[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 .chips{flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px system-ui;padding:0 10px;width:100%}
+.clear{min-height:44px;background:none;border:0;color:var(--gold);font:700 14px system-ui}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0A0F1Cf2;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;min-height:54px;background:none;border:0;border-radius:12px;color:var(--dim);font:700 12px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 nav button[aria-current]{color:var(--gold);background:#1B2540}
@@ -80,6 +84,30 @@ function feed(){
   }).join('');
 }
 let filter='in',query='',stars=[];
+const fresh=()=>({type:'',set:'',max:'',sort:'default'});
+let pick=fresh();
+const SETS=['Origins','Spiritforged','Unleashed','Vendetta','Radiance','Legacy'];
+const typeOf=u=>{const s=slug(u);return /booster/.test(s)?'Booster boxes':/deck|showdown/.test(s)?'Decks':/playmat/.test(s)?'Playmats':/sleeves/.test(s)?'Sleeves':'Box sets and bundles'};
+const setOf=u=>SETS.find(n=>slug(u).includes(n.toLowerCase()))||'Other';
+const price=u=>data.info?.[u]?.price;
+function order(a,b){
+  const k=pick.sort;
+  if(k==='new') return (data.info?.[b]?.created||'').localeCompare(data.info?.[a]?.created||'');
+  if(k==='low') return (price(a)??1e9)-(price(b)??1e9);
+  if(k==='high') return (price(b)??-1)-(price(a)??-1);
+  return 0;
+}
+function select(key,label,options){
+  return `<label>${label}<select data-pick="${key}">${options.map(o=>`<option value="${esc(o[0])}"${pick[key]===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`;
+}
+function filters(){
+  const all=Object.keys(data.products);
+  const uniq=f=>[...new Set(all.map(f))].sort().map(x=>[x,x]);
+  return '<div class="filters">'+select('type','Product type',[['','All types'],...uniq(typeOf)])
+    +select('set','Set',[['','All sets'],...uniq(setOf)])
+    +select('max','Price',[['','Any price'],['30','Up to $30'],['50','Up to $50'],['100','Up to $100'],['150','Up to $150']])
+    +select('sort','Sort by',[['default','Starred first'],['new','Newest'],['low','Price: low to high'],['high','Price: high to low'],['az','Name: A to Z'],['za','Name: Z to A']])+'</div>';
+}
 try{stars=JSON.parse(localStorage.getItem('stars'))||[]}catch{}
 function toggle(u){
   stars=stars.includes(u)?stars.filter(x=>x!==u):[...stars,u];
@@ -88,13 +116,18 @@ function toggle(u){
 function results(){
   const all=Object.entries(data.products);
   const words=query.toLowerCase().split(/\s+/).filter(Boolean);
-  const list=all.filter(([u,s])=>(filter==='all'||(filter==='in'&&s==='in')||(filter==='star'&&stars.includes(u)))&&words.every(w=>title(u).toLowerCase().includes(w)))
-    .sort((a,b)=>stars.includes(b[0])-stars.includes(a[0])||(a[1]!=='in')-(b[1]!=='in')||title(a[0]).localeCompare(title(b[0])));
+  const list=all.filter(([u,s])=>(filter==='all'||(filter==='in'&&s==='in')||(filter==='star'&&stars.includes(u)))&&words.every(w=>title(u).toLowerCase().includes(w))
+      &&(!pick.type||typeOf(u)===pick.type)&&(!pick.set||setOf(u)===pick.set)&&(!pick.max||price(u)<=Number(pick.max)))
+    .sort((a,b)=>pick.sort==='default'?stars.includes(b[0])-stars.includes(a[0])||(a[1]!=='in')-(b[1]!=='in')||title(a[0]).localeCompare(title(b[0]))
+      :order(a[0],b[0])||title(a[0]).localeCompare(title(b[0]))*(pick.sort==='za'?-1:1));
   const items=list.map(([u,s])=>{const i=data.info?.[u]||{},on=stars.includes(u);
     const img=i.image?`<img loading="lazy" alt="" src="${safe(i.image+'?w=400&auto=format')}" onerror="this.remove()">`:'';
     const label=s==='in'?['In stock','green']:s==='out'?['Out of stock','dim']:['Unknown',''];
     return `<div class="item"><a class="card" href="${safe(u)}"><div class="pic">${img}</div><span class="tag ${label[1]}">${label[0]}</span><h2>${esc(title(u))}</h2>${i.price?'<p>$'+Number(i.price).toFixed(2)+'</p>':''}</a><button class="star" data-star="${esc(u)}" aria-pressed="${on}" aria-label="Star ${esc(title(u))}">${on?'★':'☆'}</button></div>`}).join('');
-  if(items) return '<div class="grid">'+items+'</div>';
+  const used=query||pick.type||pick.set||pick.max||pick.sort!=='default';
+  const top=`<p>${list.length} shown${used?' <button class="clear" data-clear="1">Clear filters</button>':''}</p>`;
+  if(items) return top+'<div class="grid">'+items+'</div>';
+  if(used) return top+'<p>No matches. Try the All button or clear the filters.</p>';
   return `<p>${words.length?'No matches. Try the All button.':filter==='star'?'Tap ☆ on a product to save it here.':'Nothing in stock right now.'}</p>`;
 }
 function chips(){
@@ -107,6 +140,7 @@ function shop(){
   const old=Date.now()-new Date(data.checked)>36e5;
   return `<h1>Shop</h1><p>Riot Merch Store, as of ${esc(when(data.checked))}${old?'. This data is old.':''}</p>
   <input id="search" type="search" placeholder="Search products" aria-label="Search products" value="${esc(query)}">
+  ${filters()}
   <div class="chips" id="chips">${chips()}</div><div id="results">${results()}</div>`;
 }
 function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
@@ -149,10 +183,11 @@ async function load(){
   const url=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${owner}/${repo}/main/state.json`:'state.json';
   try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.checked)throw 0;data=d;error=''}
   catch{error='Run the watcher once, then reopen this app.'}
-  if(!['topic','search'].includes(document.activeElement?.id))render();
+  if(!['topic','search'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}});
+app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.clear){pick=fresh();query='';render()}});
+app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
 app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
 render();load();
 setInterval(()=>{const c=document.getElementById('count');if(c)c.innerHTML=countdown()},15000);
