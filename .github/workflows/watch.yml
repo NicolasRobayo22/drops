@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "3-59/10 * * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "timer = no test alert"
+        required: false
+        default: "manual"
 permissions:
   contents: write
 concurrency: watch
@@ -14,6 +19,8 @@ jobs:
       - run: python3 monitor.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          RUN_SOURCE: ${{ inputs.source }}
       - run: |
           git add state.json
           git diff --cached --quiet && exit 0
