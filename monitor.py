@@ -419,7 +419,8 @@ def main():
     except FileNotFoundError:
         state = {}
     first = not state
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+    # The outside timer also starts runs this way, so only your own starts send a test
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and os.environ.get("RUN_SOURCE") != "timer":
         notify("Test alert", "You started this run yourself. Alerts are working.", NEWS)
     now = dt.datetime.now(dt.timezone.utc)
     problems = []
