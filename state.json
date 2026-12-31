@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T19:54:09+00:00",
+ "checked": "2026-12-31T20:00:23+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T19:54:09+00:00",
+ "events_checked": "2026-12-31T20:00:23+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -3931,6 +3931,28 @@
    "start": "2027-01-30T01:00:00Z",
    "store": "It's A Trap",
    "url": "https://playriftbound.com/en-us/events/117714116531616174"
+  },
+  {
+   "address": "112-02 Roosevelt Ave, Flushing, NY 11368, USA",
+   "id": "117267203477054015",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound - $10 Nexus Night Tournament 01302027",
+   "seats": 16,
+   "start": "2027-01-30T20:00:00Z",
+   "store": "Card Quest Inc.",
+   "url": "https://playriftbound.com/en-us/events/117267203477054015"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117788712569698856",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
+   "seats": 32,
+   "start": "2027-01-30T20:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117788712569698856"
   }
  ],
  "news": [
