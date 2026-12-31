@@ -7,20 +7,36 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-body{margin:0;background:#0E1320;color:#F2F4F8;font-family:system-ui,sans-serif}
-main{max-width:480px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 100px;display:flex;flex-direction:column;gap:12px}
-h1{margin:0 0 8px;font-size:30px} h2{margin:0;font-size:18px} p{margin:0;color:#A9B3C7;font-size:14px;line-height:1.5}
-.card{background:#1A2235;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
-.tag{color:#E8B84A;font-size:12px;font-weight:700;letter-spacing:.08em}
+:root{--bg:#0A0F1C;--card:#141C2E;--line:#2A3552;--gold:#E8B84A;--text:#F2F4F8;--dim:#A9B3C7;--green:#5FD39A;--blue:#6FC3FF;--pink:#F2A0D0}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0,#1B2748 0,var(--bg) 70%) fixed,var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.01em} h2{margin:0;font-size:17px;line-height:1.3} h3{margin:10px 0 0;font-size:13px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+p{margin:0;color:var(--dim);font-size:14px;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+.hero{border-color:var(--gold);background:linear-gradient(160deg,#2A2440,#141C2E)}
+.tag{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.green{color:var(--green)}.blue{color:var(--blue)}.pink{color:var(--pink)}.dim{color:var(--dim)}
+.count{display:flex;gap:8px;margin:6px 0}
+.count div{flex:1;background:var(--bg);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--dim)}
+.count b{display:block;font-size:26px;color:var(--text);font-variant-numeric:tabular-nums}
 .btn,input{min-height:48px;border-radius:12px;font:700 16px system-ui;box-sizing:border-box;padding:0 14px}
-.btn{background:#E8B84A;color:#14100A;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
-input{background:#0E1320;color:#F2F4F8;border:1px solid #55617A}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0E1320;border-top:1px solid #2A344A;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;height:52px;background:none;border:0;color:#A9B3C7;font:700 14px system-ui}
-nav button[aria-current]{color:#E8B84A}
+.btn{background:var(--gold);color:#14100A;border:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+input{background:var(--bg);color:var(--text);border:1px solid #55617A}
+.chips{display:flex;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--dim);font:700 14px system-ui}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14100A}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{padding:10px}
+.pic{aspect-ratio:1;border-radius:10px;background:#0E1424;overflow:hidden;display:flex}
+.pic img{width:100%;height:100%;object-fit:contain}
+.grid h2{font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0A0F1Cf2;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:54px;background:none;border:0;border-radius:12px;color:var(--dim);font:700 12px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button[aria-current]{color:var(--gold);background:#1B2540}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <main id="app"></main>
-<nav><button data-v="alerts">Alerts</button><button data-v="calendar">Calendar</button><button data-v="sources">Sources</button></nav>
+<nav><button data-v="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>Alerts</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Sources</button></nav>
 <script>
 const app=document.getElementById('app');
 let data=null,error='',view='alerts';
@@ -36,6 +52,42 @@ function status(){
   if(mins>60) return card('CHECK YOUR WATCHER','Data is old',`Last check ${when(data.checked)}`);
   if(data.problems.length) return card('PROBLEM','Some checks failed',data.problems.join('; '));
   return card('WATCHING',`${Object.keys(data.products||{}).length} Riot products`,`Last check ${when(data.checked)}`);
+}
+function countdown(){
+  const w=windows()[0]; if(!w) return '';
+  const open=utc(w[1])<=new Date();
+  let m=Math.max(0,Math.ceil((utc(w[open?2:1])-Date.now())/60000));
+  const parts=[[Math.floor(m/1440),'days'],[Math.floor(m/60)%24,'hours'],[m%60,'min']];
+  return `<span class="tag ${open?'green':''}">${open?'Open now, closes in':'Next drawing opens in'}</span><div class="count">${parts.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`;
+}
+function hero(){const w=windows()[0];return w?`<a class="card hero" href="${safe(w[3])}"><div id="count">${countdown()}</div><h2>${esc(w[0])}</h2><p>Opens ${esc(when(utc(w[1])))}</p></a>`:''}
+const kind=t=>/IN STOCK/.test(t)?['Restock','green']:/New on/.test(t)?['New listing','pink']:/announcement/i.test(t)?['Announcement','blue']:['Drawing reminder',''];
+const slug=u=>u.replace(/\/$/,'').split('/').pop();
+const title=u=>data?.info?.[u]?.name||slug(u).replace(/^riftbound-/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+function feed(){
+  const ev=data?.events||[]; if(!ev.length) return '<p>No alerts yet. New ones will show here.</p>';
+  let last='';
+  return ev.map(e=>{
+    const d=new Date(e.at),today=new Date(),y=new Date(Date.now()-864e5);
+    const day=d.toDateString()===today.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([], {month:'long',day:'numeric'});
+    const [label,color]=kind(e.title), head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
+    const text=data.products?.[e.url]?title(e.url):e.body;
+    return head+`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`;
+  }).join('');
+}
+let filter='in';
+function shop(){
+  const all=Object.entries(data?.products||{}); if(!all.length) return '<h1>Shop</h1>'+status();
+  const list=all.filter(([u,s])=>filter==='all'||s==='in').sort((a,b)=>(a[1]!=='in')-(b[1]!=='in')||title(a[0]).localeCompare(title(b[0])));
+  const n=all.filter(x=>x[1]==='in').length;
+  const items=list.map(([u,s])=>{const i=data.info?.[u]||{};
+    const img=i.image?`<img loading="lazy" alt="" src="${safe(i.image+'?w=400&auto=format')}" onerror="this.remove()">`:'';
+    const label=s==='in'?['In stock','green']:s==='out'?['Out of stock','dim']:['Unknown',''];
+    return `<a class="card" href="${safe(u)}"><div class="pic">${img}</div><span class="tag ${label[1]}">${label[0]}</span><h2>${esc(title(u))}</h2>${i.price?'<p>$'+Number(i.price).toFixed(2)+'</p>':''}</a>`}).join('');
+  const old=Date.now()-new Date(data.checked)>36e5;
+  return `<h1>Shop</h1><p>Riot Merch Store, as of ${esc(when(data.checked))}${old?'. This data is old.':''}</p>
+  <div class="chips"><button data-f="in" aria-pressed="${filter==='in'}">In stock (${n})</button><button data-f="all" aria-pressed="${filter==='all'}">All (${all.length})</button></div>
+  ${items?'<div class="grid">'+items+'</div>':'<p>Nothing in stock right now.</p>'}`;
 }
 function ics(i){
   const w=windows()[i],f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
@@ -56,9 +108,9 @@ async function test(){
 function render(){
   let h='';
   if(view==='alerts'){
-    const w=windows()[0];
-    h='<h1>Drop alerts</h1>'+status()+(w?card(utc(w[1])>new Date()?'NEXT DROP':'OPEN NOW',w[0],'Opens '+when(utc(w[1])),w[3]):'')
-      +((data?.events||[]).map(e=>card(when(e.at),e.title,e.body,e.url)).join('')||'<p>No alerts yet. New ones will show here.</p>');
+    const bad=!data||data.problems.length||Date.now()-new Date(data.checked)>36e5;
+    h='<h1>Drop alerts</h1>'+hero()+(bad?status():'')+feed();
+  }else if(view==='shop'){h=shop();
   }else if(view==='calendar'){
     h='<h1>Calendar</h1>'+(windows().map((w,i)=>card('SIGN-UP WINDOW',w[0],`${when(utc(w[1]))} to ${when(utc(w[2]))}`,w[3])
       +`<a class="btn" download="riftbound-drop.ics" href="${ics(i)}">Add to my calendar</a>`).join('')||'<p>No announced windows.</p>');
@@ -78,7 +130,9 @@ async function load(){
   catch{error='Run the watcher once, then reopen this app.'}
   if(!(view==='sources'&&document.activeElement?.id==='topic'))render();
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
+app.addEventListener('click',e=>{const f=e.target.dataset?.f;if(f){filter=f;render()}});
 render();load();
+setInterval(()=>{const c=document.getElementById('count');if(c)c.innerHTML=countdown()},15000);
 document.addEventListener('visibilitychange',()=>document.hidden||load());
 </script></body></html>

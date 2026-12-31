@@ -67,6 +67,23 @@ def stock(html):
         return "in"
     return "out" if value in ("outofstock", "soldout") else "unknown"
 
+def details(html, url):
+    """Name, picture and price of the main product, for the app's cards."""
+    q = r'''\\?"'''  # a quote, escaped or not
+    slug = re.escape(url.rstrip("/").split("/")[-1])
+    text = r'''((?:(?!\\?")[^\n]){1,200}?)'''
+    out = {}
+    title = re.search(q+"title"+q+":"+q+text+q+","+q+"trackingTitle"+q+".{0,300}?"+q+"slug"+q+":"+q+slug+q, html, re.S)
+    image = re.search(q+"slug"+q+":"+q+slug+q+".{0,900}?"+q+"assets"+q+r":\[\{"+q+"src"+q+":"+q+r"(https://cdn[^\"\\]+)", html, re.S)
+    price = re.search(q+"product"+q+r":\{"+q+"name"+q+".{0,300}?"+q+"amount"+q+r":([0-9.]+)", html, re.S)
+    if title:
+        out["name"] = title.group(1).replace("Riftbound: League of Legends TCG", "").strip(" -")
+    if image:
+        out["image"] = image.group(1)
+    if price:
+        out["price"] = float(price.group(1))
+    return out
+
 def name(url):
     return url.rstrip("/").split("/")[-1].replace("-", " ").title()
 
@@ -104,7 +121,11 @@ def main():
         unknown = 0
         for u in sorted(urls):
             try:
-                s = stock(fetch(u))
+                page = fetch(u)
+                s = stock(page)
+                info = details(page, u)
+                if info:
+                    state.setdefault("info", {})[u] = info
             except OSError:
                 s = "unknown"
             unknown += s == "unknown"
