@@ -64,7 +64,16 @@ a.card{-webkit-touch-callout:none}
 .chips .tune[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
 .tune svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tune i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#14100A;font:700 11px/18px system-ui}
+#splash{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0E1320;transition:opacity .4s}
+#splash.gone{opacity:0;pointer-events:none}
+#splash svg{width:120px;height:120px;animation:pop .6s ease-out}
+#splash b{font-size:28px} #splash span{color:var(--gold);font:700 13px system-ui;letter-spacing:.3em}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+nav button{position:relative}
+nav i{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#D93A3A;color:#fff;font:700 11px/18px system-ui;font-style:normal}
+.evt{padding-right:60px}
 </style></head><body>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 192 192"><path d="M96 34l54 62-54 62-54-62z" fill="#E8B84A"/><circle cx="96" cy="96" r="16" fill="#0E1320"/></svg><b>Drop alerts</b><span>RIFTBOUND</span></div>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
 <button id="gear" aria-label="Sources and settings">⚙</button>
 <main id="app"></main>
@@ -113,8 +122,19 @@ function feed(){
     const day=d.toDateString()===today.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([], {month:'long',day:'numeric'});
     const [label,color]=kind(e.title), head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
     const text=data.products?.[e.url]?title(e.url):e.body;
-    return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`);
+    return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${isNew(e)?'● New · ':''}${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`);
   }).join('')+restore('a:');
+}
+let seen=0;
+try{seen=Number(localStorage.getItem('seen'))||0;if(!seen){seen=Date.now();localStorage.setItem('seen',seen)}}catch{}
+function markSeen(){seen=Date.now();try{localStorage.setItem('seen',seen)}catch{}}
+const isNew=e=>Date.parse(e.at)>seen;
+function badge(){
+  const b=document.querySelector('nav [data-v=alerts]');let i=b.querySelector('i');
+  const n=view==='alerts'?0:(data?.events||[]).filter(e=>isNew(e)&&kept('a:'+e.at+e.title+e.url)).length;
+  if(!n){i?.remove();return}
+  if(!i){i=document.createElement('i');b.appendChild(i)}
+  i.textContent=n>9?'9+':n;
 }
 let filter='in',query='',stars=[],panel=false;
 const fresh=()=>({type:'',set:'',max:'',sort:'default'});
@@ -245,21 +265,36 @@ function officialList(){
   }).join('');
   return chip('r',[['us','United States'],['world','Whole world']],region)+(rows||'<p>Nothing to show.</p>');
 }
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem('favStores'))||[]}catch{}
+function toggleStore(name){
+  favs=favs.includes(name)?favs.filter(x=>x!==name):[...favs,name];
+  try{localStorage.setItem('favStores',JSON.stringify(favs))}catch{}
+}
+function eventCard(e,withDay){
+  const d=new Date(e.start),full=e.seats&&e.joined>=e.seats,on=favs.includes(e.store);
+  const seats=e.seats&&e.joined!=null?(full?'Full':`${e.joined} of ${e.seats} spots taken`):'';
+  const at=(withDay?d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})+', ':'')+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  return swipe('e:'+e.id,`<a class="card evt" href="${safe(e.url)}"><span class="tag ${e.kind==='LEARN_TO_PLAY'?'green':e.kind==='PRE_RIFT'?'pink':'blue'}">${esc(KINDS[e.kind]||'Event')} · ${esc(at)}</span><h2>${esc(e.name)}</h2><p>${esc(e.store)}${e.address?'<br>'+esc(e.address):''}</p>${seats?'<p class="'+(full?'pink':'green')+'">'+seats+'</p>':''}</a>`
+    +(e.store?`<button class="star" data-store="${esc(e.store)}" aria-pressed="${on}" aria-label="Star ${esc(e.store)}">${on?'★':'☆'}</button>`:''));
+}
 function nearList(){
   if(!data?.events_checked) return '<p>Store events show here after the watcher next runs.</p>';
   const stale=Date.now()-new Date(data.events_checked)>36e5?' This data is old.':'';
-  const list=(data.local_events||[]).filter(e=>new Date(e.start)>Date.now()-36e5&&kept('e:'+e.id)
-    &&(show_kind==='all'||(show_kind==='TOURNEY'?TOURNEY.includes(e.kind):e.kind===show_kind)));
+  const upcoming=(data.local_events||[]).filter(e=>new Date(e.start)>Date.now()-36e5&&kept('e:'+e.id));
+  const kindOk=e=>show_kind==='all'||show_kind==='MINE'||(show_kind==='TOURNEY'?TOURNEY.includes(e.kind):e.kind===show_kind);
+  const list=upcoming.filter(e=>kindOk(e)&&(show_kind!=='MINE'||favs.includes(e.store)));
+  const mine=show_kind==='all'?upcoming.filter(e=>favs.includes(e.store)).slice(0,3):[];
   let last='';
   const rows=list.slice(0,limit).map(e=>{
-    const d=new Date(e.start),day=d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
-    const full=e.seats&&e.joined>=e.seats;
-    const seats=e.seats&&e.joined!=null?(full?'Full':`${e.joined} of ${e.seats} spots taken`):'';
-    return head+swipe('e:'+e.id,`<a class="card" href="${safe(e.url)}"><span class="tag ${e.kind==='LEARN_TO_PLAY'?'green':e.kind==='PRE_RIFT'?'pink':'blue'}">${esc(KINDS[e.kind]||'Event')} · ${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span><h2>${esc(e.name)}</h2><p>${esc(e.store)}${e.address?'<br>'+esc(e.address):''}</p>${seats?'<p class="'+(full?'pink':'green')+'">'+seats+'</p>':''}</a>`);
+    const day=new Date(e.start).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
+    return head+eventCard(e);
   }).join('');
+  const none=show_kind==='MINE'?(favs.length?'Your starred stores have nothing listed in the next 30 days.':'Tap ☆ on any event to save its store.'):'No events of this kind listed right now.';
   return `<p>Next 30 days within ${esc(data.area)}.${stale}</p>`
-    +chip('k',[['all','All'],['TOURNEY','Tournaments'],['LEARN_TO_PLAY','Learn to Play'],['NEXUS_NIGHT','Nexus Night'],['PRE_RIFT','Pre-Rift']],show_kind)
-    +(rows||'<p>No events of this kind listed right now.</p>')
+    +chip('k',[['all','All'],['MINE','★ My stores'],['TOURNEY','Tournaments'],['LEARN_TO_PLAY','Learn to Play'],['NEXUS_NIGHT','Nexus Night'],['PRE_RIFT','Pre-Rift']].filter(c=>c[0]==='all'||c[0]==='MINE'||c[0]===show_kind||upcoming.some(e=>c[0]==='TOURNEY'?TOURNEY.includes(e.kind):e.kind===c[0])),show_kind)
+    +(mine.length?'<h2 class="section">Your stores next</h2>'+mine.map(e=>eventCard(e,true)).join('')+'<h2 class="section">All events</h2>':'')
+    +(rows||`<p>${none}</p>`)
     +(list.length>limit?`<button class="clear" data-next="1">Show more (${list.length-limit} left)</button>`:'');
 }
 function events(){
@@ -304,6 +339,7 @@ function render(){
       +`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
   }
   app.innerHTML=h;
+  badge();
   document.getElementById('gear').hidden=view==='sources';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 }
@@ -314,15 +350,20 @@ async function load(){
   catch{error='Run the watcher once, then reopen this app.'}
   if(!['topic','search'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-document.getElementById('gear').onclick=()=>{view='sources';render();scrollTo(0,0)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(view==='alerts'&&b.dataset.v!=='alerts')markSeen();view=b.dataset.v;render();scrollTo(0,0)});
+document.getElementById('gear').onclick=()=>{if(view==='alerts')markSeen();view='sources';render();scrollTo(0,0)};
 app.addEventListener('click',e=>{if(e.target.closest('[data-filters]')){panel=!panel;render();return}const go=e.target.closest('[data-go]');if(go){view='events';show_kind=go.dataset.go;limit=20;render();scrollTo(0,0);return}
 const d=e.target.dataset||{};if(d.k){show_kind=d.k;limit=20;render()}if(d.w){where=d.w;render()}if(d.r){region=d.r;render()}
-if(d.restore){gone=gone.filter(k=>!k.startsWith(d.restore));saveGone();render()}if(d.next){limit+=20;render()}if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
+if(d.restore){gone=gone.filter(k=>!k.startsWith(d.restore));saveGone();render()}if(d.next){limit+=20;render()}if(d.store){toggleStore(d.store);render()}if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
 app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
 app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
-try{view=sessionStorage.getItem('view')||view;sessionStorage.removeItem('view')}catch{}
-render();load();
+const splash=document.getElementById('splash');
+const unsplash=()=>{splash.classList.add('gone');setTimeout(()=>splash.remove(),450)};
+let reloaded=false;
+try{const v=sessionStorage.getItem('view');reloaded=!!v;view=v||view;sessionStorage.removeItem('view')}catch{}
+render();
+if(reloaded){splash.remove();load()}
+else{Promise.race([Promise.all([load(),new Promise(f=>setTimeout(f,900))]),new Promise(f=>setTimeout(f,3500))]).finally(unsplash)}
 // Pull down from the top of the page to reload the app and its data
 const ptr=document.getElementById('ptr');
 // Swipe a card left to show Delete, like in iPhone Mail
@@ -371,5 +412,5 @@ async function release(cancelled){
 addEventListener('touchend',()=>release(false));
 addEventListener('touchcancel',()=>release(true));
 setInterval(()=>{const c=document.getElementById('count');if(c)c.innerHTML=countdown()},15000);
-document.addEventListener('visibilitychange',()=>document.hidden||load());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();else if(view==='alerts'&&data)markSeen()});
 </script></body></html>
