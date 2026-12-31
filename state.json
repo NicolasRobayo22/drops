@@ -1,5 +1,5 @@
 {
- "article_info": {
+ "article_info2": {
   "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship": {
    "date": "2026-12-17",
    "title": "Best-Ofs for the North American Championship",
@@ -17,8 +17,13 @@
   },
   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update": {
    "date": "2026-12-14",
+   "picks": "2027-01-11T17:00",
    "title": "January Merch Store Update",
-   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
+   "window": [
+    "2027-01-06T17:00",
+    "2027-01-08T17:00"
+   ]
   },
   "https://playriftbound.com/en-us/news/announcements/legacy-preview-season": {
    "date": "2026-12-18",
@@ -74,8 +79,13 @@
   },
   {
    "date": "2026-12-14",
+   "picks": "2027-01-11T17:00",
    "title": "January Merch Store Update",
-   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
+   "window": [
+    "2027-01-06T17:00",
+    "2027-01-08T17:00"
+   ]
   },
   {
    "date": "2026-11-16",
@@ -123,7 +133,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T01:32:27+00:00",
+ "checked": "2026-12-31T01:37:43+00:00",
  "events": [
   {
    "at": "2026-12-31T00:19:35+00:00",
@@ -368,6 +378,9 @@
    "price": 99.99
   }
  },
+ "known_windows": [
+  "2027-01-06T17:00"
+ ],
  "listing": true,
  "news": [
   "https://playriftbound.com/en-us/news/announcements/2026-creator-activations",
@@ -453,6 +466,13 @@
   "https://playriftbound.com/en-us/news/announcements/vendetta-preview-season",
   "https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks",
   "https://playriftbound.com/en-us/news/announcements/what-to-expect-during-preview-season"
+ ],
+ "picks": [
+  [
+   "2027-01-11T17:00",
+   "January Merch Store Update",
+   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+  ]
  ],
  "problems": [],
  "products": {
