@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T15:20:53+00:00",
+ "checked": "2026-12-31T18:10:40+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T15:20:53+00:00",
+ "events_checked": "2026-12-31T18:10:40+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -604,17 +604,6 @@
  "listing": true,
  "local_events": [
   {
-   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
-   "id": "117723591098528722",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Thursday Nexus Night @ MontasyComicsNYC *Special Holiday Time*",
-   "seats": 16,
-   "start": "2026-12-31T18:00:00Z",
-   "store": "Montasy Comics NYC, Inc",
-   "url": "https://playriftbound.com/en-us/events/117723591098528722"
-  },
-  {
    "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
    "id": "117753095715330139",
    "joined": null,
@@ -628,7 +617,7 @@
   {
    "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
    "id": "117870372395374003",
-   "joined": null,
+   "joined": 1,
    "kind": "NEXUS_NIGHT",
    "name": "Thursday Nexus Night - Best of 1",
    "seats": 16,
@@ -738,7 +727,7 @@
   {
    "address": "30 Mott St, New York, NY 10013, USA",
    "id": "117219932356848905",
-   "joined": 5,
+   "joined": 6,
    "kind": "NEXUS_NIGHT",
    "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
    "seats": 32,
@@ -881,7 +870,7 @@
   {
    "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
    "id": "117740911886142801",
-   "joined": 2,
+   "joined": 3,
    "kind": "NEXUS_NIGHT",
    "name": "Nexus Night",
    "seats": 32,
@@ -1112,7 +1101,7 @@
   {
    "address": "1318 Avenue M, Brooklyn, NY 11230, USA",
    "id": "117859683456707958",
-   "joined": 1,
+   "joined": 2,
    "kind": "NEXUS_NIGHT",
    "name": "Nexus Night 1/7 @ Press Play Cards",
    "seats": 30,
@@ -1255,7 +1244,7 @@
   {
    "address": "148 Pierrepont St, Brooklyn, NY 11201, USA",
    "id": "117164880254925796",
-   "joined": 24,
+   "joined": 25,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Brooklyn Strategist Radiance Summoner Skirmish 2!",
    "seats": 32,
@@ -1332,7 +1321,7 @@
   {
    "address": "471 5th Ave, Brooklyn, NY 11215, USA",
    "id": "117106179277795988",
-   "joined": 31,
+   "joined": 32,
    "kind": "SUMMONER_SKIRMISH",
    "name": "skirmish",
    "seats": 32,
@@ -1387,7 +1376,7 @@
   {
    "address": "185 Broadway, Bayonne, NJ 07002, USA",
    "id": "117186012757415493",
-   "joined": 8,
+   "joined": 9,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Radiance Summoner Skirmish II",
    "seats": 16,
@@ -1607,7 +1596,7 @@
   {
    "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
    "id": "117769349080078750",
-   "joined": 1,
+   "joined": 2,
    "kind": "NEXUS_NIGHT",
    "name": "Lumius Friday Nexus Night",
    "seats": 16,
@@ -1937,7 +1926,7 @@
   {
    "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
    "id": "117573369516652769",
-   "joined": 20,
+   "joined": 21,
    "kind": "PRE_RIFT",
    "name": "Cards Corner Legacy Pre-Rift",
    "seats": 32,
@@ -1981,7 +1970,7 @@
   {
    "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
    "id": "117611112001592339",
-   "joined": 14,
+   "joined": 15,
    "kind": "PRE_RIFT",
    "name": "Gamer's Choice Legacy Pre-Rift 1",
    "seats": 18,
@@ -2102,7 +2091,7 @@
   {
    "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
    "id": "117769351549550242",
-   "joined": 2,
+   "joined": 3,
    "kind": "NEXUS_NIGHT",
    "name": "Lumius Friday Nexus Night",
    "seats": 16,
@@ -2212,7 +2201,7 @@
   {
    "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
    "id": "117520599090886343",
-   "joined": 24,
+   "joined": 25,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 32,
@@ -2938,7 +2927,7 @@
   {
    "address": "50 Bowery, New York, NY 10013, USA",
    "id": "117590930441507755",
-   "joined": 35,
+   "joined": 36,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift #1 @ OS NYC (12pm)",
    "seats": 36,
@@ -3158,7 +3147,7 @@
   {
    "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
    "id": "117520604872734411",
-   "joined": 17,
+   "joined": 18,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 32,
@@ -3389,7 +3378,7 @@
   {
    "address": "6607 20th Ave, Brooklyn, NY 11204, USA",
    "id": "117520516922555416",
-   "joined": 5,
+   "joined": 6,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 24,
@@ -3411,7 +3400,7 @@
   {
    "address": "60-73 Myrtle Ave 1St Floor, Ridgewood, NY 11385, USA",
    "id": "117583035609391101",
-   "joined": 10,
+   "joined": 11,
    "kind": "PRE_RIFT",
    "name": "GameDay's Pre-Rift: Legacy Sealed \u2014 1/26",
    "seats": 36,
@@ -3752,7 +3741,7 @@
   {
    "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
    "id": "117769358032371393",
-   "joined": 1,
+   "joined": 2,
    "kind": "NEXUS_NIGHT",
    "name": "Lumius Friday Nexus Night",
    "seats": 16,
