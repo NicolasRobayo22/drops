@@ -55,15 +55,17 @@ def news_urls():
     slugs = re.findall(r"/en-us/news/announcements/([a-z0-9][a-z0-9-]+)", html)
     return {NEWS + s for s in slugs}
 
+# Riot embeds the main product as "product":{"name":...,"availability":"inStock"}
+# (quotes are backslash-escaped in the page). Menus and related items use other shapes.
+MAIN = re.compile(r'''\\?"product\\?":\{\\?"name\\?":.{0,600}?\\?"availability\\?":\\?"([A-Za-z_]+)''', re.S)
+
 def stock(html):
-    """'in', 'out' or 'unknown'. Structured data first, page wording second."""
-    tags = re.findall(r'"availability"\s*:\s*"[^"]*?(InStock|PreOrder|OutOfStock|SoldOut)"', html)
-    if tags:
-        return "in" if {"InStock", "PreOrder"} & set(tags) else "out"
-    text = html.lower()
-    if "out of stock" in text or "sold out" in text:
-        return "out"
-    return "in" if "add to cart" in text else "unknown"
+    """'in', 'out' or 'unknown', read from the main product only."""
+    found = MAIN.search(html)
+    value = found.group(1).lower().replace("_", "") if found else ""
+    if value in ("instock", "preorder", "backorder"):
+        return "in"
+    return "out" if value in ("outofstock", "soldout") else "unknown"
 
 def name(url):
     return url.rstrip("/").split("/")[-1].replace("-", " ").title()
@@ -136,7 +138,7 @@ def main():
     if problems and state.get("warned") != today:
         notify("Watcher problem", "\n".join(problems), NEWS)
         state["warned"] = today
-    week = "v2-%d-%d" % now.isocalendar()[:2]
+    week = "v3-%d-%d" % now.isocalendar()[:2]
     if first or state.get("week") != week:
         count = len(state.get("products", {}))
         notify("Watcher is running", f"Tracking {count} Riot products. Problems: {len(problems)}",
