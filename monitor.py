@@ -161,14 +161,14 @@ def article(url):
 
 def latest(listed, cache):
     """Newest articles for the app. Each page is read once, then remembered."""
-    for u in listed[:12]:
+    for u in listed[:40]:  # the news page is not strictly newest first
         if u not in cache:
             try:
                 cache[u] = article(u)
             except (OSError, ValueError) as e:
                 print("article failed:", u, e)
-    items = [cache[u] for u in listed[:12] if u in cache]
-    return sorted(items, key=lambda a: a["date"], reverse=True) if all(a["date"] for a in items) else items
+    items = [cache[u] for u in listed[:40] if u in cache]
+    return sorted(items, key=lambda a: a["date"], reverse=True)[:12]
 
 def name(url):
     return url.rstrip("/").split("/")[-1].replace("-", " ").title()
@@ -197,6 +197,10 @@ def main():
         state["news"] = sorted(urls | set(state.get("news", [])))
         state["articles"] = latest(listed, state.setdefault("article_info2", {}))
         state.pop("article_info", None)
+        print("posts on the news page:", len(listed))
+        for a in state["article_info2"].values():
+            if "window" in a or "picks" in a or a.get("unread"):
+                print("drawing dates:", a["title"], a.get("window"), a.get("picks"), "UNREAD" if a.get("unread") else "")
         print("news:", [(a["date"], a["title"]) for a in state["articles"]])
     except (OSError, ValueError) as e:
         problems.append(f"Riot news: {e}")
