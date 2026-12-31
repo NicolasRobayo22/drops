@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T07:10:59+00:00",
+ "checked": "2026-12-31T15:20:53+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T07:10:59+00:00",
+ "events_checked": "2026-12-31T15:20:53+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -628,7 +628,7 @@
   {
    "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
    "id": "117870372395374003",
-   "joined": 1,
+   "joined": null,
    "kind": "NEXUS_NIGHT",
    "name": "Thursday Nexus Night - Best of 1",
    "seats": 16,
@@ -1332,7 +1332,7 @@
   {
    "address": "471 5th Ave, Brooklyn, NY 11215, USA",
    "id": "117106179277795988",
-   "joined": 32,
+   "joined": 31,
    "kind": "SUMMONER_SKIRMISH",
    "name": "skirmish",
    "seats": 32,
@@ -2683,6 +2683,17 @@
    "url": "https://playriftbound.com/en-us/events/117548248971633434"
   },
   {
+   "address": "171 Main St, Little Ferry, NJ 07643, USA",
+   "id": "117600513650804660",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Zonk\u2019s Legacy Pre Rift!",
+   "seats": 8,
+   "start": "2027-01-23T20:00:00Z",
+   "store": "Zonk\u2019s Pop Culture World",
+   "url": "https://playriftbound.com/en-us/events/117600513650804660"
+  },
+  {
    "address": "66-73 69th St, Middle Village, NY 11379, USA",
    "id": "117520974349684896",
    "joined": 9,
@@ -2791,17 +2802,6 @@
    "start": "2027-01-23T23:00:00Z",
    "store": "Card House",
    "url": "https://playriftbound.com/en-us/events/117572671995679144"
-  },
-  {
-   "address": "171 Main St, Little Ferry, NJ 07643, USA",
-   "id": "117600513650804660",
-   "joined": null,
-   "kind": "PRE_RIFT",
-   "name": "Zonk\u2019s Legacy Pre Rift!",
-   "seats": 10,
-   "start": "2027-01-23T23:00:00Z",
-   "store": "Zonk\u2019s Pop Culture World",
-   "url": "https://playriftbound.com/en-us/events/117600513650804660"
   },
   {
    "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
