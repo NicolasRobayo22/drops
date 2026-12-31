@@ -223,8 +223,11 @@ def parse_event(node):
         return None
     config = t.get("config") or {}
     joined = [c.get("count") for c in t.get("registrantCounts") or [] if c.get("status") == "REGISTERED"]
+    kind = config.get("tournamentType") or ""
+    if re.search(r"learn\s*(?:to|2)\s*play", t["name"], re.I):
+        kind = "LEARN_TO_PLAY"  # some stores only say so in the title
     return {"id": t["id"], "name": t["name"], "start": t["startsAt"],
-            "kind": config.get("tournamentType") or "",
+            "kind": kind,
             "store": store.get("name") or "",
             "address": (t.get("tournamentLocation") or {}).get("formattedAddress") or "",
             "seats": config.get("participantCapacity"), "joined": joined[0] if joined else None,
@@ -372,6 +375,11 @@ def coming(state, listed, now):
     for u, found in cache.items():
         for name_, start, end in found:
             merged.setdefault(name_, {}).setdefault((start, end), u)
+    # A date that is really another product's (Proving Grounds listed under a set) is not a disagreement
+    for n, options in merged.items():
+        for when in list(options):
+            if len(options) > 1 and any(m != n and m.endswith("release") and list(o) == [when] for m, o in merged.items()):
+                del options[when]
     today = (now - dt.timedelta(days=1)).date().isoformat()
     return sorted(({"name": n, "start": start, "end": end, "url": u, "disputed": len(options) > 1}
                    for n, options in merged.items() for (start, end), u in options.items() if end >= today),
@@ -467,7 +475,11 @@ def main():
         state["seen_learn"] = sorted(set(beginner) | set(state.get("seen_learn", [])))[-300:]
         state["local_events"] = found
         state["events_checked"] = now.isoformat(timespec="seconds")
+        kinds = {}
+        for e in found:
+            kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
         print(f"events: {len(found)} within {MILES} miles,", len(beginner), "learn to play")
+        print("event types:", kinds)
     except (OSError, ValueError, KeyError, TypeError, LookupError) as e:
         problems.append(f"Riot events: {e}")
     state["area"] = f"{MILES} miles of Midtown Manhattan"
