@@ -1,6 +1,6 @@
 {
  "area": "15 miles of Midtown Manhattan",
- "article_info2": {
+ "article_info3": {
   "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images": {
    "date": "2026-07-17",
    "title": "A Note on Vendetta Card Images",
@@ -58,7 +58,9 @@
   },
   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update": {
    "date": "2026-12-14",
+   "item": "Legacy Booster Display",
    "picks": "2027-01-11T17:00",
+   "region": "North America and Europe",
    "title": "January Merch Store Update",
    "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
    "window": [
@@ -134,7 +136,9 @@
   },
   "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update": {
    "date": "2026-09-17",
+   "item": "Radiance Booster Display",
    "picks": "2026-10-05T16:00",
+   "region": "North America and Europe",
    "title": "Radiance Merch Store Update",
    "url": "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update",
    "window": [
@@ -184,7 +188,9 @@
   },
   "https://playriftbound.com/en-us/news/announcements/september-merch-store-update": {
    "date": "2026-09-03",
+   "item": "Vendetta Booster Display",
    "picks": "2026-09-14T16:00",
+   "region": "North America and Europe",
    "title": "September Merch Store Update",
    "url": "https://playriftbound.com/en-us/news/announcements/september-merch-store-update",
    "window": [
@@ -231,7 +237,9 @@
   },
   {
    "date": "2026-12-14",
+   "item": "Legacy Booster Display",
    "picks": "2027-01-11T17:00",
+   "region": "North America and Europe",
    "title": "January Merch Store Update",
    "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
    "window": [
@@ -285,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T02:23:02+00:00",
+ "checked": "2026-12-31T02:43:09+00:00",
  "coming": [
   {
    "disputed": false,
@@ -399,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T02:23:02+00:00",
+ "events_checked": "2026-12-31T02:43:09+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -3924,17 +3932,17 @@
  "picks": [
   [
    "2026-09-14T16:00",
-   "September Merch Store Update",
+   "Vendetta Booster Display drawing",
    "https://playriftbound.com/en-us/news/announcements/september-merch-store-update"
   ],
   [
    "2026-10-05T16:00",
-   "Radiance Merch Store Update",
+   "Radiance Booster Display drawing",
    "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update"
   ],
   [
    "2027-01-11T17:00",
-   "January Merch Store Update",
+   "Legacy Booster Display drawing",
    "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
   ]
  ],
@@ -4417,22 +4425,28 @@
  "week": "v3-2026-53",
  "windows": [
   [
-   "September Merch Store Update",
+   "Vendetta Booster Display drawing",
    "2026-09-08T16:00",
    "2026-09-10T16:00",
-   "https://playriftbound.com/en-us/news/announcements/september-merch-store-update"
+   "https://playriftbound.com/en-us/news/announcements/september-merch-store-update",
+   "Vendetta Booster Display",
+   "North America and Europe"
   ],
   [
-   "Radiance Merch Store Update",
+   "Radiance Booster Display drawing",
    "2026-09-25T16:00",
    "2026-09-30T16:00",
-   "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update"
+   "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update",
+   "Radiance Booster Display",
+   "North America and Europe"
   ],
   [
-   "January Merch Store Update",
+   "Legacy Booster Display drawing",
    "2027-01-06T17:00",
    "2027-01-08T17:00",
-   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+   "https://playriftbound.com/en-us/news/announcements/january-merch-store-update",
+   "Legacy Booster Display",
+   "North America and Europe"
   ]
  ]
 }
