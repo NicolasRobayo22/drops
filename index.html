@@ -75,6 +75,7 @@ nav i{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;
 #glist{display:flex;flex-direction:column;gap:10px}
 .like{color:var(--gold)}
 #gsearch{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px system-ui;padding:0 14px}
+.source{color:var(--gold);text-underline-offset:3px}
 </style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 192 192"><path d="M96 34l54 62-54 62-54-62z" fill="#E8B84A"/><circle cx="96" cy="96" r="16" fill="#0E1320"/></svg><b>Drop alerts</b><span>RIFTBOUND</span></div>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
@@ -248,19 +249,10 @@ const ZONES=[['America/New_York','New York (Eastern)'],['America/Chicago','Chica
 function zoneCard(){
   const opt=(v,n)=>`<option value="${v}"${tz===v?' selected':''}>${esc(n)}</option>`;
   let all=[];try{all=Intl.supportedValuesOf('timeZone')}catch{}
-  return '<div class="card"><label for="tz">Time zone for times in this app</label><select id="tz">'
+  return '<div class="card"><span class="tag">Time zone</span><label for="tz">Times in this app</label><select id="tz">'
     +opt('','Automatic (same as this phone)')+'<optgroup label="Common">'+ZONES.map(x=>opt(x[0],x[1])).join('')+'</optgroup>'
     +(all.length?'<optgroup label="All time zones">'+all.filter(v=>!ZONES.some(x=>x[0]===v)).map(v=>opt(v,v.replace(/_/g,' '))).join('')+'</optgroup>':'')
     +`</select><p>Now: ${esc(new Date().toLocaleString([], z({weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})))}</p></div>`;
-}
-function topic(){try{return localStorage.getItem('topic')||''}catch{return ''}}
-async function test(){
-  const t=document.getElementById('topic').value.trim(),out=document.getElementById('out');
-  if(!/^[\w-]{1,64}$/.test(t)){out.textContent='Enter your ntfy topic name (letters, numbers, - or _).';return}
-  try{localStorage.setItem('topic',t)}catch{}
-  try{const r=await fetch('https://ntfy.sh/'+t,{method:'POST',body:'Test from your drop alerts app'});
-    out.textContent=r.ok?'Sent. Check your phone for it.':'Failed: '+r.status}
-  catch{out.textContent='Could not reach ntfy.'}
 }
 const KINDS={NEXUS_NIGHT:'Nexus Night',NEXUS_CUP:'Nexus Cup',SUMMONER_SKIRMISH:'Summoner Skirmish',CHALLENGE_SERIES:'Challenge Series',SHOWDOWN_SERIES:'Showdown Series',OPEN_PLAY:'Open Play',LEARN_TO_PLAY:'Learn to Play',PRE_RIFT:'Pre-Rift'};
 let show_kind='all',limit=20,where='near',region='us';
@@ -396,7 +388,7 @@ function glossary(){
 }
 function learn(){
   const top='<h1>Learn</h1>'+chip('l',[['guide','Guide'],['words','Glossary']],learnTab);
-  if(learnTab==='words') return top+`<input id="gsearch" type="search" aria-label="Search the glossary" placeholder="Search a word, or a Magic term like tap" value="${esc(word)}"><p>Short meanings. The card text and official rules come first.</p>${data?.glossary?`<p><a href="${safe(data.glossary.url)}">Keywords checked against the Core Rules dated ${esc(data.glossary.date)}</a></p>`:''}<div id="glist">${glossary()}</div>`;
+  if(learnTab==='words') return top+`<input id="gsearch" type="search" aria-label="Search the glossary" placeholder="Search a word, or a Magic term like tap" value="${esc(word)}"><p>Short meanings. The card text and official rules come first.</p>${data?.glossary?`<p><a class="source" href="${safe(data.glossary.url)}">Keywords checked against the Core Rules dated ${esc(data.glossary.date)}</a></p>`:''}<div id="glist">${glossary()}</div>`;
   const rules=data?.rules||[];
   return top+'<h2 class="section">Start here</h2>'
     +video('DMXztr0OOXc','Learn to Play','The video on Riot\'s How to Play page')
@@ -429,7 +421,7 @@ function render(){
       +card('WATCHED','Store events and rules','Events near you and rule updates','https://playriftbound.com/en-us/events/')
       +card('WATCHED','Riftbound news','New announcements','https://playriftbound.com/en-us/news/announcements/')
       +card('NOT WATCHED HERE','Amazon, Walmart, Target, Best Buy','Set alerts on Restock Buddy','https://restockbuddy.app/brands/riftbound')
-      +zoneCard()+`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
+      +zoneCard();
   }
   app.innerHTML=h;
   badge();
@@ -448,7 +440,7 @@ async function load(){
       if(!data||d.checked>=data.checked)data=d;ok=true;break}catch{}
   }
   error=ok?'':'Run the watcher once, then reopen this app.';
-  if(!['topic','search','gsearch'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
+  if(!['search','gsearch'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(view==='alerts'&&b.dataset.v!=='alerts')markSeen();view=b.dataset.v;render();scrollTo(0,0)});
 document.getElementById('gear').onclick=()=>{if(view==='alerts')markSeen();view='sources';render();scrollTo(0,0)};
