@@ -1,4 +1,5 @@
 {
+ "area": "15 miles of Midtown Manhattan",
  "article_info2": {
   "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images": {
    "date": "2026-07-17",
@@ -284,7 +285,65 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T01:44:00+00:00",
+ "checked": "2026-12-31T02:08:18+00:00",
+ "coming": [
+  {
+   "disputed": false,
+   "end": "2027-01-28",
+   "name": "Legacy Pre-Rift",
+   "start": "2027-01-22",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-01-29",
+   "name": "Legacy release",
+   "start": "2027-01-29",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-02-19",
+   "name": "Legacy release",
+   "start": "2027-02-19",
+   "url": "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/"
+  },
+  {
+   "disputed": false,
+   "end": "2027-02-19",
+   "name": "Proving Grounds, 2nd Edition release",
+   "start": "2027-02-19",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-04-29",
+   "name": "The Reckoning Pre-Rift",
+   "start": "2027-04-23",
+   "url": "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-04-30",
+   "name": "The Reckoning release",
+   "start": "2027-04-30",
+   "url": "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-06-29",
+   "name": "The Reckoning Pre-Rift",
+   "start": "2027-06-23",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/"
+  },
+  {
+   "disputed": true,
+   "end": "2027-06-30",
+   "name": "The Reckoning release",
+   "start": "2027-06-30",
+   "url": "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/"
+  }
+ ],
  "events": [
   {
    "at": "2026-12-31T01:44:47+00:00",
@@ -347,6 +406,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
+ "events_checked": "2026-12-31T02:08:18+00:00",
  "info": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
    "created": "2026-09-02",
@@ -541,6 +601,3176 @@
   "2027-01-06T17:00"
  ],
  "listing": true,
+ "local_events": [
+  {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117723591098528722",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ MontasyComicsNYC *Special Holiday Time*",
+   "seats": 16,
+   "start": "2026-12-31T18:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117723591098528722"
+  },
+  {
+   "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
+   "id": "117753095715330139",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at Manifest",
+   "seats": 16,
+   "start": "2026-12-31T23:00:00Z",
+   "store": "Manifest Comics and Cards",
+   "url": "https://playriftbound.com/en-us/events/117753095715330139"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117870372395374003",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night - Best of 1",
+   "seats": 16,
+   "start": "2026-12-31T23:30:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117870372395374003"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117702120371650412",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-01T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117702120371650412"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117707648882151862",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Cards Corner Weekly Nexus",
+   "seats": 28,
+   "start": "2027-01-01T00:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117707648882151862"
+  },
+  {
+   "address": "1012 Grand Street FL3 FL2, Hoboken, NJ 07030, USA",
+   "id": "117751232366996598",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at Play! Hoboken",
+   "seats": 16,
+   "start": "2027-01-01T23:00:00Z",
+   "store": "Play! Hoboken",
+   "url": "https://playriftbound.com/en-us/events/117751232366996598"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876537558573170",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 6:30pm at Niu Gaming  (First game of the New Year)",
+   "seats": 16,
+   "start": "2027-01-01T23:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876537558573170"
+  },
+  {
+   "address": "37-20 Prince St, Flushing, NY 11354, USA",
+   "id": "117730939188303775",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Fastbreak Nexus Night",
+   "seats": 16,
+   "start": "2027-01-02T00:00:00Z",
+   "store": "Fastbreak Trading NYC X Inception TCG",
+   "url": "https://playriftbound.com/en-us/events/117730939188303775"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283435363076",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-02T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283435363076"
+  },
+  {
+   "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
+   "id": "117068847718649133",
+   "joined": 24,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Radiance Skirmish",
+   "seats": 24,
+   "start": "2027-01-02T16:00:00Z",
+   "store": "GamesinaDungeon",
+   "url": "https://playriftbound.com/en-us/events/117068847718649133"
+  },
+  {
+   "address": "120 Market St, Clifton, NJ 07012, USA",
+   "id": "117814209507729540",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at Noon",
+   "seats": 16,
+   "start": "2027-01-02T17:30:00Z",
+   "store": "Final Turn Gaming",
+   "url": "https://playriftbound.com/en-us/events/117814209507729540"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117865595914040893",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Cards Corner Weekly Nexus",
+   "seats": 28,
+   "start": "2027-01-02T18:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117865595914040893"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117219932356848905",
+   "joined": 4,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
+   "seats": 32,
+   "start": "2027-01-02T20:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117219932356848905"
+  },
+  {
+   "address": "112-02 Roosevelt Ave, Flushing, NY 11368, USA",
+   "id": "117267155885748187",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound - $10 Nexus Night Tournament 01022027",
+   "seats": 16,
+   "start": "2027-01-02T20:00:00Z",
+   "store": "Card Quest Inc.",
+   "url": "https://playriftbound.com/en-us/events/117267155885748187"
+  },
+  {
+   "address": "66-73 69th St, Middle Village, NY 11379, USA",
+   "id": "117871653309792023",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Chat TCG's Saturday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-02T20:30:00Z",
+   "store": "Chat TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117871653309792023"
+  },
+  {
+   "address": "78 Main St, Hackensack, NJ 07601, USA",
+   "id": "117147285569927101",
+   "joined": 32,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Summoner Skirmish @ Card House",
+   "seats": 32,
+   "start": "2027-01-02T21:00:00Z",
+   "store": "Card House",
+   "url": "https://playriftbound.com/en-us/events/117147285569927101"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117870369368921522",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus Night - Best of 3",
+   "seats": 24,
+   "start": "2027-01-02T21:00:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117870369368921522"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876545746476153",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming!",
+   "seats": 16,
+   "start": "2027-01-02T22:00:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876545746476153"
+  },
+  {
+   "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
+   "id": "117765076288946800",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus Nights at HoloSQ",
+   "seats": 12,
+   "start": "2027-01-02T23:30:00Z",
+   "store": "HOLOSQ LLC",
+   "url": "https://playriftbound.com/en-us/events/117765076288946800"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718123525828049",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Sunday Nexus Day",
+   "seats": 16,
+   "start": "2027-01-03T17:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718123525828049"
+  },
+  {
+   "address": "96-11 Metropolitan Ave, Flushing, NY 11375, USA",
+   "id": "117808721663753001",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-03T18:00:00Z",
+   "store": "Royal Sports & Entertainment",
+   "url": "https://playriftbound.com/en-us/events/117808721663753001"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117870366251701681",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Sunday Nexus Night - Best of 1",
+   "seats": 24,
+   "start": "2027-01-03T19:00:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117870366251701681"
+  },
+  {
+   "address": "66-73 69th St, Middle Village, NY 11379, USA",
+   "id": "117871656332312344",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Chat TCG's Sunday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-03T19:00:00Z",
+   "store": "Chat TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117871656332312344"
+  },
+  {
+   "address": "3189 Richmond Rd, Staten Island, NY 10306, USA",
+   "id": "117793054619709011",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at Amazing games TCG December",
+   "seats": 16,
+   "start": "2027-01-03T20:00:00Z",
+   "store": "Amazing Games TCG",
+   "url": "https://playriftbound.com/en-us/events/117793054619709011"
+  },
+  {
+   "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
+   "id": "117740911886142801",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 32,
+   "start": "2027-01-03T21:00:00Z",
+   "store": "Brooklyn Wasteland Games",
+   "url": "https://playriftbound.com/en-us/events/117740911886142801"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283455743103",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-03T21:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283455743103"
+  },
+  {
+   "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
+   "id": "117877529162623702",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Sunday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-03T21:00:00Z",
+   "store": "Gaming Universe Corp",
+   "url": "https://playriftbound.com/en-us/events/117877529162623702"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117812030167458161",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ OS NYC",
+   "seats": 32,
+   "start": "2027-01-04T23:30:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117812030167458161"
+  },
+  {
+   "address": "1462 1st Ave, New York, NY 10075, USA",
+   "id": "117747615246533648",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "MONDAY NEXUS NIGHTS @ HEX EAST",
+   "seats": 32,
+   "start": "2027-01-05T00:00:00Z",
+   "store": "Hex & Company East",
+   "url": "https://playriftbound.com/en-us/events/117747615246533648"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117814358067947034",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights at Four Winds",
+   "seats": 24,
+   "start": "2027-01-05T00:00:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117814358067947034"
+  },
+  {
+   "address": "2033 Lemoine Ave suite 200, Fort Lee, NJ 07024, USA",
+   "id": "117861533279204633",
+   "joined": 2,
+   "kind": "NEXUS_NIGHT",
+   "name": "Stage2TCG Nexus Night",
+   "seats": 24,
+   "start": "2027-01-05T00:00:00Z",
+   "store": "Stage2TCG",
+   "url": "https://playriftbound.com/en-us/events/117861533279204633"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117288621213364515",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ Nxt Legaci Gaming",
+   "seats": 16,
+   "start": "2027-01-05T23:00:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117288621213364515"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714128658125284",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-05T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714128658125284"
+  },
+  {
+   "address": "2911 Broadway, New York, NY 10025, USA",
+   "id": "117712123171638627",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "TUESDAY NEXUS NIGHT @ HEX WEST",
+   "seats": 32,
+   "start": "2027-01-06T00:00:00Z",
+   "store": "Hex & Company West",
+   "url": "https://playriftbound.com/en-us/events/117712123171638627"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117831124886085113",
+   "joined": 2,
+   "kind": "NEXUS_NIGHT",
+   "name": "NEXUS NIGHT",
+   "seats": 32,
+   "start": "2027-01-06T00:00:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117831124886085113"
+  },
+  {
+   "address": "44-01 Northern Blvd Unit B, Long Island City, NY 11101, USA",
+   "id": "117859294521501306",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-06T00:00:00Z",
+   "store": "Laughing Floor Inc",
+   "url": "https://playriftbound.com/en-us/events/117859294521501306"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117747164484224718",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-06T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117747164484224718"
+  },
+  {
+   "address": "230 Thompson St, New York, NY 10012, USA",
+   "id": "117796381178283077",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ The Uncommons 1/6/27",
+   "seats": 28,
+   "start": "2027-01-06T23:30:00Z",
+   "store": "The Uncommons",
+   "url": "https://playriftbound.com/en-us/events/117796381178283077"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718121386864058",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Wednesday Nexus Nights",
+   "seats": 16,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718121386864058"
+  },
+  {
+   "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
+   "id": "117786296612017942",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus Night",
+   "seats": 32,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Daves Time Warp",
+   "url": "https://playriftbound.com/en-us/events/117786296612017942"
+  },
+  {
+   "address": "874 4th Ave, Brooklyn, NY 11232, USA",
+   "id": "117799731660435970",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Next Level Nexus Night",
+   "seats": 32,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Next Level",
+   "url": "https://playriftbound.com/en-us/events/117799731660435970"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117813512475805936",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-06 Saga Concepts Nexus Night",
+   "seats": 20,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117813512475805936"
+  },
+  {
+   "address": "2059 86th St 3rd Floor, Brooklyn, NY 11214, USA",
+   "id": "117871987642955570",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Next Move Nexus Night",
+   "seats": 16,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Next Move Cafe",
+   "url": "https://playriftbound.com/en-us/events/117871987642955570"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117700771903566558",
+   "joined": 2,
+   "kind": "NEXUS_NIGHT",
+   "name": "FIreside Cafe Nexus Night",
+   "seats": 32,
+   "start": "2027-01-07T23:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117700771903566558"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117748336349100941",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ Hex USQ",
+   "seats": 32,
+   "start": "2027-01-08T00:00:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117748336349100941"
+  },
+  {
+   "address": "1318 Avenue M, Brooklyn, NY 11230, USA",
+   "id": "117859683456707958",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night 1/7 @ Press Play Cards",
+   "seats": 30,
+   "start": "2027-01-08T00:00:00Z",
+   "store": "Press Play Cards",
+   "url": "https://playriftbound.com/en-us/events/117859683456707958"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117865603951677761",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Cards Corner Weekly Nexus",
+   "seats": 28,
+   "start": "2027-01-08T00:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117865603951677761"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117725468399866451",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights at Four Winds",
+   "seats": 24,
+   "start": "2027-01-08T00:30:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117725468399866451"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117611435835374821",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Friday Nexus Night @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-08T23:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117611435835374821"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714101444988494",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-08T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714101444988494"
+  },
+  {
+   "address": "171 Main St, Little Ferry, NJ 07643, USA",
+   "id": "117751917833915406",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night At Zonk\u2019s",
+   "seats": 8,
+   "start": "2027-01-08T23:00:00Z",
+   "store": "Zonk\u2019s Pop Culture World",
+   "url": "https://playriftbound.com/en-us/events/117751917833915406"
+  },
+  {
+   "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
+   "id": "117769343713794414",
+   "joined": 4,
+   "kind": "NEXUS_NIGHT",
+   "name": "Lumius Friday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-08T23:00:00Z",
+   "store": "LUMIUS INC",
+   "url": "https://playriftbound.com/en-us/events/117769343713794414"
+  },
+  {
+   "address": "7511 13th Ave, Brooklyn, NY 11228, USA",
+   "id": "117130113396342464",
+   "joined": 18,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Radiance Summoner Skirmish II",
+   "seats": 18,
+   "start": "2027-01-08T23:30:00Z",
+   "store": "Collectibles N' Kicks",
+   "url": "https://playriftbound.com/en-us/events/117130113396342464"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876552000807122",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 6:30 pm at Niu Gaming!",
+   "seats": 16,
+   "start": "2027-01-08T23:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876552000807122"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283466839455",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-09T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283466839455"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117831126868395190",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "NEXUS NIGHT",
+   "seats": 32,
+   "start": "2027-01-09T00:00:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117831126868395190"
+  },
+  {
+   "address": "217 Montrose Ave, Brooklyn, NY 11206, USA",
+   "id": "117846040743350683",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 8,
+   "start": "2027-01-09T00:30:00Z",
+   "store": "The Collector Cubby",
+   "url": "https://playriftbound.com/en-us/events/117846040743350683"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714103615508812",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-09T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714103615508812"
+  },
+  {
+   "address": "148 Pierrepont St, Brooklyn, NY 11201, USA",
+   "id": "117164880254925796",
+   "joined": 23,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Brooklyn Strategist Radiance Summoner Skirmish 2!",
+   "seats": 32,
+   "start": "2027-01-09T16:00:00Z",
+   "store": "The Brooklyn Strategist",
+   "url": "https://playriftbound.com/en-us/events/117164880254925796"
+  },
+  {
+   "address": "1685 E 15th St, Brooklyn, NY 11229, USA",
+   "id": "117106301011302736",
+   "joined": 10,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Kings Games Radiance Summoner Skirmish II",
+   "seats": 32,
+   "start": "2027-01-09T18:00:00Z",
+   "store": "Kings Games",
+   "url": "https://playriftbound.com/en-us/events/117106301011302736"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117130496505121230",
+   "joined": 23,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Summoner's Skirmish (January) @ Nxt Legaci Gaming",
+   "seats": 32,
+   "start": "2027-01-09T19:00:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117130496505121230"
+  },
+  {
+   "address": "112-02 Roosevelt Ave, Flushing, NY 11368, USA",
+   "id": "117267158978436046",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound - $10 Nexus Night Tournament 01092027",
+   "seats": 16,
+   "start": "2027-01-09T20:00:00Z",
+   "store": "Card Quest Inc.",
+   "url": "https://playriftbound.com/en-us/events/117267158978436046"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117788708869516995",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
+   "seats": 32,
+   "start": "2027-01-09T20:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117788708869516995"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876559697158360",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming!",
+   "seats": 16,
+   "start": "2027-01-09T22:00:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876559697158360"
+  },
+  {
+   "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
+   "id": "117765080713801334",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus Nights at HoloSQ",
+   "seats": 12,
+   "start": "2027-01-09T23:30:00Z",
+   "store": "HOLOSQ LLC",
+   "url": "https://playriftbound.com/en-us/events/117765080713801334"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117106179277795988",
+   "joined": 32,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "skirmish",
+   "seats": 32,
+   "start": "2027-01-10T15:30:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117106179277795988"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718648038688405",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Sunday Nexus Day",
+   "seats": 16,
+   "start": "2027-01-10T17:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718648038688405"
+  },
+  {
+   "address": "96-11 Metropolitan Ave, Flushing, NY 11375, USA",
+   "id": "117808724355600223",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-10T18:00:00Z",
+   "store": "Royal Sports & Entertainment",
+   "url": "https://playriftbound.com/en-us/events/117808724355600223"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117865605475865613",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Cards Corner Weekly Nexus",
+   "seats": 28,
+   "start": "2027-01-10T18:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117865605475865613"
+  },
+  {
+   "address": "185 Broadway, Bayonne, NJ 07002, USA",
+   "id": "117186012757415493",
+   "joined": 8,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Radiance Summoner Skirmish II",
+   "seats": 16,
+   "start": "2027-01-10T18:30:00Z",
+   "store": "Mom and Pop Shop Collectibles LLC",
+   "url": "https://playriftbound.com/en-us/events/117186012757415493"
+  },
+  {
+   "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
+   "id": "117158013965243060",
+   "joined": 16,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "League of Legends : Radiance Summoner Skirmish 2",
+   "seats": 36,
+   "start": "2027-01-10T19:00:00Z",
+   "store": "Brooklyn Wasteland Games",
+   "url": "https://playriftbound.com/en-us/events/117158013965243060"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283488824535",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-10T21:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283488824535"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117812034885019818",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ OS NYC",
+   "seats": 32,
+   "start": "2027-01-11T23:30:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117812034885019818"
+  },
+  {
+   "address": "1462 1st Ave, New York, NY 10075, USA",
+   "id": "117747621062525969",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "MONDAY NEXUS NIGHTS @ HEX EAST",
+   "seats": 32,
+   "start": "2027-01-12T00:00:00Z",
+   "store": "Hex & Company East",
+   "url": "https://playriftbound.com/en-us/events/117747621062525969"
+  },
+  {
+   "address": "2033 Lemoine Ave suite 200, Fort Lee, NJ 07024, USA",
+   "id": "117861533962876186",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Stage2TCG Nexus Night",
+   "seats": 24,
+   "start": "2027-01-12T00:00:00Z",
+   "store": "Stage2TCG",
+   "url": "https://playriftbound.com/en-us/events/117861533962876186"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117288649417962748",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ Nxt Legaci Gaming",
+   "seats": 16,
+   "start": "2027-01-12T23:00:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117288649417962748"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714130887925494",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-12T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714130887925494"
+  },
+  {
+   "address": "44-01 Northern Blvd Unit B, Long Island City, NY 11101, USA",
+   "id": "117859298346247804",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-13T00:00:00Z",
+   "store": "Laughing Floor Inc",
+   "url": "https://playriftbound.com/en-us/events/117859298346247804"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117747164850767567",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-13T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117747164850767567"
+  },
+  {
+   "address": "248 Boulevard, Hasbrouck Heights, NJ 07604, USA",
+   "id": "117645049133945600",
+   "joined": null,
+   "kind": "OPEN_PLAY",
+   "name": "Open Play with Nexus Night Promo @ Gadzooks",
+   "seats": 6,
+   "start": "2027-01-13T22:00:00Z",
+   "store": "Gadzooks Gaming",
+   "url": "https://playriftbound.com/en-us/events/117645049133945600"
+  },
+  {
+   "address": "230 Thompson St, New York, NY 10012, USA",
+   "id": "117842708439207632",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ The Uncommons 1/13/27",
+   "seats": 28,
+   "start": "2027-01-13T23:30:00Z",
+   "store": "The Uncommons",
+   "url": "https://playriftbound.com/en-us/events/117842708439207632"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718126448809085",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Wednesday Nexus Nights",
+   "seats": 16,
+   "start": "2027-01-14T00:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718126448809085"
+  },
+  {
+   "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
+   "id": "117786299714178427",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus Night",
+   "seats": 32,
+   "start": "2027-01-14T00:00:00Z",
+   "store": "Daves Time Warp",
+   "url": "https://playriftbound.com/en-us/events/117786299714178427"
+  },
+  {
+   "address": "874 4th Ave, Brooklyn, NY 11232, USA",
+   "id": "117799735409488417",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Next Level Nexus Night",
+   "seats": 32,
+   "start": "2027-01-14T00:00:00Z",
+   "store": "Next Level",
+   "url": "https://playriftbound.com/en-us/events/117799735409488417"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117813540487581862",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-13 Saga Concepts Nexus Night",
+   "seats": 20,
+   "start": "2027-01-14T00:00:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117813540487581862"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117748338260843136",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ Hex USQ",
+   "seats": 32,
+   "start": "2027-01-15T00:00:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117748338260843136"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117725479224945318",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights at Four Winds",
+   "seats": 24,
+   "start": "2027-01-15T00:30:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117725479224945318"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117611437686942717",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Friday Nexus Night @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-15T23:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117611437686942717"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714105796120152",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-15T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714105796120152"
+  },
+  {
+   "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
+   "id": "117769349080078750",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Lumius Friday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-15T23:00:00Z",
+   "store": "LUMIUS INC",
+   "url": "https://playriftbound.com/en-us/events/117769349080078750"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876569664069858",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at 6:30pm @ Niu Gaming!",
+   "seats": 16,
+   "start": "2027-01-15T23:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876569664069858"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283499455616",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-16T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283499455616"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714107937246822",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-16T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714107937246822"
+  },
+  {
+   "address": "726 Broadway, Bayonne, NJ 07002, USA",
+   "id": "117126034648521972",
+   "joined": 16,
+   "kind": "SUMMONER_SKIRMISH",
+   "name": "Radiance Summoner Skirmish II",
+   "seats": 16,
+   "start": "2027-01-16T17:00:00Z",
+   "store": "Fantasy Bay",
+   "url": "https://playriftbound.com/en-us/events/117126034648521972"
+  },
+  {
+   "address": "112-02 Roosevelt Ave, Flushing, NY 11368, USA",
+   "id": "117267161407123024",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound - $10 Nexus Night Tournament 01162027",
+   "seats": 16,
+   "start": "2027-01-16T20:00:00Z",
+   "store": "Card Quest Inc.",
+   "url": "https://playriftbound.com/en-us/events/117267161407123024"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117788710650477093",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
+   "seats": 32,
+   "start": "2027-01-16T20:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117788710650477093"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876581743468882",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming",
+   "seats": 16,
+   "start": "2027-01-16T22:00:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876581743468882"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718659484747504",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Sunday Nexus Day",
+   "seats": 16,
+   "start": "2027-01-17T17:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718659484747504"
+  },
+  {
+   "address": "96-11 Metropolitan Ave, Flushing, NY 11375, USA",
+   "id": "117808731651002212",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-17T18:00:00Z",
+   "store": "Royal Sports & Entertainment",
+   "url": "https://playriftbound.com/en-us/events/117808731651002212"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283521723608",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-17T21:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283521723608"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117812042884622010",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ OS NYC",
+   "seats": 32,
+   "start": "2027-01-18T23:30:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117812042884622010"
+  },
+  {
+   "address": "2033 Lemoine Ave suite 200, Fort Lee, NJ 07024, USA",
+   "id": "117861535452479683",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Stage2TCG Nexus Night",
+   "seats": 24,
+   "start": "2027-01-19T00:00:00Z",
+   "store": "Stage2TCG",
+   "url": "https://playriftbound.com/en-us/events/117861535452479683"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714133164187383",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-19T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714133164187383"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117854228909119238",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ Nxt Legaci Gaming",
+   "seats": 16,
+   "start": "2027-01-19T23:00:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117854228909119238"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117747165622512568",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-20T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117747165622512568"
+  },
+  {
+   "address": "230 Thompson St, New York, NY 10012, USA",
+   "id": "117842711936805000",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ The Uncommons 1/20/27",
+   "seats": 28,
+   "start": "2027-01-20T23:30:00Z",
+   "store": "The Uncommons",
+   "url": "https://playriftbound.com/en-us/events/117842711936805000"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718130454550154",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Wednesday Nexus Nights",
+   "seats": 16,
+   "start": "2027-01-21T00:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718130454550154"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117813545987447533",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "2027-01-20 Saga Nexus Night",
+   "seats": 20,
+   "start": "2027-01-21T00:00:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117813545987447533"
+  },
+  {
+   "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
+   "id": "117786305216208909",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus Night",
+   "seats": 32,
+   "start": "2027-01-21T03:00:00Z",
+   "store": "Daves Time Warp",
+   "url": "https://playriftbound.com/en-us/events/117786305216208909"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117725483349938874",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights at Four Winds",
+   "seats": 24,
+   "start": "2027-01-22T00:30:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117725483349938874"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560674701169227",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Friday Midnight Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-22T05:00:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560674701169227"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117720221220128614",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-22T05:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117720221220128614"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117842205406105144",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "legacy pre-rift",
+   "seats": 32,
+   "start": "2027-01-22T05:00:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117842205406105144"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117679922554808795",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Pre at Project TCG",
+   "seats": 18,
+   "start": "2027-01-22T16:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117679922554808795"
+  },
+  {
+   "address": "96-11 Metropolitan Ave, Flushing, NY 11375, USA",
+   "id": "117558778296730094",
+   "joined": 30,
+   "kind": "PRE_RIFT",
+   "name": "Royal Sports & Entertainment Legacy Pre-Rift",
+   "seats": 80,
+   "start": "2027-01-22T17:00:00Z",
+   "store": "Royal Sports & Entertainment",
+   "url": "https://playriftbound.com/en-us/events/117558778296730094"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117645059011809829",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-rift set Riftbound @ Niu Gaming Friday 12:00pm 1/22/2027",
+   "seats": 16,
+   "start": "2027-01-22T17:00:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117645059011809829"
+  },
+  {
+   "address": "248 Boulevard, Hasbrouck Heights, NJ 07604, USA",
+   "id": "117520431876842780",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Pre Rift @ Gadzooks for the Legacy Set (Friday Afternoon Session)",
+   "seats": 12,
+   "start": "2027-01-22T18:00:00Z",
+   "store": "Gadzooks Gaming",
+   "url": "https://playriftbound.com/en-us/events/117520431876842780"
+  },
+  {
+   "address": "230 Thompson St, New York, NY 10012, USA",
+   "id": "117526509554182107",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ The Uncommons 01/22 1:00 PM",
+   "seats": 32,
+   "start": "2027-01-22T18:00:00Z",
+   "store": "The Uncommons",
+   "url": "https://playriftbound.com/en-us/events/117526509554182107"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117573369516652769",
+   "joined": 20,
+   "kind": "PRE_RIFT",
+   "name": "Cards Corner Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-22T18:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117573369516652769"
+  },
+  {
+   "address": "66-73 69th St, Middle Village, NY 11379, USA",
+   "id": "117520971158300917",
+   "joined": 7,
+   "kind": "PRE_RIFT",
+   "name": "Chat TCG's Friday Legacy Pre-Rift",
+   "seats": 24,
+   "start": "2027-01-22T19:00:00Z",
+   "store": "Chat TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117520971158300917"
+  },
+  {
+   "address": "874 4th Ave, Brooklyn, NY 11232, USA",
+   "id": "117522343023606273",
+   "joined": 9,
+   "kind": "PRE_RIFT",
+   "name": "Next Level Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-22T20:00:00Z",
+   "store": "Next Level",
+   "url": "https://playriftbound.com/en-us/events/117522343023606273"
+  },
+  {
+   "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
+   "id": "117525602526428519",
+   "joined": 16,
+   "kind": "PRE_RIFT",
+   "name": "Lumius Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-22T20:00:00Z",
+   "store": "LUMIUS INC",
+   "url": "https://playriftbound.com/en-us/events/117525602526428519"
+  },
+  {
+   "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
+   "id": "117611112001592339",
+   "joined": 14,
+   "kind": "PRE_RIFT",
+   "name": "Gamer's Choice Legacy Pre-Rift 1",
+   "seats": 18,
+   "start": "2027-01-22T21:00:00Z",
+   "store": "Gamer's Choice",
+   "url": "https://playriftbound.com/en-us/events/117611112001592339"
+  },
+  {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117639362929855953",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Friday 1/22 @ 4 PM",
+   "seats": 24,
+   "start": "2027-01-22T21:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117639362929855953"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117521222851086212",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Silk Road Gaming (Friday Afternoon)",
+   "seats": 36,
+   "start": "2027-01-22T22:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117521222851086212"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117720274497554479",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-22T22:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117720274497554479"
+  },
+  {
+   "address": "874 4th Ave, Brooklyn, NY 11232, USA",
+   "id": "117522345851733339",
+   "joined": 20,
+   "kind": "PRE_RIFT",
+   "name": "Next Level Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "Next Level",
+   "url": "https://playriftbound.com/en-us/events/117522345851733339"
+  },
+  {
+   "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
+   "id": "117524831375988681",
+   "joined": 11,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rfit 1",
+   "seats": 24,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "Manifest Comics and Cards",
+   "url": "https://playriftbound.com/en-us/events/117524831375988681"
+  },
+  {
+   "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
+   "id": "117524876251188643",
+   "joined": 24,
+   "kind": "PRE_RIFT",
+   "name": "Legacy pre-release",
+   "seats": 24,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "GamesinaDungeon",
+   "url": "https://playriftbound.com/en-us/events/117524876251188643"
+  },
+  {
+   "address": "1012 Grand Street FL3 FL2, Hoboken, NJ 07030, USA",
+   "id": "117565730530949749",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Riftbound Legacy Pre-Rift!",
+   "seats": 36,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "Play! Hoboken",
+   "url": "https://playriftbound.com/en-us/events/117565730530949749"
+  },
+  {
+   "address": "1628 Bath Ave, Brooklyn, NY 11214, USA",
+   "id": "117566986463823513",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift",
+   "seats": 64,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "Bhurst Collectors ",
+   "url": "https://playriftbound.com/en-us/events/117566986463823513"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117575943095443196",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117575943095443196"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714110121671081",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714110121671081"
+  },
+  {
+   "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
+   "id": "117769351549550242",
+   "joined": 2,
+   "kind": "NEXUS_NIGHT",
+   "name": "Lumius Friday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "LUMIUS INC",
+   "url": "https://playriftbound.com/en-us/events/117769351549550242"
+  },
+  {
+   "address": "7511 13th Ave, Brooklyn, NY 11228, USA",
+   "id": "117853579363471415",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 18,
+   "start": "2027-01-22T23:00:00Z",
+   "store": "Collectibles N' Kicks",
+   "url": "https://playriftbound.com/en-us/events/117853579363471415"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117521241233667916",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Nxt Legaci Gaming (Friday Evening)",
+   "seats": 32,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117521241233667916"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117548702072730712",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-rift set Riftbound @ Niu Gaming Friday 6:30pm 1/22/2027",
+   "seats": 16,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117548702072730712"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117555702226386720",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "Friday Legacy PreRift Event",
+   "seats": 24,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117555702226386720"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117565221621222660",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117565221621222660"
+  },
+  {
+   "address": "171 Main St, Little Ferry, NJ 07643, USA",
+   "id": "117572253935356654",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Zonk\u2019s Legacy Pre Rift!",
+   "seats": 8,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Zonk\u2019s Pop Culture World",
+   "url": "https://playriftbound.com/en-us/events/117572253935356654"
+  },
+  {
+   "address": "1462 1st Ave, New York, NY 10075, USA",
+   "id": "117588946470582674",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex East Legacy Pre-Rift - Friday @ 630PM",
+   "seats": 32,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Hex & Company East",
+   "url": "https://playriftbound.com/en-us/events/117588946470582674"
+  },
+  {
+   "address": "2911 Broadway, New York, NY 10025, USA",
+   "id": "117589050717947672",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex West Legacy Pre-Rift - Friday @ 630PM",
+   "seats": 32,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Hex & Company West",
+   "url": "https://playriftbound.com/en-us/events/117589050717947672"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117589090785399867",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex USQ Legacy Pre-Rift - Friday @ 630PM",
+   "seats": 64,
+   "start": "2027-01-22T23:30:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117589090785399867"
+  },
+  {
+   "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
+   "id": "117520599090886343",
+   "joined": 24,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Gaming Universe Corp",
+   "url": "https://playriftbound.com/en-us/events/117520599090886343"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117527072711811410",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Topdeck Legacy Release - 1",
+   "seats": 20,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117527072711811410"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543837232320946",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #1",
+   "seats": 36,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543837232320946"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117548187621155045",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Friday Night",
+   "seats": 32,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117548187621155045"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560677759621007",
+   "joined": 31,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Friday Evening Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560677759621007"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117562231056802637",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117562231056802637"
+  },
+  {
+   "address": "37-20 Prince St, Flushing, NY 11354, USA",
+   "id": "117629395145630654",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift",
+   "seats": 16,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Fastbreak Trading NYC X Inception TCG",
+   "url": "https://playriftbound.com/en-us/events/117629395145630654"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283531897605",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-23T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283531897605"
+  },
+  {
+   "address": "36-07 162nd St, Flushing, NY 11358, USA",
+   "id": "117604794619420670",
+   "joined": 7,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T00:15:00Z",
+   "store": "World Champion Trading Cards",
+   "url": "https://playriftbound.com/en-us/events/117604794619420670"
+  },
+  {
+   "address": "550 Observer Hwy, Hoboken, NJ 07030, USA",
+   "id": "117589005659009761",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T01:00:00Z",
+   "store": "Booming TCG & Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117589005659009761"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714112249352575",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-23T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714112249352575"
+  },
+  {
+   "address": "874 4th Ave, Brooklyn, NY 11232, USA",
+   "id": "117522347937992964",
+   "joined": 12,
+   "kind": "PRE_RIFT",
+   "name": "Next Level Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T02:00:00Z",
+   "store": "Next Level",
+   "url": "https://playriftbound.com/en-us/events/117522347937992964"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117553408581464392",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-23T02:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117553408581464392"
+  },
+  {
+   "address": "37-20 Prince St, Flushing, NY 11354, USA",
+   "id": "117629406937392090",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift",
+   "seats": 16,
+   "start": "2027-01-23T03:00:00Z",
+   "store": "Fastbreak Trading NYC X Inception TCG",
+   "url": "https://playriftbound.com/en-us/events/117629406937392090"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117521256844081404",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "2027-01-23 Legacy Pre-Rift  - 9:45 am - hosted at Saga Concepts!",
+   "seats": 32,
+   "start": "2027-01-23T14:45:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117521256844081404"
+  },
+  {
+   "address": "8209 5th Ave, Brooklyn, NY 11209, USA",
+   "id": "117587023416674324",
+   "joined": 12,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Sat Morning Event",
+   "seats": 12,
+   "start": "2027-01-23T15:30:00Z",
+   "store": "Kidult Brick",
+   "url": "https://playriftbound.com/en-us/events/117587023416674324"
+  },
+  {
+   "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
+   "id": "117524882248636650",
+   "joined": 24,
+   "kind": "PRE_RIFT",
+   "name": "Legacy pre-release",
+   "seats": 24,
+   "start": "2027-01-23T16:00:00Z",
+   "store": "GamesinaDungeon",
+   "url": "https://playriftbound.com/en-us/events/117524882248636650"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117525598903883456",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Fireside Cafe Saturday Morning Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T16:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117525598903883456"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117589096470923242",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Hex USQ **HIGH OPL** Legacy Pre-Rift - Saturday @ 11AM",
+   "seats": 64,
+   "start": "2027-01-23T16:00:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117589096470923242"
+  },
+  {
+   "address": "550 Observer Hwy, Hoboken, NJ 07030, USA",
+   "id": "117589113818485989",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T16:00:00Z",
+   "store": "Booming TCG & Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117589113818485989"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117692131588546880",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Silk Road Gaming (Saturday AM)",
+   "seats": 64,
+   "start": "2027-01-23T16:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117692131588546880"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543845904460898",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #2",
+   "seats": 36,
+   "start": "2027-01-23T16:30:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543845904460898"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117548235706185941",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Saturday AM",
+   "seats": 24,
+   "start": "2027-01-23T16:30:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117548235706185941"
+  },
+  {
+   "address": "11 E 33rd St, New York, NY 10016, USA",
+   "id": "117638812771711363",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at the Compleat Strategist",
+   "seats": 24,
+   "start": "2027-01-23T16:30:00Z",
+   "store": "Compleat Strategist",
+   "url": "https://playriftbound.com/en-us/events/117638812771711363"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560680069107220",
+   "joined": 31,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Saturday Afternoon Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T17:00:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560680069107220"
+  },
+  {
+   "address": "726 Broadway, Bayonne, NJ 07002, USA",
+   "id": "117595205871460268",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Prerelease",
+   "seats": 24,
+   "start": "2027-01-23T17:00:00Z",
+   "store": "Fantasy Bay",
+   "url": "https://playriftbound.com/en-us/events/117595205871460268"
+  },
+  {
+   "address": "1317 Myrtle Ave, Brooklyn, NY 11221, USA",
+   "id": "117646958535420499",
+   "joined": 15,
+   "kind": "PRE_RIFT",
+   "name": "Two Wolves: Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T17:00:00Z",
+   "store": "Two Wolves Games LLC",
+   "url": "https://playriftbound.com/en-us/events/117646958535420499"
+  },
+  {
+   "address": "112-02 Roosevelt Ave, Flushing, NY 11368, USA",
+   "id": "117548932939569956",
+   "joined": 7,
+   "kind": "PRE_RIFT",
+   "name": "Riftbound - Legacy Pre-Rift Event 01232026",
+   "seats": 32,
+   "start": "2027-01-23T17:30:00Z",
+   "store": "Card Quest Inc.",
+   "url": "https://playriftbound.com/en-us/events/117548932939569956"
+  },
+  {
+   "address": "36-07 162nd St, Flushing, NY 11358, USA",
+   "id": "117604789411442045",
+   "joined": 12,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T17:30:00Z",
+   "store": "World Champion Trading Cards",
+   "url": "https://playriftbound.com/en-us/events/117604789411442045"
+  },
+  {
+   "address": "120 Market St, Clifton, NJ 07012, USA",
+   "id": "117633760363415134",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T17:30:00Z",
+   "store": "Final Turn Gaming",
+   "url": "https://playriftbound.com/en-us/events/117633760363415134"
+  },
+  {
+   "address": "120 Market St, Clifton, NJ 07012, USA",
+   "id": "117814212215352491",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night at Noon",
+   "seats": 16,
+   "start": "2027-01-23T17:30:00Z",
+   "store": "Final Turn Gaming",
+   "url": "https://playriftbound.com/en-us/events/117814212215352491"
+  },
+  {
+   "address": "1685 E 15th St, Brooklyn, NY 11229, USA",
+   "id": "117565871923560595",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Kings Games Legacy Pre-Rift I",
+   "seats": 32,
+   "start": "2027-01-23T18:00:00Z",
+   "store": "Kings Games",
+   "url": "https://playriftbound.com/en-us/events/117565871923560595"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117575951431373688",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-23T18:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117575951431373688"
+  },
+  {
+   "address": "700 Paramus Park, Paramus, NJ 07652, USA",
+   "id": "117560150288579068",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Prerelease",
+   "seats": 30,
+   "start": "2027-01-23T18:30:00Z",
+   "store": "Dragon Eye Gaming LLC",
+   "url": "https://playriftbound.com/en-us/events/117560150288579068"
+  },
+  {
+   "address": "43-30 52nd St unit 1a, Woodside, NY 11377, USA",
+   "id": "117566144165599510",
+   "joined": 30,
+   "kind": "PRE_RIFT",
+   "name": "CountingCards TCG Legacy Pre-Rift",
+   "seats": 36,
+   "start": "2027-01-23T18:30:00Z",
+   "store": "CountingCards TCG",
+   "url": "https://playriftbound.com/en-us/events/117566144165599510"
+  },
+  {
+   "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
+   "id": "117560219471414352",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Event",
+   "seats": 32,
+   "start": "2027-01-23T19:00:00Z",
+   "store": "Brooklyn Wasteland Games",
+   "url": "https://playriftbound.com/en-us/events/117560219471414352"
+  },
+  {
+   "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
+   "id": "117562236560071772",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T19:00:00Z",
+   "store": "Four Winds",
+   "url": "https://playriftbound.com/en-us/events/117562236560071772"
+  },
+  {
+   "address": "78 Main St, Hackensack, NJ 07601, USA",
+   "id": "117572693473090783",
+   "joined": 15,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T19:00:00Z",
+   "store": "Card House",
+   "url": "https://playriftbound.com/en-us/events/117572693473090783"
+  },
+  {
+   "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
+   "id": "117611122952330262",
+   "joined": 15,
+   "kind": "PRE_RIFT",
+   "name": "Gamer's Choice Legacy Pre-Rift 2",
+   "seats": 18,
+   "start": "2027-01-23T19:00:00Z",
+   "store": "Gamer's Choice",
+   "url": "https://playriftbound.com/en-us/events/117611122952330262"
+  },
+  {
+   "address": "60-73 Myrtle Ave 1St Floor, Ridgewood, NY 11385, USA",
+   "id": "117645047133984061",
+   "joined": 17,
+   "kind": "PRE_RIFT",
+   "name": "GameDay's Pre-Rift: Legacy Sealed \u2014 1/23",
+   "seats": 36,
+   "start": "2027-01-23T19:00:00Z",
+   "store": "GameDayToys&Games",
+   "url": "https://playriftbound.com/en-us/events/117645047133984061"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117555705520905415",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Saturday Legacy PreRift Event",
+   "seats": 24,
+   "start": "2027-01-23T19:30:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117555705520905415"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117525600828020417",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Fireside Cafe Saturday Morning Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-23T20:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117525600828020417"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117548248971633434",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Saturday Afternoon",
+   "seats": 16,
+   "start": "2027-01-23T20:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117548248971633434"
+  },
+  {
+   "address": "66-73 69th St, Middle Village, NY 11379, USA",
+   "id": "117520974349684896",
+   "joined": 9,
+   "kind": "PRE_RIFT",
+   "name": "Chat TCG's Saturday Legacy Pre-Rift",
+   "seats": 30,
+   "start": "2027-01-23T20:30:00Z",
+   "store": "Chat TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117520974349684896"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543852483138049",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #3",
+   "seats": 36,
+   "start": "2027-01-23T20:30:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543852483138049"
+  },
+  {
+   "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
+   "id": "117611117241347047",
+   "joined": 18,
+   "kind": "PRE_RIFT",
+   "name": "Gamer's Choice Legacy Pre-Rift 3",
+   "seats": 18,
+   "start": "2027-01-23T21:00:00Z",
+   "store": "Gamer's Choice",
+   "url": "https://playriftbound.com/en-us/events/117611117241347047"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117674089813017154",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "2027-01-23 Legacy Pre-Rift  - 4:00 pm - hosted at Saga Concepts!",
+   "seats": 24,
+   "start": "2027-01-23T21:00:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117674089813017154"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117692139682701703",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Silk Road Gaming (Saturday PM)",
+   "seats": 32,
+   "start": "2027-01-23T21:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117692139682701703"
+  },
+  {
+   "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
+   "id": "117524850269179293",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift 2",
+   "seats": 24,
+   "start": "2027-01-23T22:00:00Z",
+   "store": "Manifest Comics and Cards",
+   "url": "https://playriftbound.com/en-us/events/117524850269179293"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117548688720098373",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-rift set Riftbound @ Niu Gaming Saturday 5:30pm 1/23/2027",
+   "seats": 16,
+   "start": "2027-01-23T22:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117548688720098373"
+  },
+  {
+   "address": "2911 Broadway, New York, NY 10025, USA",
+   "id": "117589057536324736",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex West Legacy Pre-Rift - Saturday @ 530PM",
+   "seats": 32,
+   "start": "2027-01-23T22:30:00Z",
+   "store": "Hex & Company West",
+   "url": "https://playriftbound.com/en-us/events/117589057536324736"
+  },
+  {
+   "address": "248 Boulevard, Hasbrouck Heights, NJ 07604, USA",
+   "id": "117520442027700096",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Pre Rift @ Gadzooks for the Legacy Set (Saturday Evening Session)",
+   "seats": 12,
+   "start": "2027-01-23T23:00:00Z",
+   "store": "Gadzooks Gaming",
+   "url": "https://playriftbound.com/en-us/events/117520442027700096"
+  },
+  {
+   "address": "78 Main St, Hackensack, NJ 07601, USA",
+   "id": "117572671995679144",
+   "joined": 12,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-23T23:00:00Z",
+   "store": "Card House",
+   "url": "https://playriftbound.com/en-us/events/117572671995679144"
+  },
+  {
+   "address": "171 Main St, Little Ferry, NJ 07643, USA",
+   "id": "117600513650804660",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Zonk\u2019s Legacy Pre Rift!",
+   "seats": 10,
+   "start": "2027-01-23T23:00:00Z",
+   "store": "Zonk\u2019s Pop Culture World",
+   "url": "https://playriftbound.com/en-us/events/117600513650804660"
+  },
+  {
+   "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
+   "id": "117561849961240879",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "LEGACY PRE-RIFT",
+   "seats": 8,
+   "start": "2027-01-23T23:30:00Z",
+   "store": "HOLOSQ LLC",
+   "url": "https://playriftbound.com/en-us/events/117561849961240879"
+  },
+  {
+   "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
+   "id": "117520601816921801",
+   "joined": 22,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T00:00:00Z",
+   "store": "Gaming Universe Corp",
+   "url": "https://playriftbound.com/en-us/events/117520601816921801"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543863639093981",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #4",
+   "seats": 36,
+   "start": "2027-01-24T00:30:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543863639093981"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117553413470624745",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-24T02:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117553413470624745"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117565224320561426",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T15:30:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117565224320561426"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117525602874817896",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Fireside Cafe Sunday Morning Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T16:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117525602874817896"
+  },
+  {
+   "address": "1462 1st Ave, New York, NY 10075, USA",
+   "id": "117588968715513205",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex East Legacy Pre-Rift - Sunday @ 11AM",
+   "seats": 32,
+   "start": "2027-01-24T16:00:00Z",
+   "store": "Hex & Company East",
+   "url": "https://playriftbound.com/en-us/events/117588968715513205"
+  },
+  {
+   "address": "550 Observer Hwy, Hoboken, NJ 07030, USA",
+   "id": "117589116246018205",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T16:00:00Z",
+   "store": "Booming TCG & Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117589116246018205"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117692135201021293",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Silk Road Gaming (Sunday AM)",
+   "seats": 64,
+   "start": "2027-01-24T16:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117692135201021293"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117521261865126378",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "2027-01-24 Legacy Pre-Rift hosted at Saga Concepts!",
+   "seats": 32,
+   "start": "2027-01-24T16:30:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117521261865126378"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117548255824995099",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Sunday",
+   "seats": 16,
+   "start": "2027-01-24T16:30:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117548255824995099"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560682477882971",
+   "joined": 17,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Sunday Afternoon Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T17:00:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560682477882971"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117590930441507755",
+   "joined": 35,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift #1 @ OS NYC (12pm)",
+   "seats": 36,
+   "start": "2027-01-24T17:00:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117590930441507755"
+  },
+  {
+   "address": "1318 Avenue M, Brooklyn, NY 11230, USA",
+   "id": "117600967637717851",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift",
+   "seats": 18,
+   "start": "2027-01-24T17:00:00Z",
+   "store": "Press Play Cards",
+   "url": "https://playriftbound.com/en-us/events/117600967637717851"
+  },
+  {
+   "address": "36-07 162nd St, Flushing, NY 11358, USA",
+   "id": "117604790969298363",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T17:30:00Z",
+   "store": "World Champion Trading Cards",
+   "url": "https://playriftbound.com/en-us/events/117604790969298363"
+  },
+  {
+   "address": "33-46 Farrington St, Flushing, NY 11354, USA",
+   "id": "117520407985548968",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift",
+   "seats": 16,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Inception TCG",
+   "url": "https://playriftbound.com/en-us/events/117520407985548968"
+  },
+  {
+   "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
+   "id": "117560226091509422",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Event",
+   "seats": 32,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Brooklyn Wasteland Games",
+   "url": "https://playriftbound.com/en-us/events/117560226091509422"
+  },
+  {
+   "address": "1685 E 15th St, Brooklyn, NY 11229, USA",
+   "id": "117565874686445922",
+   "joined": 2,
+   "kind": "PRE_RIFT",
+   "name": "Kings Games Legacy Pre-Rift II",
+   "seats": 22,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Kings Games",
+   "url": "https://playriftbound.com/en-us/events/117565874686445922"
+  },
+  {
+   "address": "78 Main St, Hackensack, NJ 07601, USA",
+   "id": "117572679608687437",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Card House",
+   "url": "https://playriftbound.com/en-us/events/117572679608687437"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117573373257990510",
+   "joined": 22,
+   "kind": "PRE_RIFT",
+   "name": "Cards Corner Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117573373257990510"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117575954659021689",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117575954659021689"
+  },
+  {
+   "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
+   "id": "117593039343344735",
+   "joined": 2,
+   "kind": "PRE_RIFT",
+   "name": "Saturday Legacy Pre-Rift",
+   "seats": 24,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Daves Time Warp",
+   "url": "https://playriftbound.com/en-us/events/117593039343344735"
+  },
+  {
+   "address": "185 Broadway, Bayonne, NJ 07002, USA",
+   "id": "117594112737148953",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift at Mom and Pop Shop Collectibles",
+   "seats": 18,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Mom and Pop Shop Collectibles LLC",
+   "url": "https://playriftbound.com/en-us/events/117594112737148953"
+  },
+  {
+   "address": "2033 Lemoine Ave suite 200, Fort Lee, NJ 07024, USA",
+   "id": "117753219617003860",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Stage2TCG Legacy Pre-Rift",
+   "seats": 24,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Stage2TCG",
+   "url": "https://playriftbound.com/en-us/events/117753219617003860"
+  },
+  {
+   "address": "96-11 Metropolitan Ave, Flushing, NY 11375, USA",
+   "id": "117808727307975505",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-24T18:00:00Z",
+   "store": "Royal Sports & Entertainment",
+   "url": "https://playriftbound.com/en-us/events/117808727307975505"
+  },
+  {
+   "address": "367 S Broadway, Yonkers, NY 10705, USA",
+   "id": "117570886406541341",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Pre Rift",
+   "seats": 16,
+   "start": "2027-01-24T18:15:00Z",
+   "store": "Yonkers TCG Club",
+   "url": "https://playriftbound.com/en-us/events/117570886406541341"
+  },
+  {
+   "address": "66-73 69th St, Middle Village, NY 11379, USA",
+   "id": "117520978171023524",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Chat TCG's Sunday Legacy Pre-Rift",
+   "seats": 18,
+   "start": "2027-01-24T18:30:00Z",
+   "store": "Chat TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117520978171023524"
+  },
+  {
+   "address": "43-30 52nd St unit 1a, Woodside, NY 11377, USA",
+   "id": "117566146509297944",
+   "joined": 29,
+   "kind": "PRE_RIFT",
+   "name": "CountingCards TCG Legacy Pre-Rift",
+   "seats": 36,
+   "start": "2027-01-24T18:30:00Z",
+   "store": "CountingCards TCG",
+   "url": "https://playriftbound.com/en-us/events/117566146509297944"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117555707902811407",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Sunday Legacy PreRift Event",
+   "seats": 24,
+   "start": "2027-01-24T19:30:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117555707902811407"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117525604442504553",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Fireside Cafe Sunday Afternoon Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T20:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117525604442504553"
+  },
+  {
+   "address": "2918 Avenue R, Brooklyn, NY 11229, USA",
+   "id": "117632876435661831",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Lucky Hits Inc \u2013 Riftbound: Legacy Pre-Rift",
+   "seats": 16,
+   "start": "2027-01-24T20:00:00Z",
+   "store": "Lucky Hits Inc",
+   "url": "https://playriftbound.com/en-us/events/117632876435661831"
+  },
+  {
+   "address": "367 S Broadway, Yonkers, NY 10705, USA",
+   "id": "117570889995916222",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "PreRift POD 2",
+   "seats": 16,
+   "start": "2027-01-24T20:30:00Z",
+   "store": "Yonkers TCG Club",
+   "url": "https://playriftbound.com/en-us/events/117570889995916222"
+  },
+  {
+   "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
+   "id": "117520604872734411",
+   "joined": 17,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T21:00:00Z",
+   "store": "Gaming Universe Corp",
+   "url": "https://playriftbound.com/en-us/events/117520604872734411"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117527074591228938",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Topdeck Legacy Release - 2",
+   "seats": 20,
+   "start": "2027-01-24T21:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117527074591228938"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117573377357215716",
+   "joined": 20,
+   "kind": "PRE_RIFT",
+   "name": "Cards Corner Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-24T21:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117573377357215716"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117692142381669787",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ Silk Road Gaming (Sunday PM)",
+   "seats": 32,
+   "start": "2027-01-24T21:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117692142381669787"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117713453422173785",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift #2 @ OS NYC (4pm)",
+   "seats": 36,
+   "start": "2027-01-24T21:00:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117713453422173785"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117553417491542372",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-24T22:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117553417491542372"
+  },
+  {
+   "address": "43-30 52nd St unit 1a, Woodside, NY 11377, USA",
+   "id": "117566149001382634",
+   "joined": 19,
+   "kind": "PRE_RIFT",
+   "name": "CountingCards TCG Legacy Pre-Rift",
+   "seats": 36,
+   "start": "2027-01-24T22:30:00Z",
+   "store": "CountingCards TCG",
+   "url": "https://playriftbound.com/en-us/events/117566149001382634"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117589103077638905",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Hex USQ Legacy Pre-Rift - Sunday @ 530PM",
+   "seats": 32,
+   "start": "2027-01-24T22:30:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117589103077638905"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117527087271485840",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Topdeck Legacy Release - 2",
+   "seats": 20,
+   "start": "2027-01-25T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117527087271485840"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283551753346",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-25T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283551753346"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543868812111066",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #5",
+   "seats": 18,
+   "start": "2027-01-25T00:30:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543868812111066"
+  },
+  {
+   "address": "133-18 39th Ave ste 1, Flushing, NY 11354, USA",
+   "id": "117520618211407572",
+   "joined": 9,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-25T22:00:00Z",
+   "store": "Gaming Universe Corp",
+   "url": "https://playriftbound.com/en-us/events/117520618211407572"
+  },
+  {
+   "address": "550 Observer Hwy, Hoboken, NJ 07030, USA",
+   "id": "117589120546698694",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "Booming Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-25T23:00:00Z",
+   "store": "Booming TCG & Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117589120546698694"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560685209605044",
+   "joined": 16,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Monday Evening Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-25T23:30:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560685209605044"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117565226424424732",
+   "joined": 2,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-25T23:30:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117565226424424732"
+  },
+  {
+   "address": "50 Bowery, New York, NY 10013, USA",
+   "id": "117713481053003395",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift #3 @ OS NYC (6:30pm)",
+   "seats": 18,
+   "start": "2027-01-25T23:30:00Z",
+   "store": "OS NYC",
+   "url": "https://playriftbound.com/en-us/events/117713481053003395"
+  },
+  {
+   "address": "44-01 Northern Blvd Unit B, Long Island City, NY 11101, USA",
+   "id": "117520570040598571",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift Day 1",
+   "seats": 24,
+   "start": "2027-01-26T00:00:00Z",
+   "store": "Laughing Floor Inc",
+   "url": "https://playriftbound.com/en-us/events/117520570040598571"
+  },
+  {
+   "address": "2059 86th St 3rd Floor, Brooklyn, NY 11214, USA",
+   "id": "117520729796615336",
+   "joined": 8,
+   "kind": "PRE_RIFT",
+   "name": "NextMove Legacy Pre-Rift Event",
+   "seats": 18,
+   "start": "2027-01-26T00:00:00Z",
+   "store": "Next Move Cafe",
+   "url": "https://playriftbound.com/en-us/events/117520729796615336"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117543871201595912",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Project TCG #6",
+   "seats": 18,
+   "start": "2027-01-26T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117543871201595912"
+  },
+  {
+   "address": "2033 Lemoine Ave suite 200, Fort Lee, NJ 07024, USA",
+   "id": "117618468112965711",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Stage2TCG Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-26T00:00:00Z",
+   "store": "Stage2TCG",
+   "url": "https://playriftbound.com/en-us/events/117618468112965711"
+  },
+  {
+   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
+   "id": "117720335673732172",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift at Surreal Creamery Forest Hills",
+   "seats": 24,
+   "start": "2027-01-26T00:00:00Z",
+   "store": "Surreal Creamery",
+   "url": "https://playriftbound.com/en-us/events/117720335673732172"
+  },
+  {
+   "address": "6607 20th Ave, Brooklyn, NY 11204, USA",
+   "id": "117520516922555416",
+   "joined": 5,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 24,
+   "start": "2027-01-26T17:00:00Z",
+   "store": "infinite collectibles nyc",
+   "url": "https://playriftbound.com/en-us/events/117520516922555416"
+  },
+  {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117639373545790379",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Tuesday 1/26 @ 12 PM",
+   "seats": 24,
+   "start": "2027-01-26T17:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117639373545790379"
+  },
+  {
+   "address": "60-73 Myrtle Ave 1St Floor, Ridgewood, NY 11385, USA",
+   "id": "117583035609391101",
+   "joined": 10,
+   "kind": "PRE_RIFT",
+   "name": "GameDay's Pre-Rift: Legacy Sealed \u2014 1/26",
+   "seats": 36,
+   "start": "2027-01-26T21:00:00Z",
+   "store": "GameDayToys&Games",
+   "url": "https://playriftbound.com/en-us/events/117583035609391101"
+  },
+  {
+   "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
+   "id": "117524857347826365",
+   "joined": 8,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift 3",
+   "seats": 24,
+   "start": "2027-01-26T23:00:00Z",
+   "store": "Manifest Comics and Cards",
+   "url": "https://playriftbound.com/en-us/events/117524857347826365"
+  },
+  {
+   "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
+   "id": "117561867571747696",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "LEGACY PRE-RIFT",
+   "seats": 8,
+   "start": "2027-01-26T23:00:00Z",
+   "store": "HOLOSQ LLC",
+   "url": "https://playriftbound.com/en-us/events/117561867571747696"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714134953123576",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-26T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714134953123576"
+  },
+  {
+   "address": "200 W 41st St, New York, NY 10036, USA",
+   "id": "117854232915863679",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Nights @ Nxt Legaci Gaming",
+   "seats": 16,
+   "start": "2027-01-26T23:00:00Z",
+   "store": "Nxt Legaci Gaming",
+   "url": "https://playriftbound.com/en-us/events/117854232915863679"
+  },
+  {
+   "address": "471 5th Ave, Brooklyn, NY 11215, USA",
+   "id": "117565228739218735",
+   "joined": 2,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-26T23:30:00Z",
+   "store": "Sip & Play Boardgame Cafe",
+   "url": "https://playriftbound.com/en-us/events/117565228739218735"
+  },
+  {
+   "address": "44-01 Northern Blvd Unit B, Long Island City, NY 11101, USA",
+   "id": "117520624519627568",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre rift day 2",
+   "seats": 24,
+   "start": "2027-01-27T00:00:00Z",
+   "store": "Laughing Floor Inc",
+   "url": "https://playriftbound.com/en-us/events/117520624519627568"
+  },
+  {
+   "address": "36-07 162nd St, Flushing, NY 11358, USA",
+   "id": "117604796081856547",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-27T00:15:00Z",
+   "store": "World Champion Trading Cards",
+   "url": "https://playriftbound.com/en-us/events/117604796081856547"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117747165996073519",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-27T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117747165996073519"
+  },
+  {
+   "address": "6607 20th Ave, Brooklyn, NY 11204, USA",
+   "id": "117520526137389191",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift 1/27",
+   "seats": 24,
+   "start": "2027-01-27T17:00:00Z",
+   "store": "infinite collectibles nyc",
+   "url": "https://playriftbound.com/en-us/events/117520526137389191"
+  },
+  {
+   "address": "12-40 Clintonville St, Whitestone, NY 11357, USA",
+   "id": "117520540874417725",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 12,
+   "start": "2027-01-27T22:00:00Z",
+   "store": "POPnGAMES",
+   "url": "https://playriftbound.com/en-us/events/117520540874417725"
+  },
+  {
+   "address": "248 Boulevard, Hasbrouck Heights, NJ 07604, USA",
+   "id": "117645773966439302",
+   "joined": null,
+   "kind": "OPEN_PLAY",
+   "name": "Open Play @ Gadzooks with Nexus Night Promo",
+   "seats": 6,
+   "start": "2027-01-27T22:00:00Z",
+   "store": "Gadzooks Gaming",
+   "url": "https://playriftbound.com/en-us/events/117645773966439302"
+  },
+  {
+   "address": "2391 Grand Concourse, Bronx, NY 10468, USA",
+   "id": "117564044404310574",
+   "joined": 16,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-release",
+   "seats": 16,
+   "start": "2027-01-27T22:30:00Z",
+   "store": "Truly Urban LLC",
+   "url": "https://playriftbound.com/en-us/events/117564044404310574"
+  },
+  {
+   "address": "230 Thompson St, New York, NY 10012, USA",
+   "id": "117526513477456794",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift @ The Uncommons 01/27 6:30 PM",
+   "seats": 32,
+   "start": "2027-01-27T23:30:00Z",
+   "store": "The Uncommons",
+   "url": "https://playriftbound.com/en-us/events/117526513477456794"
+  },
+  {
+   "address": "24-11 41st Ave, Long Island City, NY 11101, USA",
+   "id": "117560687569309442",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "Solacido Wednesday Evening Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-27T23:30:00Z",
+   "store": "Solacido Cards and Collectibles",
+   "url": "https://playriftbound.com/en-us/events/117560687569309442"
+  },
+  {
+   "address": "185 Broadway, Bayonne, NJ 07002, USA",
+   "id": "117594119139381197",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift at Mom and Pop Shop Collectibles",
+   "seats": 18,
+   "start": "2027-01-27T23:30:00Z",
+   "store": "Mom and Pop Shop Collectibles LLC",
+   "url": "https://playriftbound.com/en-us/events/117594119139381197"
+  },
+  {
+   "address": "44-01 Northern Blvd Unit B, Long Island City, NY 11101, USA",
+   "id": "117520650079411185",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre Rift Day 3",
+   "seats": 24,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Laughing Floor Inc",
+   "url": "https://playriftbound.com/en-us/events/117520650079411185"
+  },
+  {
+   "address": "2059 86th St 3rd Floor, Brooklyn, NY 11214, USA",
+   "id": "117520737533926657",
+   "joined": 6,
+   "kind": "PRE_RIFT",
+   "name": "NextMove Legacy Pre-Rift Event",
+   "seats": 18,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Next Move Cafe",
+   "url": "https://playriftbound.com/en-us/events/117520737533926657"
+  },
+  {
+   "address": "1318 Avenue M, Brooklyn, NY 11230, USA",
+   "id": "117521102599926561",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift",
+   "seats": 18,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Press Play Cards",
+   "url": "https://playriftbound.com/en-us/events/117521102599926561"
+  },
+  {
+   "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
+   "id": "117521265669411790",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "2027-01-27 Legacy Pre-Rift hosted at Saga Concepts!",
+   "seats": 20,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Saga Concepts",
+   "url": "https://playriftbound.com/en-us/events/117521265669411790"
+  },
+  {
+   "address": "112 Brunswick St, Jersey City, NJ 07302, USA",
+   "id": "117718335684044570",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Victory Point Wednesday Nexus Nights",
+   "seats": 16,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Victory Point JC",
+   "url": "https://playriftbound.com/en-us/events/117718335684044570"
+  },
+  {
+   "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
+   "id": "117786306892991881",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus Night",
+   "seats": 32,
+   "start": "2027-01-28T03:00:00Z",
+   "store": "Daves Time Warp",
+   "url": "https://playriftbound.com/en-us/events/117786306892991881"
+  },
+  {
+   "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
+   "id": "117611126536035366",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Gamer's Choice Legacy Pre-Rift 4",
+   "seats": 18,
+   "start": "2027-01-28T21:00:00Z",
+   "store": "Gamer's Choice",
+   "url": "https://playriftbound.com/en-us/events/117611126536035366"
+  },
+  {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117639380755353622",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Legacy Pre-Rift Thursday 1/28 @ 4 PM",
+   "seats": 24,
+   "start": "2027-01-28T21:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117639380755353622"
+  },
+  {
+   "address": "1957 86th St, Brooklyn, NY 11214, USA",
+   "id": "117525606395631316",
+   "joined": null,
+   "kind": "PRE_RIFT",
+   "name": "Fireside Cafe Thursday Evening Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-28T23:00:00Z",
+   "store": "Fireside Cafe",
+   "url": "https://playriftbound.com/en-us/events/117525606395631316"
+  },
+  {
+   "address": "377 Broad St 2nd Floor, Bloomfield, NJ 07003, USA",
+   "id": "117555710512438208",
+   "joined": 1,
+   "kind": "PRE_RIFT",
+   "name": "Thursday Legacy PreRift Event",
+   "seats": 24,
+   "start": "2027-01-28T23:30:00Z",
+   "store": "Hasty Goblin Games",
+   "url": "https://playriftbound.com/en-us/events/117555710512438208"
+  },
+  {
+   "address": "2059 86th St 3rd Floor, Brooklyn, NY 11214, USA",
+   "id": "117520740177377315",
+   "joined": 4,
+   "kind": "PRE_RIFT",
+   "name": "NextMove Legacy Pre-Rift Event",
+   "seats": 18,
+   "start": "2027-01-29T00:00:00Z",
+   "store": "Next Move Cafe",
+   "url": "https://playriftbound.com/en-us/events/117520740177377315"
+  },
+  {
+   "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
+   "id": "117573380336777511",
+   "joined": 17,
+   "kind": "PRE_RIFT",
+   "name": "Cards Corner Legacy Pre-Rift",
+   "seats": 32,
+   "start": "2027-01-29T00:00:00Z",
+   "store": "Cards Corner",
+   "url": "https://playriftbound.com/en-us/events/117573380336777511"
+  },
+  {
+   "address": "34-09 Queens Blvd, Long Island City, NY 11101, USA",
+   "id": "117611265649931459",
+   "joined": 3,
+   "kind": "PRE_RIFT",
+   "name": "Gamer's Choice Legacy Pre-Rift 5",
+   "seats": 18,
+   "start": "2027-01-29T00:00:00Z",
+   "store": "Gamer's Choice",
+   "url": "https://playriftbound.com/en-us/events/117611265649931459"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714114365083263",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (6 PM)",
+   "seats": 12,
+   "start": "2027-01-29T23:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714114365083263"
+  },
+  {
+   "address": "1 Lackawanna Plaza, Montclair, NJ 07042, USA",
+   "id": "117758533418569783",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Friday Nexus Night @ The Player Agency - Montclair",
+   "seats": 16,
+   "start": "2027-01-29T23:00:00Z",
+   "store": "The Player Agency",
+   "url": "https://playriftbound.com/en-us/events/117758533418569783"
+  },
+  {
+   "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
+   "id": "117769358032371393",
+   "joined": 1,
+   "kind": "NEXUS_NIGHT",
+   "name": "Lumius Friday Nexus Night",
+   "seats": 16,
+   "start": "2027-01-29T23:00:00Z",
+   "store": "LUMIUS INC",
+   "url": "https://playriftbound.com/en-us/events/117769358032371393"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876589854039218",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexu Night @ 6:30pm at Niu gaming!",
+   "seats": 16,
+   "start": "2027-01-29T23:30:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876589854039218"
+  },
+  {
+   "address": "90-17 Corona Ave., Elmhurst, NY 11373, USA",
+   "id": "117787283563025539",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 16,
+   "start": "2027-01-30T00:00:00Z",
+   "store": "Topdeck NYC",
+   "url": "https://playriftbound.com/en-us/events/117787283563025539"
+  },
+  {
+   "address": "217 Montrose Ave, Brooklyn, NY 11206, USA",
+   "id": "117561266714335776",
+   "joined": 8,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night",
+   "seats": 8,
+   "start": "2027-01-30T00:30:00Z",
+   "store": "The Collector Cubby",
+   "url": "https://playriftbound.com/en-us/events/117561266714335776"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714116531616174",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-30T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714116531616174"
+  }
+ ],
  "news": [
   "https://playriftbound.com/en-us/news/announcements/2026-creator-activations",
   "https://playriftbound.com/en-us/news/announcements/a-note-on-vendetta-card-images",
@@ -626,6 +3856,78 @@
   "https://playriftbound.com/en-us/news/announcements/vi--vex-champion-decks",
   "https://playriftbound.com/en-us/news/announcements/what-to-expect-during-preview-season"
  ],
+ "official": [
+  {
+   "end": "2027-02-07",
+   "name": "Riftbound Regional Madrid",
+   "start": "2027-02-05",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-02-14",
+   "name": "Riftbound Regional Philadelphia",
+   "start": "2027-02-12",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": true
+  },
+  {
+   "end": "2027-03-07",
+   "name": "Riftbound Regional Auckland",
+   "start": "2027-03-05",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-03-28",
+   "name": "Riftbound Continental Dallas",
+   "start": "2027-03-26",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": true
+  },
+  {
+   "end": "2027-05-16",
+   "name": "Riftbound Regional Louisville",
+   "start": "2027-05-14",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": true
+  },
+  {
+   "end": "2027-05-23",
+   "name": "Riftbound Regional Dusseldorf",
+   "start": "2027-05-21",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-06-13",
+   "name": "Riftbound Continental Melbourne",
+   "start": "2027-06-11",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-06-27",
+   "name": "Riftbound Regional Lyon",
+   "start": "2027-06-25",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-08-15",
+   "name": "Riftbound Continental London",
+   "start": "2027-08-13",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  },
+  {
+   "end": "2027-12-12",
+   "name": "Riftbound Continental Toronto",
+   "start": "2027-12-10",
+   "url": "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play",
+   "us": false
+  }
+ ],
  "picks": [
   [
    "2026-09-14T16:00",
@@ -643,6 +3945,166 @@
    "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
   ]
  ],
+ "play_posts": {
+  "https://playriftbound.com/en-us/news/announcements/regional-championship-qualification-faq": {
+   "date": "2026-05-22",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/announcements/riftbounds-first-english-regional-qualifier-and-other-op-updates": {
+   "date": "2025-10-06",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/2026-regional-championship-info": {
+   "date": "2026-08-04",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-barcelona": {
+   "date": "2026-08-10",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-los-angeles": {
+   "date": "2026-09-11",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-rc-europe": {
+   "date": "2026-10-27",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/all-eyes-on-singapore": {
+   "date": "2026-08-24",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/august-2026-state-of-play": {
+   "date": "2026-08-04",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/barcelonas-top-decks": {
+   "date": "2026-08-26",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/best-ofs-for-the-european-championship": {
+   "date": "2026-11-11",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/los-angeles-top-decks": {
+   "date": "2026-09-30",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/north-american-regional-championship-info": {
+   "date": "2026-07-11",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/radiance-rules-faq-and-clarifications": {
+   "date": "2026-10-26",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/regional-championship-na-rules-update": {
+   "date": "2026-11-23",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/regional-championships-competitive-integrity-prizing": {
+   "date": "2026-10-15",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-local-play": {
+   "date": "2026-10-26",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/riftbound-2027-premier-play": {
+   "date": "2026-10-26",
+   "found": {
+    "Continental Dallas": {
+     "end": "2027-03-28",
+     "name": "Riftbound Continental Dallas",
+     "start": "2027-03-26",
+     "us": true
+    },
+    "Continental London": {
+     "end": "2027-08-15",
+     "name": "Riftbound Continental London",
+     "start": "2027-08-13",
+     "us": false
+    },
+    "Continental Melbourne": {
+     "end": "2027-06-13",
+     "name": "Riftbound Continental Melbourne",
+     "start": "2027-06-11",
+     "us": false
+    },
+    "Continental Toronto": {
+     "end": "2027-12-12",
+     "name": "Riftbound Continental Toronto",
+     "start": "2027-12-10",
+     "us": false
+    },
+    "Regional Auckland": {
+     "end": "2027-03-07",
+     "name": "Riftbound Regional Auckland",
+     "start": "2027-03-05",
+     "us": false
+    },
+    "Regional Dusseldorf": {
+     "end": "2027-05-23",
+     "name": "Riftbound Regional Dusseldorf",
+     "start": "2027-05-21",
+     "us": false
+    },
+    "Regional Louisville": {
+     "end": "2027-05-16",
+     "name": "Riftbound Regional Louisville",
+     "start": "2027-05-14",
+     "us": true
+    },
+    "Regional Lyon": {
+     "end": "2027-06-27",
+     "name": "Riftbound Regional Lyon",
+     "start": "2027-06-25",
+     "us": false
+    },
+    "Regional Madrid": {
+     "end": "2027-02-07",
+     "name": "Riftbound Regional Madrid",
+     "start": "2027-02-05",
+     "us": false
+    },
+    "Regional Philadelphia": {
+     "end": "2027-02-14",
+     "name": "Riftbound Regional Philadelphia",
+     "start": "2027-02-12",
+     "us": true
+    }
+   }
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/riftbound-premier-play-early-2027-events": {
+   "date": "2026-09-23",
+   "found": {
+    "Regional Madrid": {
+     "end": "2027-02-07",
+     "name": "Riftbound Regional Madrid",
+     "start": "2027-02-05",
+     "us": false
+    },
+    "Regional Philadelphia": {
+     "end": "2027-02-14",
+     "name": "Riftbound Regional Philadelphia",
+     "start": "2027-02-12",
+     "us": true
+    }
+   }
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/riftbound-world-showcase": {
+   "date": "2026-11-05",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/singapores-top-decks": {
+   "date": "2026-09-09",
+   "found": {}
+  },
+  "https://playriftbound.com/en-us/news/organizedplay/testing-start-of-game-rules": {
+   "date": "2026-10-15",
+   "found": {}
+  }
+ },
  "problems": [],
  "products": {
   "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": "out",
@@ -678,6 +4140,283 @@
   "https://merch.riotgames.com/en-us/product/riftbound-worlds-bundle-2025/": "out"
  },
  "reminded": [],
+ "rule_info": {
+  "https://playriftbound.com/en-us/news/announcements/announcing-riftbounds-first-bans": {
+   "date": "2026-03-30",
+   "title": "Announcing Riftbound's First Bans",
+   "url": "https://playriftbound.com/en-us/news/announcements/announcing-riftbounds-first-bans"
+  },
+  "https://playriftbound.com/en-us/news/announcements/april-2026-tournament-rules-update-changelog": {
+   "date": "2026-04-29",
+   "title": "April 2026 Tournament Rules Update & Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/april-2026-tournament-rules-update-changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026": {
+   "date": "2026-10-09",
+   "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes": {
+   "date": "2026-07-17",
+   "title": "Core Rules: Vendetta Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes"
+  },
+  "https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog": {
+   "date": "2026-07-17",
+   "title": "July 2026 Tournament Rules Update & Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates": {
+   "date": "2026-07-17",
+   "title": "July Ban List Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/march-2026-tournament-rules-update--changelog": {
+   "date": "2026-03-30",
+   "title": "March 2026 Tournament Rules Update & Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/march-2026-tournament-rules-update--changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog": {
+   "date": "2026-10-09",
+   "title": "October 2026 Tournament Rules Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026": {
+   "date": "2026-11-13",
+   "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates": {
+   "date": "2026-10-09",
+   "title": "Radiance Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026": {
+   "date": "2026-09-15",
+   "title": "September Ban List Updates (Effective September 18, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates": {
+   "date": "2026-07-23",
+   "title": "Vendetta Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/deckbuilding-primer": {
+   "date": "2025-07-28",
+   "title": "Deckbuilding Primer",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/deckbuilding-primer"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/how-to-play-get-started": {
+   "date": "2025-06-06",
+   "title": "How to Play - Quick Start Guide",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/how-to-play-get-started"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-patch-notes": {
+   "date": "2025-10-24",
+   "title": "Riftbound Core Rules: Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-patch-notes"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-spiritforged-patch-notes": {
+   "date": "2025-12-05",
+   "title": "Riftbound Core Rules: Spiritforged Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-spiritforged-patch-notes"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-unleashed-patch-notes": {
+   "date": "2026-03-30",
+   "title": "Riftbound Core Rules: Unleashed Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-unleashed-patch-notes"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata": {
+   "date": "2025-10-28",
+   "title": "Riftbound: Origins Card Errata",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-faq": {
+   "date": "2025-10-16",
+   "title": "Riftbound Origins FAQ",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-faq"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata": {
+   "date": "2026-01-14",
+   "title": "Riftbound Spiritforged Errata",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-faq": {
+   "date": "2026-01-14",
+   "title": "Riftbound Spiritforged FAQ",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-faq"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-errata-updates": {
+   "date": "2026-04-03",
+   "title": "Unleashed Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-errata-updates"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-rules-faq-and-clarifications": {
+   "date": "2026-04-29",
+   "title": "Unleashed Rules FAQ and Clarifications",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-rules-faq-and-clarifications"
+  },
+  "https://playriftbound.com/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications": {
+   "date": "2026-08-14",
+   "title": "Vendetta Rules FAQ and Clarifications",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications"
+  }
+ },
+ "rule_posts": [
+  "https://playriftbound.com/en-us/news/announcements/announcing-riftbounds-first-bans",
+  "https://playriftbound.com/en-us/news/announcements/april-2026-tournament-rules-update-changelog",
+  "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026",
+  "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes",
+  "https://playriftbound.com/en-us/news/announcements/july-2026-tournament-rules-update-changelog",
+  "https://playriftbound.com/en-us/news/announcements/july-ban-list-updates",
+  "https://playriftbound.com/en-us/news/announcements/march-2026-tournament-rules-update--changelog",
+  "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog",
+  "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026",
+  "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates",
+  "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026",
+  "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates",
+  "https://playriftbound.com/en-us/news/rules-and-releases/deckbuilding-primer",
+  "https://playriftbound.com/en-us/news/rules-and-releases/how-to-play-get-started",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-patch-notes",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-spiritforged-patch-notes",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-core-rules-unleashed-patch-notes",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-faq",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata",
+  "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-faq",
+  "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-errata-updates",
+  "https://playriftbound.com/en-us/news/rules-and-releases/unleashed-rules-faq-and-clarifications",
+  "https://playriftbound.com/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications"
+ ],
+ "rules": [
+  {
+   "date": "2026-11-13",
+   "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "October 2026 Tournament Rules Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Radiance Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
+  },
+  {
+   "date": "2026-09-15",
+   "title": "September Ban List Updates (Effective September 18, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026"
+  },
+  {
+   "date": "2026-08-14",
+   "title": "Vendetta Rules FAQ and Clarifications",
+   "url": "https://playriftbound.com/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications"
+  },
+  {
+   "date": "2026-07-23",
+   "title": "Vendetta Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates"
+  },
+  {
+   "date": "2026-07-17",
+   "title": "Core Rules: Vendetta Patch Notes",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-vendetta-patch-notes"
+  }
+ ],
+ "schedule_urls": [
+  "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/",
+  "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/",
+  "https://playriftbound.com/en-us/news/announcements/preparing-for-the-radiance-pre-rift/",
+  "https://playriftbound.com/en-us/news/announcements/preparing-for-the-vendetta-pre-rift/",
+  "https://playriftbound.com/en-us/news/announcements/preparing-for-the-unleashed-pre-rift/",
+  "https://playriftbound.com/en-us/news/announcements/from-en-garde-to-en-route-our-french-roadmap/"
+ ],
+ "schedules": {
+  "https://playriftbound.com/en-us/news/announcements/august-2026-roadmap/": [
+   [
+    "Legacy Pre-Rift",
+    "2027-01-22",
+    "2027-01-28"
+   ],
+   [
+    "Legacy release",
+    "2027-01-29",
+    "2027-01-29"
+   ],
+   [
+    "Proving Grounds, 2nd Edition release",
+    "2027-02-19",
+    "2027-02-19"
+   ],
+   [
+    "The Reckoning Pre-Rift",
+    "2027-06-23",
+    "2027-06-29"
+   ],
+   [
+    "The Reckoning release",
+    "2027-06-30",
+    "2027-06-30"
+   ]
+  ],
+  "https://playriftbound.com/en-us/news/announcements/products-and-sets-into-2027/": [
+   [
+    "Radiance Pre-Rift",
+    "2026-10-16",
+    "2026-10-22"
+   ],
+   [
+    "Radiance release",
+    "2026-10-23",
+    "2026-10-23"
+   ],
+   [
+    "Legacy Pre-Rift",
+    "2027-01-22",
+    "2027-01-28"
+   ],
+   [
+    "Legacy release",
+    "2027-01-29",
+    "2027-01-29"
+   ],
+   [
+    "Legacy release",
+    "2027-02-19",
+    "2027-02-19"
+   ],
+   [
+    "The Reckoning Pre-Rift",
+    "2027-04-23",
+    "2027-04-29"
+   ],
+   [
+    "The Reckoning release",
+    "2027-04-30",
+    "2027-04-30"
+   ]
+  ]
+ },
+ "seen_big": [
+  "Riftbound Continental Dallas",
+  "Riftbound Continental London",
+  "Riftbound Continental Melbourne",
+  "Riftbound Continental Toronto",
+  "Riftbound Regional Auckland",
+  "Riftbound Regional Dusseldorf",
+  "Riftbound Regional Louisville",
+  "Riftbound Regional Lyon",
+  "Riftbound Regional Madrid",
+  "Riftbound Regional Philadelphia"
+ ],
+ "seen_learn": [],
  "unread": [
   "https://playriftbound.com/en-us/news/announcements/june-merch-store-updates"
  ],
@@ -697,7 +4436,7 @@
    "https://playriftbound.com/en-us/news/announcements/radiance-merch-store-update"
   ],
   [
-   "Legacy display drawing (NA/Europe)",
+   "January Merch Store Update",
    "2027-01-06T17:00",
    "2027-01-08T17:00",
    "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
