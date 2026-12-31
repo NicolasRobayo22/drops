@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T21:54:08+00:00",
+ "checked": "2026-12-31T22:00:20+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T21:54:08+00:00",
+ "events_checked": "2026-12-31T22:00:20+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -3986,6 +3986,17 @@
    "start": "2027-01-30T20:00:00Z",
    "store": "Silk Road Gaming",
    "url": "https://playriftbound.com/en-us/events/117788712569698856"
+  },
+  {
+   "address": "75 Chrystie St, New York, NY 10002, USA",
+   "id": "117876593974090935",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming on Saturday 1/30/27",
+   "seats": 16,
+   "start": "2027-01-30T22:00:00Z",
+   "store": "Niu Gaming By Niu Shop",
+   "url": "https://playriftbound.com/en-us/events/117876593974090935"
   }
  ],
  "news": [
