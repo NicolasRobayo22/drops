@@ -30,6 +30,10 @@ input{background:var(--bg);color:var(--text);border:1px solid #55617A}
 .pic{aspect-ratio:1;border-radius:10px;background:#0E1424;overflow:hidden;display:flex}
 .pic img{width:100%;height:100%;object-fit:contain}
 .grid h2{font-size:14px}
+.item{position:relative;display:flex}.item .card{flex:1;min-width:0}
+.star{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#0A0F1Ce6;color:var(--dim);font-size:22px;line-height:1}
+.star[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.chips{flex-wrap:wrap}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0A0F1Cf2;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;min-height:54px;background:none;border:0;border-radius:12px;color:var(--dim);font:700 12px system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 nav button[aria-current]{color:var(--gold);background:#1B2540}
@@ -75,20 +79,37 @@ function feed(){
     return head+`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`;
   }).join('');
 }
-let filter='in';
-function shop(){
-  const all=Object.entries(data?.products||{}); if(!all.length) return '<h1>Shop</h1>'+status();
-  const list=all.filter(([u,s])=>filter==='all'||s==='in').sort((a,b)=>(a[1]!=='in')-(b[1]!=='in')||title(a[0]).localeCompare(title(b[0])));
-  const n=all.filter(x=>x[1]==='in').length;
-  const items=list.map(([u,s])=>{const i=data.info?.[u]||{};
+let filter='in',query='',stars=[];
+try{stars=JSON.parse(localStorage.getItem('stars'))||[]}catch{}
+function toggle(u){
+  stars=stars.includes(u)?stars.filter(x=>x!==u):[...stars,u];
+  try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}
+}
+function results(){
+  const all=Object.entries(data.products);
+  const words=query.toLowerCase().split(/\s+/).filter(Boolean);
+  const list=all.filter(([u,s])=>(filter==='all'||(filter==='in'&&s==='in')||(filter==='star'&&stars.includes(u)))&&words.every(w=>title(u).toLowerCase().includes(w)))
+    .sort((a,b)=>stars.includes(b[0])-stars.includes(a[0])||(a[1]!=='in')-(b[1]!=='in')||title(a[0]).localeCompare(title(b[0])));
+  const items=list.map(([u,s])=>{const i=data.info?.[u]||{},on=stars.includes(u);
     const img=i.image?`<img loading="lazy" alt="" src="${safe(i.image+'?w=400&auto=format')}" onerror="this.remove()">`:'';
     const label=s==='in'?['In stock','green']:s==='out'?['Out of stock','dim']:['Unknown',''];
-    return `<a class="card" href="${safe(u)}"><div class="pic">${img}</div><span class="tag ${label[1]}">${label[0]}</span><h2>${esc(title(u))}</h2>${i.price?'<p>$'+Number(i.price).toFixed(2)+'</p>':''}</a>`}).join('');
+    return `<div class="item"><a class="card" href="${safe(u)}"><div class="pic">${img}</div><span class="tag ${label[1]}">${label[0]}</span><h2>${esc(title(u))}</h2>${i.price?'<p>$'+Number(i.price).toFixed(2)+'</p>':''}</a><button class="star" data-star="${esc(u)}" aria-pressed="${on}" aria-label="Star ${esc(title(u))}">${on?'★':'☆'}</button></div>`}).join('');
+  if(items) return '<div class="grid">'+items+'</div>';
+  return `<p>${words.length?'No matches. Try the All button.':filter==='star'?'Tap ☆ on a product to save it here.':'Nothing in stock right now.'}</p>`;
+}
+function chips(){
+  const all=Object.entries(data.products);
+  return [['in','In stock',all.filter(x=>x[1]==='in').length],['all','All',all.length],['star','★ Starred',all.filter(x=>stars.includes(x[0])).length]]
+    .map(c=>`<button data-f="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]} (${c[2]})</button>`).join('');
+}
+function shop(){
+  if(!Object.keys(data?.products||{}).length) return '<h1>Shop</h1>'+status();
   const old=Date.now()-new Date(data.checked)>36e5;
   return `<h1>Shop</h1><p>Riot Merch Store, as of ${esc(when(data.checked))}${old?'. This data is old.':''}</p>
-  <div class="chips"><button data-f="in" aria-pressed="${filter==='in'}">In stock (${n})</button><button data-f="all" aria-pressed="${filter==='all'}">All (${all.length})</button></div>
-  ${items?'<div class="grid">'+items+'</div>':'<p>Nothing in stock right now.</p>'}`;
+  <input id="search" type="search" placeholder="Search products" aria-label="Search products" value="${esc(query)}">
+  <div class="chips" id="chips">${chips()}</div><div id="results">${results()}</div>`;
 }
+function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
 function ics(i){
   const w=windows()[i],f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
   const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//drop-alerts//EN','BEGIN:VEVENT','UID:drop-'+f(utc(w[1])),'DTSTAMP:'+f(new Date()),
@@ -128,10 +149,11 @@ async function load(){
   const url=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${owner}/${repo}/main/state.json`:'state.json';
   try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.checked)throw 0;data=d;error=''}
   catch{error='Run the watcher once, then reopen this app.'}
-  if(!(view==='sources'&&document.activeElement?.id==='topic'))render();
+  if(!['topic','search'].includes(document.activeElement?.id))render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-app.addEventListener('click',e=>{const f=e.target.dataset?.f;if(f){filter=f;render()}});
+app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}});
+app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
 render();load();
 setInterval(()=>{const c=document.getElementById('count');if(c)c.innerHTML=countdown()},15000);
 document.addEventListener('visibilitychange',()=>document.hidden||load());
