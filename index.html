@@ -51,19 +51,27 @@ html,body{overscroll-behavior-y:contain}
 #ptr svg{width:24px;height:24px;stroke:var(--text);stroke-width:2.5;stroke-linecap:round}
 #ptr.spin svg{animation:spin .8s steps(8) infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+#gear{position:absolute;top:calc(22px + env(safe-area-inset-top));right:max(18px,calc(50% - 222px));width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:22px}
+h1{padding-right:52px}
+.sw{position:relative;overflow:hidden;border-radius:16px;flex:none;touch-action:pan-y}
+.front{position:relative;display:flex;flex-direction:column;transition:transform .2s}.drag .front{transition:none}
+.del{position:absolute;top:0;bottom:0;right:0;width:84px;border:0;border-radius:16px;background:#D93A3A;color:#fff;font:700 15px system-ui;visibility:hidden}
+.open .del{visibility:visible}
+a.card{-webkit-touch-callout:none}
 </style></head><body>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
+<button id="gear" aria-label="Sources and settings">⚙</button>
 <main id="app"></main>
-<nav><button data-v="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>Alerts</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>News</button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Sources</button></nav>
+<nav><button data-v="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>Alerts</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button data-v="events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>Events</button><button data-v="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Learn</button><button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>News</button></nav>
 <script>
 const app=document.getElementById('app');
-let data=null,error='',view='alerts';
+let data=null,error='',view='alerts',openRow=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safe=u=>/^https:\/\//.test(u)?esc(u):'#';
 const when=d=>new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const utc=s=>new Date(s+'Z');
 const card=(tag,title,text,url)=>`<${url?'a href="'+safe(url)+'"':'div'} class="card">${tag?'<span class="tag">'+esc(tag)+'</span>':''}<h2>${esc(title)}</h2><p>${esc(text)}</p></${url?'a':'div'}>`;
-function windows(){return (data?.windows||[["Legacy display drawing (NA/Europe)","2027-01-06T17:00","2027-01-08T17:00","https://playriftbound.com/en-us/news/announcements/january-merch-store-update"]]).filter(w=>utc(w[2])>new Date())}
+function windows(){return (data?.windows||[]).filter(w=>utc(w[2])>new Date())}
 function status(){
   if(!data) return card('NOT CONNECTED','No watcher data yet',error||'Loading…');
   const mins=Math.round((Date.now()-new Date(data.checked))/60000);
@@ -79,19 +87,19 @@ function countdown(){
   return `<span class="tag ${open?'green':''}">${open?'Open now, closes in':'Next drawing opens in'}</span><div class="count">${parts.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}</div>`;
 }
 function hero(){const w=windows()[0];return w?`<a class="card hero" href="${safe(w[3])}"><div id="count">${countdown()}</div><h2>${esc(w[0])}</h2><p>Opens ${esc(when(utc(w[1])))}</p></a>`:''}
-const kind=t=>/IN STOCK/.test(t)?['Restock','green']:/New on/.test(t)?['New listing','pink']:/announcement/i.test(t)?['Announcement','blue']:['Drawing reminder',''];
+const kind=t=>/IN STOCK/.test(t)?['Restock','green']:/New on/.test(t)?['New listing','pink']:/Learn to Play/.test(t)?['Event','green']:/rules update/i.test(t)?['Rules','blue']:/official tournament/i.test(t)?['Tournament','pink']:/announcement/i.test(t)?['Announcement','blue']:['Drawing reminder',''];
 const slug=u=>u.replace(/\/$/,'').split('/').pop();
 const title=u=>data?.info?.[u]?.name||slug(u).replace(/^riftbound-/,'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function feed(){
-  const ev=data?.events||[]; if(!ev.length) return '<p>No alerts yet. New ones will show here.</p>';
+  const id=e=>'a:'+e.at+e.title+e.url,ev=(data?.events||[]).filter(e=>kept(id(e))); if(!ev.length) return '<p>No alerts to show. New ones will appear here.</p>'+restore('a:');
   let last='';
   return ev.map(e=>{
     const d=new Date(e.at),today=new Date(),y=new Date(Date.now()-864e5);
     const day=d.toDateString()===today.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([], {month:'long',day:'numeric'});
     const [label,color]=kind(e.title), head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
     const text=data.products?.[e.url]?title(e.url):e.body;
-    return head+`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`;
-  }).join('');
+    return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`);
+  }).join('')+restore('a:');
 }
 let filter='in',query='',stars=[];
 const fresh=()=>({type:'',set:'',max:'',sort:'default'});
@@ -154,7 +162,6 @@ function shop(){
   <div class="chips" id="chips">${chips()}</div><div id="results">${results()}</div>`;
 }
 function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
-const DATES=[["2027-01-06T17:00", "2027-01-06T17:30", "Legacy drawing sign-up opens", "One display per person, North America and Europe", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-08T14:00", "2027-01-08T17:00", "Last hours to enter the Legacy drawing", "Sign-up closes at the end of this event", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-11T17:00", "2027-01-11T17:30", "Legacy drawing picks start", "Check your email. You get 24 hours to buy", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-22", "2027-01-28", "Legacy Pre-Rift", "At local game stores", "https://playriftbound.com/en-us/news/announcements/"], ["2027-01-29", "2027-01-29", "Legacy release", "Set 6 goes on sale", "https://playriftbound.com/en-us/news/announcements/"], ["2027-04-30", "2027-04-30", "The Reckoning release", "Set 7 goes on sale", "https://playriftbound.com/en-us/news/announcements/"]];
 const local=d=>new Date(d.includes('T')?d+'Z':d+'T00:00');
 const ends=d=>new Date(d.includes('T')?d+'Z':d+'T23:59:59');
 const short=d=>local(d).toLocaleDateString([], {month:'short',day:'numeric'});
@@ -162,27 +169,32 @@ let more=false;
 function news(){
   const list=data?.articles||[];
   if(!list.length) return '<p>News shows here after the watcher next runs.</p>';
-  return list.map(n=>card(n.date?local(n.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'',n.title,'Read on Riot\'s site',n.url)).join('');
+  return list.filter(n=>kept('n:'+n.url)).map(n=>swipe('n:'+n.url,card(n.date?local(n.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'',n.title,'Read on Riot\'s site',n.url))).join('');
 }
-// Built-in dates plus any the watcher read from Riot's posts
+// Every date here was read from Riot's posts by the watcher
 function dates(){
-  const have=new Set(DATES.map(e=>e[0])),extra=[];
-  for(const [name,a,b,url] of data?.windows||[]) if(!have.has(a)) extra.push([a,b,name+': sign-up opens','Closes '+when(utc(b)),url]);
-  for(const [a,name,url] of data?.picks||[]) if(!have.has(a)) extra.push([a,a,name+': picks start','Check your email',url]);
-  return [...DATES,...extra].sort((x,y)=>x[0].localeCompare(y[0]));
+  const out=[];
+  for(const [name,a,b,url] of data?.windows||[]){
+    out.push([a,a,name+': sign-up opens','Closes '+when(utc(b)),url]);
+    out.push([b,b,name+': sign-up closes','Last moment to enter',url]);
+  }
+  for(const [a,name,url] of data?.picks||[]) out.push([a,a,name+': picks start','Check your email',url]);
+  for(const d of data?.coming||[]) out.push([d.start,d.end,d.name,d.disputed?'Riot\'s pages disagree on this date':'From Riot\'s schedule',d.url]);
+  return out.sort((x,y)=>x[0].localeCompare(y[0]));
 }
 function calendar(){
   let month='';
-  const rows=dates().filter(e=>ends(e[1])>new Date()).slice(0,more?99:3).map(([a,b,name,note,url])=>{
+  const upcoming=dates().filter(e=>ends(e[1])>new Date()&&kept('n:'+e[0]+e[2]));
+  const rows=upcoming.slice(0,more?99:3).map(([a,b,name,note,url])=>{
     const d=local(a),m=d.toLocaleDateString([], {month:'long',year:'numeric'}),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
     const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
     const soon=days<0?'Happening now':days===0?'Today':days===1?'Tomorrow':`In ${days} days`;
     const time=a.includes('T')?d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):(a===b?'All day':'Through '+short(b));
-    return head+`<a class="card event" href="${safe(url)}"><div class="day"><b>${d.getDate()}</b>${esc(d.toLocaleDateString([], {weekday:'short'}))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`;
+    return head+swipe('n:'+a+name,`<a class="card event" href="${safe(url)}"><div class="day"><b>${d.getDate()}</b>${esc(d.toLocaleDateString([], {weekday:'short'}))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`);
   }).join('');
-  const total=dates().filter(e=>ends(e[1])>new Date()).length;
+  const total=upcoming.length;
   const toggle=total>3?`<button class="clear" data-more="1">${more?'Show fewer dates':`Show all ${total} dates`}</button>`:'';
-  return '<h1>News</h1><h2 class="section">Coming up</h2>'+(rows||'<p>No announced dates.</p>')+toggle+'<h2 class="section">Riftbound news</h2>'+news();
+  return '<h1>News</h1><h2 class="section">Coming up</h2>'+(rows||'<p>No dates yet. They show after the watcher next runs.</p>')+toggle+'<h2 class="section">Riftbound news</h2>'+news()+restore('n:');
 }
 function topic(){try{return localStorage.getItem('topic')||''}catch{return ''}}
 async function test(){
@@ -193,21 +205,87 @@ async function test(){
     out.textContent=r.ok?'Sent. Check your phone for it.':'Failed: '+r.status}
   catch{out.textContent='Could not reach ntfy.'}
 }
+const KINDS={NEXUS_NIGHT:'Nexus Night',NEXUS_CUP:'Nexus Cup',SUMMONER_SKIRMISH:'Summoner Skirmish',CHALLENGE_SERIES:'Challenge Series',SHOWDOWN_SERIES:'Showdown Series',OPEN_PLAY:'Open Play',LEARN_TO_PLAY:'Learn to Play',PRE_RIFT:'Pre-Rift'};
+let show_kind='all',limit=20,where='near',region='us';
+// Swiped-away items are remembered on this phone only
+let gone=[];
+try{gone=JSON.parse(localStorage.getItem('gone'))||[]}catch{}
+function saveGone(){gone=gone.slice(-500);try{localStorage.setItem('gone',JSON.stringify(gone))}catch{}}
+const kept=(key)=>!gone.includes(key);
+const swipe=(key,html)=>`<div class="sw" data-key="${esc(key)}"><button class="del">Delete</button><div class="front">${html}</div></div>`;
+function restore(prefix){const n=gone.filter(k=>k.startsWith(prefix)).length;return n?`<button class="clear" data-restore="${prefix}">Restore deleted (${n})</button>`:''}
+const TOURNEY=['SUMMONER_SKIRMISH','CHALLENGE_SERIES','SHOWDOWN_SERIES','NEXUS_CUP','REGIONAL','CONTINENTAL'];
+const chip=(attr,list,on)=>'<div class="chips">'+list.map(c=>`<button data-${attr}="${c[0]}" aria-pressed="${on===c[0]}">${c[1]}</button>`).join('')+'</div>';
+function officialList(){
+  const all=(data?.official||[]).filter(t=>ends(t.end)>new Date());
+  if(!all.length) return '<p>Official tournaments show here after the watcher next runs.</p>';
+  let month='';
+  const rows=all.filter(t=>(region==='world'||t.us)&&kept('e:'+t.name)).map(t=>{
+    const d=local(t.start),m=d.toLocaleDateString([], {month:'long',year:'numeric'}),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
+    return head+swipe('e:'+t.name,card(short(t.start)+' to '+short(t.end),t.name,t.us?'United States':'Outside the US',t.url));
+  }).join('');
+  return chip('r',[['us','United States'],['world','Whole world']],region)+(rows||'<p>Nothing to show.</p>');
+}
+function nearList(){
+  if(!data?.events_checked) return '<p>Store events show here after the watcher next runs.</p>';
+  const stale=Date.now()-new Date(data.events_checked)>36e5?' This data is old.':'';
+  const list=(data.local_events||[]).filter(e=>new Date(e.start)>Date.now()-36e5&&kept('e:'+e.id)
+    &&(show_kind==='all'||(show_kind==='TOURNEY'?TOURNEY.includes(e.kind):e.kind===show_kind)));
+  let last='';
+  const rows=list.slice(0,limit).map(e=>{
+    const d=new Date(e.start),day=d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
+    const full=e.seats&&e.joined>=e.seats;
+    const seats=e.seats&&e.joined!=null?(full?'Full':`${e.joined} of ${e.seats} spots taken`):'';
+    return head+swipe('e:'+e.id,`<a class="card" href="${safe(e.url)}"><span class="tag ${e.kind==='LEARN_TO_PLAY'?'green':e.kind==='PRE_RIFT'?'pink':'blue'}">${esc(KINDS[e.kind]||'Event')} · ${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span><h2>${esc(e.name)}</h2><p>${esc(e.store)}${e.address?'<br>'+esc(e.address):''}</p>${seats?'<p class="'+(full?'pink':'green')+'">'+seats+'</p>':''}</a>`);
+  }).join('');
+  return `<p>Next 30 days within ${esc(data.area)}.${stale}</p>`
+    +chip('k',[['all','All'],['TOURNEY','Tournaments'],['LEARN_TO_PLAY','Learn to Play'],['NEXUS_NIGHT','Nexus Night'],['PRE_RIFT','Pre-Rift']],show_kind)
+    +(rows||'<p>No events of this kind listed right now.</p>')
+    +(list.length>limit?`<button class="clear" data-next="1">Show more (${list.length-limit} left)</button>`:'');
+}
+function events(){
+  return '<h1>Events</h1>'+chip('w',[['near','Near me'],['official','Official tournaments']],where)
+    +(where==='near'?nearList():officialList())+restore('e:')
+    +'<a class="btn" href="https://playriftbound.com/en-us/events/">Open Riot\'s event finder</a>';
+}
+const video=(id,name,by)=>`<a class="card" href="https://www.youtube.com/watch?v=${id}"><img alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()"><h2>${name}</h2><p>${by}</p></a>`;
+function learn(){
+  const rules=data?.rules||[];
+  return '<h1>Learn</h1><h2 class="section">Start here</h2>'
+    +video('DMXztr0OOXc','Learn to Play','The video on Riot\'s How to Play page')
+    +card('The goal','First to 8 points wins','You score by taking and holding battlefields.','')
+    +card('Your deck','1 Legend, 40+ cards, 12 runes, 3 battlefields','Your Legend decides which cards you can use. Runes pay for them.','')
+    +card('Easiest first buy','Proving Grounds','A box made for learning. The Shop tab shows if it is in stock.','')
+    +card('Practice with people','Look for Learn to Play events','Tap to see them in the Events tab.','').replace('<div class="card">','<div class="card" data-go="LEARN_TO_PLAY">')
+    +'<h2 class="section">More videos</h2><p>Made by players. Older videos may not match the newest rules.</p>'
+    +video('2koNsAKsipc','How to Play in 11 Minutes','Community video')
+    +video('sPvBt2mroDY','Learn in less than 15 minutes','Community video')
+    +'<h2 class="section">Official rules</h2>'
+    +card('Always current','Rules Hub','Full rulebook, errata and ban list','https://playriftbound.com/en-us/rules-hub/')
+    +card('Guide','How to Play page','Riot\'s quick start','https://playriftbound.com/en-us/how-to-play/')
+    +'<h2 class="section">Rule changes</h2>'
+    +(rules.length?rules.map(n=>card(n.date?local(n.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'',n.title,'Read on Riot\'s site',n.url)).join(''):'<p>Rule posts show here after the watcher next runs.</p>');
+}
 function render(){
+  openRow=null;
   let h='';
   if(view==='alerts'){
     const bad=!data||data.problems.length||Date.now()-new Date(data.checked)>36e5;
     h='<h1>Drop alerts</h1>'+hero()+(bad?status():'')+feed();
   }else if(view==='shop'){h=shop();
+  }else if(view==='events'){h=events();
+  }else if(view==='learn'){h=learn();
   }else if(view==='calendar'){
     h=calendar();
   }else{
     h='<h1>Sources</h1>'+status()+card('WATCHED','Riot Merch Store','New products and restocks','https://merch.riotgames.com')
+      +card('WATCHED','Store events and rules','Events near you and rule updates','https://playriftbound.com/en-us/events/')
       +card('WATCHED','Riftbound news','New announcements','https://playriftbound.com/en-us/news/announcements/')
       +card('NOT WATCHED HERE','Amazon, Walmart, Target, Best Buy','Set alerts on Restock Buddy','https://restockbuddy.app/brands/riftbound')
       +`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
   }
   app.innerHTML=h;
+  document.getElementById('gear').hidden=view==='sources';
   document.querySelectorAll('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
 }
 async function load(){
@@ -218,13 +296,37 @@ async function load(){
   if(!['topic','search'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
+document.getElementById('gear').onclick=()=>{view='sources';render();scrollTo(0,0)};
+app.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){view='events';show_kind=go.dataset.go;limit=20;render();scrollTo(0,0);return}
+const d=e.target.dataset||{};if(d.k){show_kind=d.k;limit=20;render()}if(d.w){where=d.w;render()}if(d.r){region=d.r;render()}
+if(d.restore){gone=gone.filter(k=>!k.startsWith(d.restore));saveGone();render()}if(d.next){limit+=20;render()}if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
 app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
 app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
 try{view=sessionStorage.getItem('view')||view;sessionStorage.removeItem('view')}catch{}
 render();load();
 // Pull down from the top of the page to reload the app and its data
 const ptr=document.getElementById('ptr');
+// Swipe a card left to show Delete, like in iPhone Mail
+let row=null,sx=0,sy=0,base=0,dx=0,sliding=false,swiped=0;
+const slide=(el,x)=>el.querySelector('.front').style.transform=x?`translateX(${x}px)`:'';
+function shut(){if(openRow){slide(openRow,0);openRow.classList.remove('open');openRow=null}}
+app.addEventListener('touchstart',e=>{row=e.target.closest('.sw');if(openRow&&openRow!==row)shut();if(!row)return;
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;base=row===openRow?-92:0;dx=base;sliding=false},{passive:true});
+app.addEventListener('touchmove',e=>{if(!row)return;
+  const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+  if(!sliding){if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){row=null;return}if(Math.abs(x)<10||Math.abs(x)<Math.abs(y))return;sliding=true;row.classList.add('drag','open')}
+  e.preventDefault();dx=Math.max(-120,Math.min(0,base+x));slide(row,dx)},{passive:false});
+function settle(){if(!row||!sliding){row=null;return}
+  row.classList.remove('drag');swiped=Date.now();
+  if(dx<-46){openRow=row;slide(row,-92)}else{slide(row,0);row.classList.remove('open');if(openRow===row)openRow=null}
+  row=null}
+app.addEventListener('touchend',settle);app.addEventListener('touchcancel',settle);
+app.addEventListener('click',e=>{
+  const r=e.target.closest('.sw');
+  if(e.target.classList.contains('del')){gone.push(r.dataset.key);saveGone();openRow=null;render();return}
+  if(Date.now()-swiped<400){e.preventDefault();return}
+  if(openRow){e.preventDefault();shut()}
+},true);
 let startY=null,startX=0,pull=0,busy=false;
 function show(px){ptr.style.opacity=Math.min(1,px/70);ptr.style.transform=`translateY(${Math.min(px,80)*.7}px) rotate(${px*3}deg)`}
 addEventListener('touchstart',e=>{startY=!busy&&scrollY<=0&&e.touches.length===1?e.touches[0].clientY:null;startX=e.touches[0].clientX;pull=0},{passive:true});

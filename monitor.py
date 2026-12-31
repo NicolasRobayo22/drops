@@ -1,14 +1,11 @@
 """Riftbound drop watcher. Sends phone alerts through ntfy. Standard library only."""
-import json, os, re, sys, time, datetime as dt, urllib.request
+import json, os, re, sys, time, datetime as dt, urllib.request, urllib.error
 from html import unescape
 
 SITEMAP = "https://merch.riotgames.com/sitemap.xml"
 NEWS = "https://playriftbound.com/en-us/news/announcements/"
 STATE = "state.json"
-# Announced sign-up windows (UTC). Add new ones as Riot announces them.
-WINDOWS = [("Legacy display drawing (NA/Europe)", "2027-01-06T17:00", "2027-01-08T17:00",
-            NEWS + "january-merch-store-update")]
-
+RULES = "https://playriftbound.com/en-us/news/rules-and-releases/"
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal drop alert)"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -173,6 +170,213 @@ def latest(listed, cache):
 def name(url):
     return url.rstrip("/").split("/")[-1].replace("-", " ").title()
 
+# Store events near a point, from the list behind playriftbound.com/events.
+# Midtown Manhattan by default. To move it, change these three numbers.
+LAT, LNG, MILES = 40.7549, -73.9840, 15
+SITE = "https://playriftbound.com"
+# Riot only runs queries it knows, by id. If the id changes it is looked up again.
+EVENT_QUERY = "868030f676276bec926c740aada7129713d4097f6e2dd7c3a0451c4fb43852eb"
+
+def gql(query_id, variables):
+    body = {"operationName": "CompeteTournamentSearch", "variables": variables,
+            "extensions": {"persistedQuery": {"version": 1, "sha256Hash": query_id}}}
+    req = urllib.request.Request(SITE + "/api/gql", data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (personal event list)",
+        "apollographql-client-name": "personal-drop-alerts", "apollographql-client-version": "1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = r.read()
+    except urllib.error.HTTPError as e:
+        text = e.read()
+        if b"PERSISTED_QUERY" not in text:
+            raise
+    reply = json.loads(text)
+    if "PERSISTED_QUERY" in json.dumps(reply.get("errors", "")):
+        raise LookupError("event query id changed")
+    if reply.get("errors") or not reply.get("data"):
+        raise ValueError(str(reply.get("errors"))[:200])
+    return reply["data"]["competeTournamentSearch"]
+
+def find_query_id():
+    """Read the current query id from the events page's own scripts."""
+    chunks = list(dict.fromkeys(re.findall(r'src="([^"]*/_next/static/chunks/[^"]+\.js)"', fetch(SITE + "/en-us/events/"))))
+    if not chunks:
+        raise ValueError("events page has no scripts")
+    base = SITE if chunks[0].startswith("/") else ""
+    root = base + chunks[0].split("static/chunks/")[0]
+    module, lazy = None, {}
+    for c in chunks:
+        text = fetch(base + c)
+        found = re.search(r"generatePersistedQueryIdsFromManifest\)\(\{loadManifest:\(\)=>\w+\.A\((\d+)\)", text)
+        module = module or (found and found.group(1))
+        lazy.update(re.findall(r'(?<![\w$])(\d+),\w+=>\{\w+\.v\(\w+=>Promise\.all\(\["(static/chunks/[^"]+\.js)"', text))
+        if module in lazy:
+            found = re.search(r'"id":"([0-9a-f]{64})","name":"CompeteTournamentSearch"', fetch(root + lazy[module]))
+            if found:
+                return found.group(1)
+            break
+    raise ValueError("event query id not found")
+
+def parse_event(node):
+    t, store = node.get("tournament") or {}, node.get("organizer") or {}
+    if not (t.get("id") and t.get("name") and t.get("startsAt")):
+        return None
+    config = t.get("config") or {}
+    joined = [c.get("count") for c in t.get("registrantCounts") or [] if c.get("status") == "REGISTERED"]
+    return {"id": t["id"], "name": t["name"], "start": t["startsAt"],
+            "kind": config.get("tournamentType") or "",
+            "store": store.get("name") or "",
+            "address": (t.get("tournamentLocation") or {}).get("formattedAddress") or "",
+            "seats": config.get("participantCapacity"), "joined": joined[0] if joined else None,
+            "url": f"{SITE}/en-us/events/{t['id']}"}
+
+def events(state, now):
+    """The next 30 days of events, soonest first."""
+    variables = {"sport": "rb", "first": 100, "sortBy": {"rb": "DATE"}, "filter": {"rb": {
+        "coords": {"latitude": LAT, "longitude": LNG}, "distanceMeters": int(MILES * 1609),
+        "startDate": now.strftime("%Y-%m-%dT%H:%M:%SZ")}}}
+    query_id = state.get("event_query", EVENT_QUERY)
+    until = (now + dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S")
+    found = []
+    for _ in range(5):
+        try:
+            page = gql(query_id, variables)
+        except LookupError:
+            query_id = state["event_query"] = find_query_id()
+            page = gql(query_id, variables)
+        found += [e for e in (parse_event(x["node"]) for x in page["edges"]) if e]
+        if not page["pageInfo"]["hasNextPage"] or (found and found[-1]["start"] > until):
+            break
+        variables["after"] = page["pageInfo"]["endCursor"]
+    return sorted((e for e in found if e["start"] <= until), key=lambda e: e["start"])[:300]
+
+def rule_urls(listed):
+    """Rules posts: the rules section, plus rules announcements."""
+    slugs = re.findall(r"/en-us/news/rules-and-releases/([a-z0-9][a-z0-9-]+)", fetch(RULES))
+    urls = [RULES + s for s in slugs]
+    urls += [u for u in listed if re.search(r"rules|errata|ban", u.split("/")[-1])]
+    return list(dict.fromkeys(urls))
+
+# Official Regionals and Continentals are read from Riot's organized play posts
+PLAY = "https://playriftbound.com/en-us/news/organizedplay/"
+PLAY_POSTS = [PLAY + "riftbound-2027-premier-play/", PLAY + "riftbound-premier-play-early-2027-events/"]
+MON = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+DAYS = re.compile(r"\b" + MON + r"\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:-|–|—|to)\s*(?:" + MON + r"\s+)?(\d{1,2}),?\s*(20\d\d)", re.I)
+
+def tournaments_in(page):
+    """Schedule rows: dates, venue and city, ending in a tag like #RBRPhiladelphia."""
+    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]*>", " ", page)))
+    found, last = {}, 0
+    for tag in re.finditer(r"#RB([RC])([A-Z][A-Za-z]+)", text):
+        row, last = text[max(last, tag.start() - 250):tag.start()], tag.end()
+        days = list(DAYS.finditer(row))
+        if not days:
+            continue
+        month, first, month2, end, year = days[-1].groups()
+        short = [x[:3].lower() for x in MONTHS]
+        try:
+            start = dt.date(int(year), short.index(month.lower()) + 1, int(first)).isoformat()
+            stop = dt.date(int(year), short.index((month2 or month).lower()) + 1, int(end)).isoformat()
+        except ValueError:
+            continue
+        kind = "Regional" if tag.group(1) == "R" else "Continental"
+        city = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", tag.group(2))
+        found[kind + " " + city] = {"name": f"Riftbound {kind} {city}", "start": start, "end": stop,
+                                    "us": bool(re.search(r"\bUSA\b|United States", row[days[-1].start():]))}
+    return found
+
+def official(state, listed, now):
+    """Every announced Regional and Continental that has not ended. Newer posts win."""
+    try:
+        slugs = re.findall(r"/en-us/news/organizedplay/([a-z0-9][a-z0-9-]+)", fetch(PLAY))
+    except OSError as e:
+        print("read failed:", PLAY, e)
+        slugs = []
+    urls = [PLAY + s + "/" for s in slugs][:30] + PLAY_POSTS
+    urls += [u for u in listed if re.search(r"premier|regional|continental", u.split("/")[-1])]
+    cache = state.setdefault("play_posts", {})
+    for u in dict.fromkeys(x.rstrip("/") for x in urls):
+        if u not in cache:
+            try:
+                page = fetch(u)
+                stamp = re.search(r"(20\d\d-\d\d-\d\d)T\d\d:\d\d:\d\d", page)
+                cache[u] = {"date": stamp.group(1) if stamp else "", "found": tournaments_in(page)}
+            except (OSError, ValueError) as e:
+                print("article failed:", u, e)
+    merged = {}
+    for u, post in sorted(cache.items(), key=lambda x: x[1]["date"]):
+        for key, t in post["found"].items():
+            merged[key] = dict(t, url=u)
+    today = (now - dt.timedelta(days=1)).date().isoformat()
+    return sorted((t for t in merged.values() if t["end"] >= today), key=lambda t: t["start"])
+
+# Set release and Pre-Rift dates, read from Riot's roadmap and product posts
+ANNOUNCE = "https://playriftbound.com/en-us/news/announcements/"
+SCHEDULES = [ANNOUNCE + "august-2026-roadmap/", ANNOUNCE + "products-and-sets-into-2027/"]
+
+def set_dates(page):
+    """Reads '22-28th - Legacy Pre-Rift events' under a month, or 'Release: April 30, 2027' under a set."""
+    html = re.sub(r"<(?:/p|/li|/h\d|/div|/tr|br\s*/?|li|p|h\d)\b[^>]*>", "\n", page)
+    lines = unescape(re.sub(r"<[^>]*>", "", html)).split("\n")
+    out, month, year, current = [], 0, 0, ""
+    short = [x[:3].lower() for x in MONTHS]
+    for line in lines:
+        line = line.strip(" \t\r*•-–—")
+        if len(line) > 160 or not line:
+            continue
+        head = re.fullmatch(M + r"(?:\s+(20\d\d))?", line, re.I)
+        named = re.match(r"Set \d+\s*:\s*([^:·|]{3,40})", line)
+        item = re.match(r"(\d{1,2})(?:st|nd|rd|th)?(?:\s*[-–—]\s*(\d{1,2}))?(?:st|nd|rd|th)\s*[-–—:]\s*(.+)$", line)
+        dated = re.match(r"(Pre-Rift|Release)(?: date)?\s*:\s*" + MON + r"\s+(\d{1,2})(?:\s*[-–—]\s*(\d{1,2}))?,?\s*(20\d\d)", line, re.I)
+        try:
+            if re.fullmatch(r"20\d\d", line):
+                year, month = int(line), 0
+            elif head:
+                month = short.index(head.group(1)[:3].lower()) + 1
+                year = int(head.group(2) or year)
+            elif named:
+                current = named.group(1).strip()
+            elif item and month and year:
+                first, last, what = item.groups()
+                found = re.match(r"(.+?)\s+(Pre-Rift|launch|release)", what, re.I)
+                if found:
+                    kind = "Pre-Rift" if found.group(2).lower() == "pre-rift" else "release"
+                    out.append((f"{found.group(1)} {kind}", dt.date(year, month, int(first)).isoformat(),
+                                dt.date(year, month, int(last or first)).isoformat()))
+            elif dated and current:
+                kind, mon, first, last, y = dated.groups()
+                m = short.index(mon.lower()) + 1
+                kind = "Pre-Rift" if kind.lower() == "pre-rift" else "release"
+                out.append((f"{current} {kind}", dt.date(int(y), m, int(first)).isoformat(),
+                            dt.date(int(y), m, int(last or first)).isoformat()))
+        except ValueError:
+            continue
+    return out
+
+def coming(state, listed, now):
+    """Upcoming set dates. When Riot's pages disagree, both dates are kept and marked."""
+    urls = state.get("schedule_urls", []) + SCHEDULES
+    urls += [u for u in listed if re.search(r"roadmap|products|sets-into|pre-rift", u.split("/")[-1])]
+    urls = list(dict.fromkeys(u.rstrip("/") + "/" for u in urls))[-8:]
+    state["schedule_urls"] = urls
+    cache = state.setdefault("schedules", {})
+    for u in urls:
+        try:
+            found = set_dates(fetch(u))  # read every time: Riot edits these in place
+            if found:
+                cache[u] = found
+            print("dates in", u, len(found))
+        except (OSError, ValueError) as e:
+            print("article failed:", u, e)
+    merged = {}
+    for u, found in cache.items():
+        for name_, start, end in found:
+            merged.setdefault(name_, {}).setdefault((start, end), u)
+    today = (now - dt.timedelta(days=1)).date().isoformat()
+    return sorted(({"name": n, "start": start, "end": end, "url": u, "disputed": len(options) > 1}
+                   for n, options in merged.items() for (start, end), u in options.items() if end >= today),
+                  key=lambda x: (x["start"], x["name"]))
+
 def main():
     EVENTS.clear()
     try:
@@ -185,6 +389,7 @@ def main():
         notify("Test alert", "You started this run yourself. Alerts are working.", NEWS)
     now = dt.datetime.now(dt.timezone.utc)
     problems = []
+    listed = []
 
     try:
         listed = news_urls()
@@ -204,6 +409,68 @@ def main():
         print("news:", [(a["date"], a["title"]) for a in state["articles"]])
     except (OSError, ValueError) as e:
         problems.append(f"Riot news: {e}")
+
+    try:
+        rules = rule_urls(listed)
+        if not rules:
+            raise ValueError("no rules posts found")
+        if "rule_posts" in state:
+            for u in sorted(set(rules) - set(state["rule_posts"])):
+                # Announcements already sent above are not sent twice
+                if u.startswith(RULES):
+                    alert("Riftbound rules update", name(u), u)
+        state["rule_posts"] = sorted(set(rules) | set(state.get("rule_posts", [])))
+        cache = state.setdefault("rule_info", {})
+        for u in rules[:30]:
+            if u not in cache:
+                try:
+                    a = article(u)
+                    cache[u] = {k: a[k] for k in ("url", "title", "date")}
+                except (OSError, ValueError) as e:
+                    print("article failed:", u, e)
+        state["rules"] = sorted((cache[u] for u in rules[:30] if u in cache),
+                                key=lambda a: a["date"], reverse=True)[:8]
+        print("rules:", [(a["date"], a["title"]) for a in state["rules"]])
+    except (OSError, ValueError) as e:
+        problems.append(f"Riot rules: {e}")
+
+    try:
+        big = official(state, listed, now)
+        if not big:
+            raise ValueError("no official tournaments found in Riot's posts")
+        if "seen_big" in state:
+            for t in big:
+                if t["name"] not in state["seen_big"]:
+                    alert("New official tournament", f"{t['name']}, starts {t['start']}", t["url"])
+        state["seen_big"] = sorted({t["name"] for t in big} | set(state.get("seen_big", [])))
+        state["official"] = big
+        print("official tournaments:", [(t["start"], t["name"], "US" if t["us"] else "") for t in big])
+    except (OSError, ValueError) as e:
+        problems.append(f"Riot tournaments: {e}")
+
+    try:
+        dates = coming(state, listed, now)
+        if not dates:
+            raise ValueError("no set dates found in Riot's posts")
+        state["coming"] = dates
+        print("coming up:", [(d["start"], d["name"], "DISPUTED" if d["disputed"] else "") for d in dates])
+    except (OSError, ValueError) as e:
+        problems.append(f"Riot dates: {e}")
+
+    try:
+        found = events(state, now)
+        beginner = {e["id"]: e for e in found if e["kind"] == "LEARN_TO_PLAY"}
+        if "seen_learn" in state:
+            for key, e in beginner.items():
+                if key not in state["seen_learn"]:
+                    alert("New Learn to Play event", f"{e['store']}: {e['name']}", e["url"])
+        state["seen_learn"] = sorted(set(beginner) | set(state.get("seen_learn", [])))[-300:]
+        state["local_events"] = found
+        state["events_checked"] = now.isoformat(timespec="seconds")
+        print(f"events: {len(found)} within {MILES} miles,", len(beginner), "learn to play")
+    except (OSError, ValueError, KeyError, TypeError, LookupError) as e:
+        problems.append(f"Riot events: {e}")
+    state["area"] = f"{MILES} miles of Midtown Manhattan"
 
     try:
         listed = discover()
@@ -241,8 +508,8 @@ def main():
         problems.append(f"Riot store: {e}")
 
     # Drawing dates read from Riot's posts are added to the built-in ones
-    windows, picks = [list(w) for w in WINDOWS], {}
-    known = state.get("known_windows", [w[1] for w in WINDOWS])
+    windows, picks = [], {}
+    known = state.get("known_windows", [])
     for a in state.get("article_info2", {}).values():
         if a.get("unread"):
             if a["url"] not in state.setdefault("unread", []):
