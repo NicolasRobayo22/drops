@@ -1,5 +1,129 @@
 {
- "checked": "2026-12-31T01:11:47+00:00",
+ "article_info": {
+  "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship": {
+   "date": "2026-12-17",
+   "title": "Best-Ofs for the North American Championship",
+   "url": "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship"
+  },
+  "https://playriftbound.com/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores": {
+   "date": "2026-11-16",
+   "title": "Celebrate Convergence Fest at Your Local Game Store!",
+   "url": "https://playriftbound.com/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores"
+  },
+  "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026": {
+   "date": "2026-10-09",
+   "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/january-merch-store-update": {
+   "date": "2026-12-14",
+   "title": "January Merch Store Update",
+   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+  },
+  "https://playriftbound.com/en-us/news/announcements/legacy-preview-season": {
+   "date": "2026-12-18",
+   "title": "Legacy Preview Season",
+   "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season"
+  },
+  "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog": {
+   "date": "2026-10-09",
+   "title": "October 2026 Tournament Rules Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog"
+  },
+  "https://playriftbound.com/en-us/news/announcements/preparing-for-the-radiance-pre-rift": {
+   "date": "2026-10-12",
+   "title": "Preparing for the Radiance Pre-Rift",
+   "url": "https://playriftbound.com/en-us/news/announcements/preparing-for-the-radiance-pre-rift"
+  },
+  "https://playriftbound.com/en-us/news/announcements/product-drawing-faq": {
+   "date": "2026-11-06",
+   "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
+   "url": "https://playriftbound.com/en-us/news/announcements/product-drawing-faq"
+  },
+  "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026": {
+   "date": "2026-11-13",
+   "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates": {
+   "date": "2026-10-09",
+   "title": "Radiance Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates"
+  },
+  "https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings": {
+   "date": "2026-10-22",
+   "title": "Riftbound\u2019s 2026 Drawings",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings"
+  },
+  "https://playriftbound.com/en-us/news/announcements/the-radiance-overview": {
+   "date": "2026-09-25",
+   "title": "The Radiance Overview",
+   "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
+  }
+ },
+ "articles": [
+  {
+   "date": "2026-12-18",
+   "title": "Legacy Preview Season",
+   "url": "https://playriftbound.com/en-us/news/announcements/legacy-preview-season"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Best-Ofs for the North American Championship",
+   "url": "https://playriftbound.com/en-us/news/announcements/best-ofs-for-the-north-american-championship"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "January Merch Store Update",
+   "url": "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"
+  },
+  {
+   "date": "2026-11-16",
+   "title": "Celebrate Convergence Fest at Your Local Game Store!",
+   "url": "https://playriftbound.com/en-us/news/announcements/celebrate-convergence-fest-at-american-game-stores"
+  },
+  {
+   "date": "2026-11-13",
+   "title": "Radiance Ban List Updates (Effective November 23, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026"
+  },
+  {
+   "date": "2026-11-06",
+   "title": "Riftbound T1 Player Bundle and Worlds 2026 Drawing",
+   "url": "https://playriftbound.com/en-us/news/announcements/product-drawing-faq"
+  },
+  {
+   "date": "2026-10-22",
+   "title": "Riftbound\u2019s 2026 Drawings",
+   "url": "https://playriftbound.com/en-us/news/announcements/riftbounds-2026-drawings"
+  },
+  {
+   "date": "2026-10-12",
+   "title": "Preparing for the Radiance Pre-Rift",
+   "url": "https://playriftbound.com/en-us/news/announcements/preparing-for-the-radiance-pre-rift"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "October 2026 Tournament Rules Changelog",
+   "url": "https://playriftbound.com/en-us/news/announcements/october-2026-tournament-rules-changelog"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Radiance Errata Updates",
+   "url": "https://playriftbound.com/en-us/news/announcements/radiance-errata-updates"
+  },
+  {
+   "date": "2026-10-09",
+   "title": "Core Rules: Radiance Patch Notes (Effective October 16, 2026)",
+   "url": "https://playriftbound.com/en-us/news/announcements/core-rules-radiance-patch-notes-effective-october-16-2026"
+  },
+  {
+   "date": "2026-09-25",
+   "title": "The Radiance Overview",
+   "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
+  }
+ ],
+ "checked": "2026-12-31T01:32:27+00:00",
  "events": [
   {
    "at": "2026-12-31T00:19:35+00:00",
