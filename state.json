@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T20:30:20+00:00",
+ "checked": "2026-12-31T20:36:11+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T20:30:20+00:00",
+ "events_checked": "2026-12-31T20:36:11+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1216,6 +1216,17 @@
    "url": "https://playriftbound.com/en-us/events/117871987642955570"
   },
   {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117882820132423118",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ MontasyComicsNYC",
+   "seats": 16,
+   "start": "2027-01-07T21:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117882820132423118"
+  },
+  {
    "address": "1957 86th St, Brooklyn, NY 11214, USA",
    "id": "117700771903566558",
    "joined": 2,
@@ -1689,6 +1700,17 @@
    "url": "https://playriftbound.com/en-us/events/117813540487581862"
   },
   {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117882824297580918",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ MontasyComicsNYC",
+   "seats": 16,
+   "start": "2027-01-14T21:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117882824297580918"
+  },
+  {
    "address": "801 Broadway, New York, NY 10003, USA",
    "id": "117748338260843136",
    "joined": null,
@@ -1962,6 +1984,17 @@
    "start": "2027-01-21T03:00:00Z",
    "store": "Daves Time Warp",
    "url": "https://playriftbound.com/en-us/events/117786305216208909"
+  },
+  {
+   "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
+   "id": "117882826138469839",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ MontasyComicsNYC",
+   "seats": 16,
+   "start": "2027-01-21T21:00:00Z",
+   "store": "Montasy Comics NYC, Inc",
+   "url": "https://playriftbound.com/en-us/events/117882826138469839"
   },
   {
    "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
