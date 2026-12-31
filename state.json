@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T22:18:14+00:00",
+ "checked": "2026-12-31T22:24:31+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T22:18:14+00:00",
+ "events_checked": "2026-12-31T22:24:31+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -3869,7 +3869,7 @@
   {
    "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
    "id": "117573380336777511",
-   "joined": 19,
+   "joined": 20,
    "kind": "PRE_RIFT",
    "name": "Cards Corner Legacy Pre-Rift",
    "seats": 32,
