@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:26:18+00:00",
+ "checked": "2026-12-31T00:32:35+00:00",
  "events": [
   {
    "at": "2026-12-31T00:19:35+00:00",
@@ -56,6 +56,163 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
+ "info": {
+  "https://merch.riotgames.com/en-us/product/riftbound-arcane-box-set/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/2f0e070b2ea935e916cd8fa31253791a37d3a956-2560x2560.png",
+   "name": "Riftbound: League of Legends\u1d40\u1d39 Arcane Box Set",
+   "price": 69.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-kda-couture-collection/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/22ab18d64a04741aa6d917d34a21c5932f2e259b-2560x2560.png",
+   "name": "Riftbound x K/DA: Couture Collection",
+   "price": 150.0
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-lunar-revel-bundle-2026/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/f09af3a1ceb0a26083f767ce0eb9f6b3254d9752-2560x2560.png",
+   "name": "Riftbound: League of Legends\u1d40\u1d39 TCG Lunar Revel Bundle 2026 (Chinese Language Edition)",
+   "price": 39.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-booster-display/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/e026ee1a44bc86095f9afc5949c5fdb519b29c66-2560x2560.png",
+   "name": "Origins Booster Display",
+   "price": 119.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-jinx/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/dab674be124ba1ad1abcb47080d5e0b80c2e63b4-2560x2560.png",
+   "name": "Origins Champion Deck: Jinx",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-leesin/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/8489d52408008fd5a496e05f478e6230e1bf9d9b-2560x2560.png",
+   "name": "Origins Champion Deck: Lee Sin",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-origins-champion-deck-viktor/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/ac1559b5a8d962db8495c47b39df4f643ae2ce30-2560x2560.png",
+   "name": "Origins Champion Deck: Viktor",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/a2ca8f9bc247fc5435432e9a97c4efc5b79020c4-2560x2560.png",
+   "name": "Proving Grounds",
+   "price": 39.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-radiance-booster-display/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/e154a63d230f3a60df89f6da867fa6adbe6585b7-2560x2560.png",
+   "name": "Radiance Booster Display",
+   "price": 119.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-radiance-evelynn-seraphine-showdown/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/ae1927c472cb538719aa5d1c9cfe2efb3048fa90-2560x2560.png",
+   "name": "Radiance Evelynn vs Seraphine Showdown Deck",
+   "price": 34.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-booster-display/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/22aabf7f3ab0081cf42f6b4ebc4af4c5c92437f9-2560x2560.png",
+   "name": "Spiritforged Booster Display",
+   "price": 119.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-champion-deck-fiora/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/8946d8deafde14849058e606fc4081d7a4072b3d-2560x2560.png",
+   "name": "Spiritforged Champion Deck: Fiora",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-spiritforged-champion-deck-rumble/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/75af36199944858983375cc0f7004031b908ab3a-2560x2560.png",
+   "name": "Spiritforged Champion Deck: Rumble",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-t1-2025-worlds-player-bundle/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/00d22f8dc82269bca968ddd72802b0ba3e2d03c6-2560x2560.png",
+   "name": "Riftbound x T1 2025 Worlds Champion Player Bundle",
+   "price": 69.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-t1-2025-worlds-signature-edition/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/2bf18d151699274b1573635b24e205526d1258d1-2560x2560.png",
+   "name": "Riftbound x T1 2025 Worlds Champion Signature Edition",
+   "price": 360.0
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-booster-display/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/46c776a96cc14227a260d24489f10b4090cd2cd9-2560x2560.png",
+   "name": "Unleashed Booster Display",
+   "price": 119.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vex/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/35f6b3bdcb2e32e992d7ab4c2ded794365d452fe-2560x2560.png",
+   "name": "Unleashed Champion Deck: Vex",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-champion-deck-vi/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/4ef7e906ffaaaf412a9bc67019b8bd3a9fb4889b-2560x2560.png",
+   "name": "Unleashed Champion Deck: Vi",
+   "price": 19.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-playmat/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/611a609524af50195cc63d4c8852287336f6f722-2560x2560.png",
+   "name": "LeBlanc, Deceiver Playmat",
+   "price": 27.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-leblanc-sleeves/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/24db0420b6bab6269ca32311e0996caf817aff0d-2560x2560.png",
+   "name": "LeBlanc, Deceiver Art Sleeves",
+   "price": 16.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-playmat/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/ba64bf298db70211254a58105d01ecd4dc7aa27a-2560x2560.png",
+   "name": "Master Yi, Wuju Master Playmat",
+   "price": 27.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-master-yi-sleeves/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/773fa29caee18c5febd79ea0a40022598510770f-2560x2560.png",
+   "name": "Master Yi, Wuju Master Art Sleeves",
+   "price": 16.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-playmat/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/69fea8ab10472dace47cd56b7ac1840d76fbe11e-2560x2560.png",
+   "name": "Poppy, Keeper of the Hammer Playmat",
+   "price": 27.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-poppy-sleeves/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/6d8a10db334b65427280643d1b525db0f14ee1f6-2560x2560.png",
+   "name": "Poppy, Keeper of the Hammer Art Sleeves",
+   "price": 16.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vault/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/8319a8f2dd0e29968b62918eb91cbbec5186b016-2560x2560.png",
+   "name": "Unleashed Vault",
+   "price": 34.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-playmat/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/d7c37171dca1a3ea29bbbb63afe3eccbb68ce30b-2560x2560.png",
+   "name": "Vi, Piltover Enforcer Playmat",
+   "price": 27.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-unleashed-vi-sleeves/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/b4576d31586d3fb850f6e330c3ce41bba555ebff-2560x2560.png",
+   "name": "Vi, Piltover Enforcer Art Sleeves",
+   "price": 16.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-booster-display/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/3102667c372acb3a074f2ca9c2fdbc1caeaef923-2560x2560.png",
+   "name": "Vendetta Booster Display",
+   "price": 119.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-vendetta-zed-shen-showdown/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/e8238ddeff8f44a3164a3155712307fad4d9f7fb-2560x2560.png",
+   "name": "Vendetta Zed vs Shen Showdown Deck",
+   "price": 34.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-worlds-2026-edition/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/8b1da37ccc1a248a7500e790600eed16ce208a16-2560x2560.png",
+   "name": "Riftbound x Worlds 2026 Edition",
+   "price": 79.99
+  },
+  "https://merch.riotgames.com/en-us/product/riftbound-worlds-bundle-2025/": {
+   "image": "https://cdn.sanity.io/images/dsfx7636/consumer_products_live/e67cae02bd6312c1e9a4b3a0eb9e70dbd3dbcd0e-2560x2560.png",
+   "name": "Riftbound Worlds Bundle 2025",
+   "price": 99.99
+  }
+ },
  "listing": true,
  "news": [
   "https://playriftbound.com/en-us/news/announcements/2026-creator-activations",
