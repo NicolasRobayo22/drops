@@ -1,5 +1,6 @@
 """Riftbound drop watcher. Sends phone alerts through ntfy. Standard library only."""
 import json, os, re, sys, time, datetime as dt, urllib.request
+from html import unescape
 
 SITEMAP = "https://merch.riotgames.com/sitemap.xml"
 NEWS = "https://playriftbound.com/en-us/news/announcements/"
@@ -72,7 +73,7 @@ def discover():
 def news_urls():
     html = fetch(NEWS)
     slugs = re.findall(r"/en-us/news/announcements/([a-z0-9][a-z0-9-]+)", html)
-    return {NEWS + s for s in slugs}
+    return list(dict.fromkeys(NEWS + s for s in slugs))  # page order
 
 # Riot embeds the main product as "product":{"name":...,"availability":"inStock"}
 # (quotes are backslash-escaped in the page). Menus and related items use other shapes.
@@ -107,6 +108,29 @@ def details(html, url):
         out["price"] = float(price.group(1))
     return out
 
+def article(url):
+    """Headline and, when the page states one, the publish date."""
+    page = fetch(url)
+    out = {"url": url, "title": name(url), "date": ""}
+    title = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', page)
+    if title:
+        out["title"] = unescape(title.group(1)).split(" | ")[0].strip()
+    date = re.search(r'(?:"datePublished"\s*:\s*"|"publishedAt\\?"\s*:\s*\\?"|article:published_time"\s+content="|<time[^>]+datetime=")(\d{4}-\d\d-\d\d)', page)
+    if date:
+        out["date"] = date.group(1)
+    return out
+
+def latest(listed, cache):
+    """Newest articles for the app. Each page is read once, then remembered."""
+    for u in listed[:12]:
+        if u not in cache:
+            try:
+                cache[u] = article(u)
+            except (OSError, ValueError) as e:
+                print("article failed:", u, e)
+    items = [cache[u] for u in listed[:12] if u in cache]
+    return sorted(items, key=lambda a: a["date"], reverse=True) if all(a["date"] for a in items) else items
+
 def name(url):
     return url.rstrip("/").split("/")[-1].replace("-", " ").title()
 
@@ -124,13 +148,16 @@ def main():
     problems = []
 
     try:
-        urls = news_urls()
+        listed = news_urls()
+        urls = set(listed)
         if not urls:
             raise ValueError("no articles found")
         if "news" in state:
             for u in sorted(urls - set(state["news"])):
                 alert("New Riftbound announcement", name(u), u)
         state["news"] = sorted(urls | set(state.get("news", [])))
+        state["articles"] = latest(listed, state.setdefault("article_info", {}))
+        print("news:", [(a["date"], a["title"]) for a in state["articles"]])
     except (OSError, ValueError) as e:
         problems.append(f"Riot news: {e}")
 

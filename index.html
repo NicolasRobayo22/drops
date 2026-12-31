@@ -34,6 +34,10 @@ input{background:var(--bg);color:var(--text);border:1px solid #55617A}
 .star{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#0A0F1Ce6;color:var(--dim);font-size:22px;line-height:1}
 .star[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
 .chips{flex-wrap:wrap}
+.event{flex-direction:row;gap:14px;align-items:center}
+.day{min-width:52px;text-align:center;background:var(--bg);border-radius:12px;padding:8px 0;font-size:12px;color:var(--dim)}
+.day b{display:block;font-size:22px;color:var(--text)}
+.section{margin-top:10px;font-size:20px}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
 select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px system-ui;padding:0 10px;width:100%}
@@ -50,7 +54,7 @@ html,body{overscroll-behavior-y:contain}
 </style></head><body>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
 <main id="app"></main>
-<nav><button data-v="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>Alerts</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Sources</button></nav>
+<nav><button data-v="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16V11a6 6 0 1 0-12 0v5l-2 2h16zM10 21h4"/></svg>Alerts</button><button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</button><button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>News</button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>Sources</button></nav>
 <script>
 const app=document.getElementById('app');
 let data=null,error='',view='alerts';
@@ -150,12 +154,28 @@ function shop(){
   <div class="chips" id="chips">${chips()}</div><div id="results">${results()}</div>`;
 }
 function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
-function ics(i){
-  const w=windows()[i],f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
-  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//drop-alerts//EN','BEGIN:VEVENT','UID:drop-'+f(utc(w[1])),'DTSTAMP:'+f(new Date()),
-  'DTSTART:'+f(utc(w[1])),'DTEND:'+f(new Date(+utc(w[1])+18e5)),'SUMMARY:Sign-up opens: '+w[0],'URL:'+w[3],
-  'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Riftbound drop','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(t);
+const DATES=[["2027-01-06T17:00", "2027-01-06T17:30", "Legacy drawing sign-up opens", "One display per person, North America and Europe", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-08T14:00", "2027-01-08T17:00", "Last hours to enter the Legacy drawing", "Sign-up closes at the end of this event", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-11T17:00", "2027-01-11T17:30", "Legacy drawing picks start", "Check your email. You get 24 hours to buy", "https://playriftbound.com/en-us/news/announcements/january-merch-store-update"], ["2027-01-22", "2027-01-28", "Legacy Pre-Rift", "At local game stores", "https://playriftbound.com/en-us/news/announcements/"], ["2027-01-29", "2027-01-29", "Legacy release", "Set 6 goes on sale", "https://playriftbound.com/en-us/news/announcements/"], ["2027-04-30", "2027-04-30", "The Reckoning release", "Set 7 goes on sale", "https://playriftbound.com/en-us/news/announcements/"]];
+const local=d=>new Date(d.includes('T')?d+'Z':d+'T00:00');
+const ends=d=>new Date(d.includes('T')?d+'Z':d+'T23:59:59');
+const short=d=>local(d).toLocaleDateString([], {month:'short',day:'numeric'});
+let more=false;
+function news(){
+  const list=data?.articles||[];
+  if(!list.length) return '<p>News shows here after the watcher next runs.</p>';
+  return list.map(n=>card(n.date?local(n.date).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'',n.title,'Read on Riot\'s site',n.url)).join('');
+}
+function calendar(){
+  let month='';
+  const rows=DATES.filter(e=>ends(e[1])>new Date()).slice(0,more?99:3).map(([a,b,name,note,url])=>{
+    const d=local(a),m=d.toLocaleDateString([], {month:'long',year:'numeric'}),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
+    const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
+    const soon=days<0?'Happening now':days===0?'Today':days===1?'Tomorrow':`In ${days} days`;
+    const time=a.includes('T')?d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):(a===b?'All day':'Through '+short(b));
+    return head+`<a class="card event" href="${safe(url)}"><div class="day"><b>${d.getDate()}</b>${esc(d.toLocaleDateString([], {weekday:'short'}))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`;
+  }).join('');
+  const total=DATES.filter(e=>ends(e[1])>new Date()).length;
+  const toggle=total>3?`<button class="clear" data-more="1">${more?'Show fewer dates':`Show all ${total} dates`}</button>`:'';
+  return '<h1>News</h1><h2 class="section">Coming up</h2>'+(rows||'<p>No announced dates.</p>')+toggle+'<h2 class="section">Riftbound news</h2>'+news();
 }
 function topic(){try{return localStorage.getItem('topic')||''}catch{return ''}}
 async function test(){
@@ -173,8 +193,7 @@ function render(){
     h='<h1>Drop alerts</h1>'+hero()+(bad?status():'')+feed();
   }else if(view==='shop'){h=shop();
   }else if(view==='calendar'){
-    h='<h1>Calendar</h1>'+(windows().map((w,i)=>card('SIGN-UP WINDOW',w[0],`${when(utc(w[1]))} to ${when(utc(w[2]))}`,w[3])
-      +`<a class="btn" download="riftbound-drop.ics" href="${ics(i)}">Add to my calendar</a>`).join('')||'<p>No announced windows.</p>');
+    h=calendar();
   }else{
     h='<h1>Sources</h1>'+status()+card('WATCHED','Riot Merch Store','New products and restocks','https://merch.riotgames.com')
       +card('WATCHED','Riftbound news','New announcements','https://playriftbound.com/en-us/news/announcements/')
@@ -192,7 +211,7 @@ async function load(){
   if(!['topic','search'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.clear){pick=fresh();query='';render()}});
+app.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
 app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
 app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
 try{view=sessionStorage.getItem('view')||view;sessionStorage.removeItem('view')}catch{}
