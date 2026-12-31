@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T19:12:10+00:00",
+ "checked": "2026-12-31T19:18:10+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T19:12:10+00:00",
+ "events_checked": "2026-12-31T19:18:10+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1440,7 +1440,7 @@
    "id": "117876559697158360",
    "joined": null,
    "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 5:00pm at Niu Gaming!",
+   "name": "Nexus Night @ 5:00pm at Niu Gaming on 1/09/27",
    "seats": 16,
    "start": "2027-01-09T22:00:00Z",
    "store": "Niu Gaming By Niu Shop",
@@ -3836,7 +3836,7 @@
   {
    "address": "199-02 32nd Ave, Flushing, NY 11358, USA",
    "id": "117573380336777511",
-   "joined": 18,
+   "joined": 19,
    "kind": "PRE_RIFT",
    "name": "Cards Corner Legacy Pre-Rift",
    "seats": 32,
