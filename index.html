@@ -72,6 +72,9 @@ a.card{-webkit-touch-callout:none}
 nav button{position:relative}
 nav i{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#D93A3A;color:#fff;font:700 11px/18px system-ui;font-style:normal}
 .evt{padding-right:60px}
+#glist{display:flex;flex-direction:column;gap:10px}
+.like{color:var(--gold)}
+#gsearch{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:16px system-ui;padding:0 14px}
 </style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 192 192"><path d="M96 34l54 62-54 62-54-62z" fill="#E8B84A"/><circle cx="96" cy="96" r="16" fill="#0E1320"/></svg><b>Drop alerts</b><span>RIFTBOUND</span></div>
 <div id="ptr" role="status" aria-label="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="7" opacity="0.125" transform="rotate(0 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.25" transform="rotate(45 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.375" transform="rotate(90 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.5" transform="rotate(135 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.625" transform="rotate(180 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.75" transform="rotate(225 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="0.875" transform="rotate(270 12 12)"/><line x1="12" y1="3" x2="12" y2="7" opacity="1.0" transform="rotate(315 12 12)"/></svg></div>
@@ -83,7 +86,12 @@ const app=document.getElementById('app');
 let data=null,error='',view='alerts',openRow=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safe=u=>/^https:\/\//.test(u)?esc(u):'#';
-const when=d=>new Date(d).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+// Times follow the phone unless a time zone is chosen in settings
+let tz='';
+try{tz=localStorage.getItem('tz')||'';if(tz)new Intl.DateTimeFormat([], {timeZone:tz})}catch{tz=''}
+const z=o=>tz?{...o,timeZone:tz}:o;
+const ymd=d=>d.toLocaleDateString('en-CA',z({year:'numeric',month:'2-digit',day:'2-digit'}));
+const when=d=>new Date(d).toLocaleString([], z({month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
 const utc=s=>new Date(s+'Z');
 const card=(tag,title,text,url)=>`<${url?'a href="'+safe(url)+'"':'div'} class="card">${tag?'<span class="tag">'+esc(tag)+'</span>':''}<h2>${esc(title)}</h2><p>${esc(text)}</p></${url?'a':'div'}>`;
 function windows(){return (data?.windows||[]).filter(w=>utc(w[2])>new Date())}
@@ -119,10 +127,10 @@ function feed(){
   let last='';
   return ev.map(e=>{
     const d=new Date(e.at),today=new Date(),y=new Date(Date.now()-864e5);
-    const day=d.toDateString()===today.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([], {month:'long',day:'numeric'});
+    const day=ymd(d)===ymd(today)?'Today':ymd(d)===ymd(y)?'Yesterday':d.toLocaleDateString([], z({month:'long',day:'numeric'}));
     const [label,color]=kind(e.title), head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
     const text=data.products?.[e.url]?title(e.url):e.body;
-    return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${isNew(e)?'● New · ':''}${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</p></a>`);
+    return head+swipe(id(e),`<a class="card" href="${safe(e.url)}"><span class="tag ${color}">${isNew(e)?'● New · ':''}${label}</span><h2>${esc(text)}</h2><p>${esc(d.toLocaleTimeString([], z({hour:'numeric',minute:'2-digit'})))}</p></a>`);
   }).join('')+restore('a:');
 }
 let seen=0;
@@ -203,7 +211,7 @@ function shop(){
 function refresh(){document.getElementById('chips').innerHTML=chips();document.getElementById('results').innerHTML=results()}
 const local=d=>new Date(d.includes('T')?d+'Z':d+'T00:00');
 const ends=d=>new Date(d.includes('T')?d+'Z':d+'T23:59:59');
-const short=d=>local(d).toLocaleDateString([], {month:'short',day:'numeric'});
+const short=d=>local(d).toLocaleDateString([], d.includes('T')?z({month:'short',day:'numeric'}):{month:'short',day:'numeric'});
 let more=false;
 function news(){
   const list=data?.articles||[];
@@ -225,15 +233,25 @@ function calendar(){
   let month='';
   const upcoming=dates().filter(e=>ends(e[1])>new Date()&&kept('n:'+e[0]+e[2]));
   const rows=upcoming.slice(0,more?99:3).map(([a,b,name,note,url])=>{
-    const d=local(a),m=d.toLocaleDateString([], {month:'long',year:'numeric'}),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
-    const days=Math.round((new Date(d).setHours(0,0,0,0)-new Date().setHours(0,0,0,0))/864e5);
+    const d=local(a),f=o=>a.includes('T')?z(o):o;
+    const m=d.toLocaleDateString([], f({month:'long',year:'numeric'})),head=m!==month?`<h3>${esc(m)}</h3>`:''; month=m;
+    const days=Math.round((Date.parse(a.includes('T')?ymd(d):a)-Date.parse(ymd(new Date())))/864e5);
     const soon=days<0?'Happening now':days===0?'Today':days===1?'Tomorrow':`In ${days} days`;
-    const time=a.includes('T')?d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):(a===b?'All day':'Through '+short(b));
-    return head+swipe('n:'+a+name,`<a class="card event" href="${safe(url)}"><div class="day"><b>${d.getDate()}</b>${esc(d.toLocaleDateString([], {weekday:'short'}))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`);
+    const time=a.includes('T')?d.toLocaleTimeString([], z({hour:'numeric',minute:'2-digit'})):(a===b?'All day':'Through '+short(b));
+    return head+swipe('n:'+a+name,`<a class="card event" href="${safe(url)}"><div class="day"><b>${esc(d.toLocaleDateString([], f({day:'numeric'})))}</b>${esc(d.toLocaleDateString([], f({weekday:'short'})))}</div><div><span class="tag">${soon}</span><h2>${esc(name)}</h2><p>${esc(time)} · ${esc(note)}</p></div></a>`);
   }).join('');
   const total=upcoming.length;
   const toggle=total>3?`<button class="clear" data-more="1">${more?'Show fewer dates':`Show all ${total} dates`}</button>`:'';
   return '<h1>News</h1><h2 class="section">Coming up</h2>'+(rows||'<p>No dates yet. They show after the watcher next runs.</p>')+toggle+'<h2 class="section">Riftbound news</h2>'+news()+restore('n:');
+}
+const ZONES=[['America/New_York','New York (Eastern)'],['America/Chicago','Chicago (Central)'],['America/Denver','Denver (Mountain)'],['America/Phoenix','Phoenix'],['America/Los_Angeles','Los Angeles (Pacific)'],['America/Anchorage','Alaska'],['Pacific/Honolulu','Hawaii'],['America/Bogota','Bogotá'],['America/Mexico_City','Mexico City'],['America/Sao_Paulo','São Paulo'],['Europe/London','London'],['Europe/Madrid','Madrid / Paris'],['Asia/Tokyo','Tokyo'],['Australia/Sydney','Sydney']];
+function zoneCard(){
+  const opt=(v,n)=>`<option value="${v}"${tz===v?' selected':''}>${esc(n)}</option>`;
+  let all=[];try{all=Intl.supportedValuesOf('timeZone')}catch{}
+  return '<div class="card"><label for="tz">Time zone for times in this app</label><select id="tz">'
+    +opt('','Automatic (same as this phone)')+'<optgroup label="Common">'+ZONES.map(x=>opt(x[0],x[1])).join('')+'</optgroup>'
+    +(all.length?'<optgroup label="All time zones">'+all.filter(v=>!ZONES.some(x=>x[0]===v)).map(v=>opt(v,v.replace(/_/g,' '))).join('')+'</optgroup>':'')
+    +`</select><p>Now: ${esc(new Date().toLocaleString([], z({weekday:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'})))}</p></div>`;
 }
 function topic(){try{return localStorage.getItem('topic')||''}catch{return ''}}
 async function test(){
@@ -274,7 +292,7 @@ function toggleStore(name){
 function eventCard(e,withDay){
   const d=new Date(e.start),full=e.seats&&e.joined>=e.seats,on=favs.includes(e.store);
   const seats=e.seats&&e.joined!=null?(full?'Full':`${e.joined} of ${e.seats} spots taken`):'';
-  const at=(withDay?d.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})+', ':'')+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const at=(withDay?d.toLocaleDateString([], z({weekday:'short',month:'short',day:'numeric'}))+', ':'')+d.toLocaleTimeString([], z({hour:'numeric',minute:'2-digit'}));
   return swipe('e:'+e.id,`<a class="card evt" href="${safe(e.url)}"><span class="tag ${e.kind==='LEARN_TO_PLAY'?'green':e.kind==='PRE_RIFT'?'pink':'blue'}">${esc(KINDS[e.kind]||'Event')} · ${esc(at)}</span><h2>${esc(e.name)}</h2><p>${esc(e.store)}${e.address?'<br>'+esc(e.address):''}</p>${seats?'<p class="'+(full?'pink':'green')+'">'+seats+'</p>':''}</a>`
     +(e.store?`<button class="star" data-store="${esc(e.store)}" aria-pressed="${on}" aria-label="Star ${esc(e.store)}">${on?'★':'☆'}</button>`:''));
 }
@@ -287,7 +305,7 @@ function nearList(){
   const mine=show_kind==='all'?upcoming.filter(e=>favs.includes(e.store)).slice(0,3):[];
   let last='';
   const rows=list.slice(0,limit).map(e=>{
-    const day=new Date(e.start).toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}),head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
+    const day=new Date(e.start).toLocaleDateString([], z({weekday:'long',month:'short',day:'numeric'})),head=day!==last?`<h3>${esc(day)}</h3>`:''; last=day;
     return head+eventCard(e);
   }).join('');
   const none=show_kind==='MINE'?(favs.length?'Your starred stores have nothing listed in the next 30 days.':'Tap ☆ on any event to save its store.'):'No events of this kind listed right now.';
@@ -303,9 +321,84 @@ function events(){
     +'<a class="btn" href="https://playriftbound.com/en-us/events/">Open Riot\'s event finder</a>';
 }
 const video=(id,name,by)=>`<a class="card" href="https://www.youtube.com/watch?v=${id}"><img alt="" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()"><h2>${name}</h2><p>${by}</p></a>`;
+// [term, meaning, similar in other card games]
+const TERMS=[
+['Accelerate','Pay extra when you play a unit so it enters ready.','Like paying to give a creature haste (Magic).'],
+['Action','Can be played during a showdown, even on your opponent\'s turn.','A limited kind of instant (Magic).'],
+['Ambush','Play this unit as a Reaction at a battlefield where you have units.','Flash (Magic).'],
+['Assault','Extra Might while attacking.','Challenger (Lorcana).'],
+['Backline','Takes lethal damage only after your units without Backline.','The opposite of Tank.'],
+['Banish','Remove a card to a zone that is harder to get back from than the trash.','Exile (Magic), banish (Yu-Gi-Oh!), Lost Zone (Pokémon).'],
+['Base','Your home area, where units and runes sit away from battlefields.','Like your own side of the board.'],
+['Battlefield','A location you fight over. Controlling it scores points.','Loosely like locations (Lorcana).'],
+['Buff','A counter that gives +1 Might, normally one per unit.','+1/+1 counter (Magic).'],
+['Burn','Move cards from the top of a main deck to the trash.','Mill (Magic).'],
+['Chain','Cards and abilities waiting to happen. The newest resolves first.','The stack (Magic), chain (Yu-Gi-Oh!).'],
+['Channel','Put runes from your rune deck into play, normally 2 each turn.','Like playing lands, but it happens for you (Magic).'],
+['Conquer','Take control of a battlefield and score 1 point.',''],
+['Deathknell','Something happens when this dies.','Dies trigger (Magic), Deathrattle (Hearthstone).'],
+['Deflect','Opponents pay extra Power to choose this.','Ward (Magic).'],
+['Deploy','Gear that is played straight to a battlefield.',''],
+['Disarm','When this attacks, an enemy unit there gets less Might this turn.',''],
+['Domain','A card\'s color. It limits which cards go in your deck.','Colors (Magic), types (Pokémon).'],
+['Empower','Pay a cost to switch on a card\'s Empowered effect.',''],
+['Energy','The number cost of a card. You get it by exhausting runes.','Generic mana (Magic).'],
+['Equip','Pay to attach Equipment to one of your units.','Equip (Magic), Pokémon Tools.'],
+['Exhaust','Turn a card sideways, usually to pay a cost or move.','Tap (Magic), exert (Lorcana).'],
+['Flow','Play a spell again from your trash, then banish it.','Flashback (Magic).'],
+['Ganking','Move straight from one battlefield to another.',''],
+['Gear','A card that stays in play but is not a unit.','Artifact (Magic), Item or Tool (Pokémon).'],
+['Gold','A token you use up for 1 Power.','Treasure (Magic).'],
+['Hidden','Pay 1 Power to place a card face down and use it later.','Like setting a trap (Yu-Gi-Oh!).'],
+['Hold','Control a battlefield at the start of your turn to score 1 point.',''],
+['Hunt','Gain XP when this unit conquers or holds.',''],
+['Kill','Send a unit or gear to the trash.','Destroy (Magic), Knock Out (Pokémon).'],
+['Legend','The champion who leads your deck and decides its domains.','Commander (Magic).'],
+['Legion','A bonus if you already played another card this turn.','Combo (Hearthstone).'],
+['Level','A bonus that works while you have enough XP.','Level up (Magic).'],
+['Might','A unit\'s strength, used to deal and survive damage.','Power and toughness in one number (Magic).'],
+['Mighty','A unit with 5 or more Might.',''],
+['Power','The colored part of a cost. You get it by recycling runes.','Colored mana (Magic).'],
+['Predict','Look at your top card and choose whether to recycle it.','Scry 1 (Magic).'],
+['Quick-Draw','Equipment you can play as a Reaction, attaching it right away.','Flash equipment (Magic).'],
+['Reaction','Can be played in response to other cards and abilities.','Instant (Magic), quick effect (Yu-Gi-Oh!).'],
+['Ready','An upright card that can be used. Also to turn one upright.','Untap (Magic), ready (Lorcana).'],
+['Recycle','Put a card on the bottom of its deck.','Putting a card on the bottom of your library (Magic).'],
+['Repeat','Pay an extra cost to do the spell\'s effect again.','Like kicker (Magic).'],
+['Rune','A resource card from your rune deck.','Lands (Magic), Energy cards (Pokémon).'],
+['Shield','Extra Might while defending.',''],
+['Show Off','Show a matching card as you play this to get more from it.',''],
+['Showdown','A window to play cards when units contest a battlefield.','The combat step (Magic).'],
+['Stun','The unit deals no combat damage this turn.',''],
+['Tank','Must take lethal damage before your other units.','Bodyguard (Lorcana), Taunt (Hearthstone).'],
+['Temporary','Dies at the start of your next turn, before scoring.','Ephemeral (Legends of Runeterra).'],
+['Trash','Where used and killed cards go.','Graveyard (Magic, Yu-Gi-Oh!), discard pile (Pokémon).'],
+['Unique','Only one copy of this card name per deck.','Singleton.'],
+['Unit','A card that moves, fights and takes battlefields.','Creature (Magic), Pokémon, character (Lorcana).'],
+['Vision','When you play it, Predict.','Scry 1 on arrival (Magic).'],
+['Weaponmaster','When played, you may attach your Equipment to it for less.',''],
+['XP','Points you collect and spend during a game.','']
+];
+let learnTab='guide',word='';
+function glossary(){
+  const q=word.trim().toLowerCase();
+  // Keywords the watcher read in the official rule book are added or flagged
+  const official=data?.glossary?.keywords||{},known=new Set(TERMS.map(t=>t[0]));
+  const extra=Object.entries(official).filter(([name])=>!known.has(name))
+    .map(([name,k])=>[name,k.text||`New keyword. See rule ${k.rule} in the official Core Rules.`,'']);
+  const list=[...TERMS,...extra].filter(t=>t.join(' ').toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
+  let last='';
+  return list.map(([name,meaning,like])=>{
+    const letter=name[0],head=letter!==last?`<h3>${letter}</h3>`:''; last=letter;
+    const k=official[name],tag=k?.new?'New keyword':k?.changed?'Rule changed '+k.changed+', meaning may be out of date':'';
+    return head+`<div class="card">${tag?'<span class="tag">'+esc(tag)+'</span>':''}<h2>${esc(name)}</h2><p>${esc(meaning)}</p>${like?'<p class="like">Similar: '+esc(like)+'</p>':''}</div>`;
+  }).join('')||'<p>No word matches.</p>';
+}
 function learn(){
+  const top='<h1>Learn</h1>'+chip('l',[['guide','Guide'],['words','Glossary']],learnTab);
+  if(learnTab==='words') return top+`<input id="gsearch" type="search" aria-label="Search the glossary" placeholder="Search a word, or a Magic term like tap" value="${esc(word)}"><p>Short meanings. The card text and official rules come first.</p>${data?.glossary?`<p><a href="${safe(data.glossary.url)}">Keywords checked against the Core Rules dated ${esc(data.glossary.date)}</a></p>`:''}<div id="glist">${glossary()}</div>`;
   const rules=data?.rules||[];
-  return '<h1>Learn</h1><h2 class="section">Start here</h2>'
+  return top+'<h2 class="section">Start here</h2>'
     +video('DMXztr0OOXc','Learn to Play','The video on Riot\'s How to Play page')
     +card('The goal','First to 8 points wins','You score by taking and holding battlefields.','')
     +card('Your deck','1 Legend, 40+ cards, 12 runes, 3 battlefields','Your Legend decides which cards you can use. Runes pay for them.','')
@@ -336,7 +429,7 @@ function render(){
       +card('WATCHED','Store events and rules','Events near you and rule updates','https://playriftbound.com/en-us/events/')
       +card('WATCHED','Riftbound news','New announcements','https://playriftbound.com/en-us/news/announcements/')
       +card('NOT WATCHED HERE','Amazon, Walmart, Target, Best Buy','Set alerts on Restock Buddy','https://restockbuddy.app/brands/riftbound')
-      +`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
+      +zoneCard()+`<div class="card"><label for="topic">Your ntfy topic (saved on this phone only)</label><input id="topic" autocapitalize="off" value="${esc(topic())}"><button class="btn" onclick="test()">Send a test alert</button><p id="out">Tests your phone's notifications, not the watcher.</p></div>`;
   }
   app.innerHTML=h;
   badge();
@@ -345,18 +438,25 @@ function render(){
 }
 async function load(){
   const owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
-  const url=location.hostname.endsWith('.github.io')?`https://raw.githubusercontent.com/${owner}/${repo}/main/state.json`:'state.json';
-  try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!d.checked)throw 0;data=d;error=''}
-  catch{error='Run the watcher once, then reopen this app.'}
-  if(!['topic','search'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
+  // GitHub's API shows a new check within about a minute; the raw file link can lag by several
+  const t='?t='+Date.now(),sources=location.hostname.endsWith('.github.io')?[
+    [`https://api.github.com/repos/${owner}/${repo}/contents/state.json?ref=main`,{Accept:'application/vnd.github.raw+json'}],
+    [`https://raw.githubusercontent.com/${owner}/${repo}/main/state.json${t}`,{}]]:[['state.json'+t,{}]];
+  let ok=false;
+  for(const [url,headers] of sources){
+    try{const r=await fetch(url,{cache:'no-store',headers});if(!r.ok)throw 0;const d=await r.json();if(!d.checked)throw 0;
+      if(!data||d.checked>=data.checked)data=d;ok=true;break}catch{}
+  }
+  error=ok?'':'Run the watcher once, then reopen this app.';
+  if(!['topic','search','gsearch'].includes(document.activeElement?.id)&&document.activeElement?.tagName!=='SELECT')render();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(view==='alerts'&&b.dataset.v!=='alerts')markSeen();view=b.dataset.v;render();scrollTo(0,0)});
 document.getElementById('gear').onclick=()=>{if(view==='alerts')markSeen();view='sources';render();scrollTo(0,0)};
 app.addEventListener('click',e=>{if(e.target.closest('[data-filters]')){panel=!panel;render();return}const go=e.target.closest('[data-go]');if(go){view='events';show_kind=go.dataset.go;limit=20;render();scrollTo(0,0);return}
-const d=e.target.dataset||{};if(d.k){show_kind=d.k;limit=20;render()}if(d.w){where=d.w;render()}if(d.r){region=d.r;render()}
+const d=e.target.dataset||{};if(d.k){show_kind=d.k;limit=20;render()}if(d.w){where=d.w;render()}if(d.l){learnTab=d.l;render();scrollTo(0,0)}if(d.r){region=d.r;render()}
 if(d.restore){gone=gone.filter(k=>!k.startsWith(d.restore));saveGone();render()}if(d.next){limit+=20;render()}if(d.store){toggleStore(d.store);render()}if(d.f){filter=d.f;refresh()}if(d.star){toggle(d.star);refresh()}if(d.more){more=!more;render()}if(d.clear){pick=fresh();query='';render()}});
-app.addEventListener('change',e=>{const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
-app.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
+app.addEventListener('change',e=>{if(e.target.id==='tz'){tz=e.target.value;try{localStorage.setItem('tz',tz)}catch{}render();return}const k=e.target.dataset?.pick;if(k){pick[k]=e.target.value;if(filter==='in'&&(k==='type'||k==='set')&&pick[k])filter='all';refresh()}});
+app.addEventListener('input',e=>{if(e.target.id==='gsearch'){word=e.target.value;document.getElementById('glist').innerHTML=glossary()}if(e.target.id==='search'){query=e.target.value;if(query&&filter==='in')filter='all';refresh()}});
 const splash=document.getElementById('splash');
 const unsplash=()=>{splash.classList.add('gone');setTimeout(()=>splash.remove(),450)};
 let reloaded=false;

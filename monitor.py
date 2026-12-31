@@ -1,5 +1,5 @@
 """Riftbound drop watcher. Sends phone alerts through ntfy. Standard library only."""
-import json, os, re, sys, time, datetime as dt, urllib.request, urllib.error
+import hashlib, io, json, os, re, subprocess, sys, tempfile, time, unicodedata, datetime as dt, urllib.request, urllib.error
 from html import unescape
 
 SITEMAP = "https://merch.riotgames.com/sitemap.xml"
@@ -411,6 +411,71 @@ def coming(state, listed, now):
                    for n, options in merged.items() for (start, end), u in options.items() if end >= today),
                   key=lambda x: (x["start"], x["name"]))
 
+HUB = "https://playriftbound.com/en-us/rules-hub/"
+
+def pdf_text(url):
+    """Text of a PDF. The reader library is installed only when a new rule book appears."""
+    try:
+        import pypdf
+    except ImportError:
+        folder = tempfile.mkdtemp()
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages",
+                        "--target", folder, "pypdf==6.21.4"], check=True, timeout=180)
+        sys.path.insert(0, folder)
+        import pypdf
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (personal drop alert)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        reader = pypdf.PdfReader(io.BytesIO(r.read()))
+    return " ".join(page.extract_text() or "" for page in reader.pages)
+
+def keywords(text):
+    """Keyword name -> rule number, fingerprint of its rules, and a short official excerpt."""
+    text = " ".join(unicodedata.normalize("NFKC", text).split())
+    heads = list(re.finditer(r"\b(8\d\d)\.1\. ?([A-Z][A-Za-z'’-]*(?: [A-Z][A-Za-z'’-]*)?) is (?:an? )", text))
+    found = {}
+    for i, m in enumerate(heads):
+        body = text[m.start():heads[i + 1].start() if i + 1 < len(heads) else m.start() + 3000]
+        body = re.split(r"\b%d\. " % (int(m[1]) + 1), body)[0]
+        # Rule numbers are removed so that renumbering alone does not count as a change
+        plain = re.sub(r"\b\d{3}(?:\.\w+)*\.?", "", body)
+        short = re.search(r"(?:[Ff]unctionally short for|is short for)[^.]{0,200}\.", body)
+        found[m[2]] = {"rule": int(m[1]), "hash": hashlib.sha1("".join(plain.split()).encode()).hexdigest()[:12],
+                       "text": short[0] if short else ""}
+    return found
+
+def glossary(state):
+    links = sorted(set(re.findall(r"https://cmsassets\.rgpub\.io/sanity/files/[\w./-]+?\.pdf", fetch(HUB))))
+    if not links:
+        raise ValueError("no rule book link on the Rules Hub")
+    old = state.get("glossary", {})
+    if old.get("links") == links:
+        return
+    for url in links:
+        text = pdf_text(url)
+        if "Core Rules" in text[:500]:
+            break
+    else:
+        raise ValueError("Core Rules PDF not found")
+    found = keywords(text)
+    if len(found) < 20:
+        raise ValueError(f"only {len(found)} keywords could be read")
+    stamp = re.search(r"Last Updated: ?(\d{4}-\d\d-\d\d)", text[:1000], re.I)
+    date = stamp[1] if stamp else dt.date.today().isoformat()
+    before = old.get("keywords")
+    if before:
+        for word, info in found.items():
+            was = before.get(word)
+            if was is None:
+                info["new"] = date
+                alert("Riftbound rules update: new keyword", word, url, "default")
+            elif was["hash"] != info["hash"]:
+                info["changed"] = date
+                alert("Riftbound rules update: keyword changed", word, url, "default")
+            else:
+                info.update({k: was[k] for k in ("new", "changed") if k in was})
+    state["glossary"] = {"links": links, "url": url, "date": date, "keywords": found}
+    print("glossary:", len(found), "keywords, rules dated", date, ":", ", ".join(found))
+
 def main():
     EVENTS.clear()
     try:
@@ -469,6 +534,11 @@ def main():
         print("rules:", [(a["date"], a["title"]) for a in state["rules"]])
     except (OSError, ValueError) as e:
         problems.append(f"Riot rules: {e}")
+
+    try:
+        glossary(state)
+    except Exception as e:  # a problem with the rule book must not stop the other checks
+        problems.append(f"Riot glossary: {e}")
 
     try:
         big = official(state, listed, now)
