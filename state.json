@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2026-12-31T23:48:09+00:00",
+ "checked": "2026-12-31T23:54:10+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2026-12-31T23:48:09+00:00",
+ "events_checked": "2026-12-31T23:54:10+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -774,6 +774,17 @@
    "start": "2027-01-01T00:00:00Z",
    "store": "Cards Corner",
    "url": "https://playriftbound.com/en-us/events/117707648882151862"
+  },
+  {
+   "address": "801 Broadway, New York, NY 10003, USA",
+   "id": "117883615233486678",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus Night @ Hex USQ",
+   "seats": 40,
+   "start": "2027-01-01T00:15:00Z",
+   "store": "Hex & Company USQ",
+   "url": "https://playriftbound.com/en-us/events/117883615233486678"
   },
   {
    "address": "1012 Grand Street FL3 FL2, Hoboken, NJ 07030, USA",
@@ -3891,7 +3902,7 @@
   {
    "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
    "id": "117769358032371393",
-   "joined": 2,
+   "joined": 3,
    "kind": "NEXUS_NIGHT",
    "name": "Lumius Friday Nexus Night",
    "seats": 16,
