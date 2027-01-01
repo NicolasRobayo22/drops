@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T20:00:22+00:00",
+ "checked": "2027-01-01T20:06:12+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T20:00:22+00:00",
+ "events_checked": "2027-01-01T20:06:12+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -899,7 +899,7 @@
   {
    "address": "41-11 Haight St, Flushing, NY 11355, USA",
    "id": "117884250524598712",
-   "joined": null,
+   "joined": 1,
    "kind": "NEXUS_NIGHT",
    "name": "Saturday Nexus night at Project TCG",
    "seats": 32,
