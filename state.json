@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T03:36:23+00:00",
+ "checked": "2027-01-01T03:42:09+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T03:36:23+00:00",
+ "events_checked": "2027-01-01T03:42:09+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1537,7 +1537,7 @@
   {
    "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
    "id": "117158013965243060",
-   "joined": 16,
+   "joined": 17,
    "kind": "SUMMONER_SKIRMISH",
    "name": "League of Legends : Radiance Summoner Skirmish 2",
    "seats": 36,
