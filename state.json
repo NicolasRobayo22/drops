@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T16:24:32+00:00",
+ "checked": "2027-01-01T16:30:19+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T16:24:32+00:00",
+ "events_checked": "2027-01-01T16:30:19+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1350,7 +1350,7 @@
   {
    "address": "471 5th Ave, Brooklyn, NY 11215, USA",
    "id": "117831126868395190",
-   "joined": 1,
+   "joined": 2,
    "kind": "NEXUS_NIGHT",
    "name": "NEXUS NIGHT",
    "seats": 32,
@@ -3275,7 +3275,7 @@
   {
    "address": "185 Broadway, Bayonne, NJ 07002, USA",
    "id": "117594112737148953",
-   "joined": 3,
+   "joined": 4,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre Rift at Mom and Pop Shop Collectibles",
    "seats": 18,
