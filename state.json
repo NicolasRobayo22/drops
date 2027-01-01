@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T03:00:23+00:00",
+ "checked": "2027-01-01T03:06:09+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T03:00:23+00:00",
+ "events_checked": "2027-01-01T03:06:09+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1405,7 +1405,7 @@
   {
    "address": "200 W 41st St, New York, NY 10036, USA",
    "id": "117130496505121230",
-   "joined": 24,
+   "joined": 25,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Summoner's Skirmish (January) @ Nxt Legaci Gaming",
    "seats": 32,
