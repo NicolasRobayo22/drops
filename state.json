@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T22:57:08+00:00",
+ "checked": "2027-01-01T23:00:19+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T22:57:08+00:00",
+ "events_checked": "2027-01-01T23:00:19+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -753,17 +753,6 @@
  ],
  "listing": true,
  "local_events": [
-  {
-   "address": "1012 Grand Street FL3 FL2, Hoboken, NJ 07030, USA",
-   "id": "117751232366996598",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night at Play! Hoboken",
-   "seats": 16,
-   "start": "2027-01-01T23:00:00Z",
-   "store": "Play! Hoboken",
-   "url": "https://playriftbound.com/en-us/events/117751232366996598"
-  },
   {
    "address": "37-20 Prince St, Flushing, NY 11354, USA",
    "id": "117730939188303775",
@@ -4052,6 +4041,17 @@
    "start": "2027-01-30T00:30:00Z",
    "store": "The Collector Cubby",
    "url": "https://playriftbound.com/en-us/events/117561266714335776"
+  },
+  {
+   "address": "297 Griffith St, Jersey City, NJ 07307, USA",
+   "id": "117714116531616174",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Riftbound Constructed Nexus Night (8 PM)",
+   "seats": 12,
+   "start": "2027-01-30T01:00:00Z",
+   "store": "It's A Trap",
+   "url": "https://playriftbound.com/en-us/events/117714116531616174"
   }
  ],
  "news": [
