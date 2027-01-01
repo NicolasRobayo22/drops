@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T15:24:09+00:00",
+ "checked": "2027-01-01T15:30:17+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T15:24:09+00:00",
+ "events_checked": "2027-01-01T15:30:17+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -2857,7 +2857,7 @@
   {
    "address": "60-73 Myrtle Ave 1St Floor, Ridgewood, NY 11385, USA",
    "id": "117645047133984061",
-   "joined": 17,
+   "joined": 18,
    "kind": "PRE_RIFT",
    "name": "GameDay's Pre-Rift: Legacy Sealed \u2014 1/23",
    "seats": 36,
