@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T02:30:35+00:00",
+ "checked": "2027-01-01T02:36:09+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T02:30:35+00:00",
+ "events_checked": "2027-01-01T02:36:09+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -897,6 +897,17 @@
    "url": "https://playriftbound.com/en-us/events/117765076288946800"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884250524598712",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-03T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884250524598712"
+  },
+  {
    "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
    "id": "117878998832162884",
    "joined": null,
@@ -1172,6 +1183,17 @@
    "url": "https://playriftbound.com/en-us/events/117871987642955570"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884238474790996",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-07T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884238474790996"
+  },
+  {
    "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
    "id": "117882820132423118",
    "joined": null,
@@ -1225,6 +1247,17 @@
    "start": "2027-01-08T00:00:00Z",
    "store": "Cards Corner",
    "url": "https://playriftbound.com/en-us/events/117865603951677761"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884243343477717",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-08T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884243343477717"
   },
   {
    "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
@@ -1423,6 +1456,17 @@
    "start": "2027-01-09T23:30:00Z",
    "store": "HOLOSQ LLC",
    "url": "https://playriftbound.com/en-us/events/117765080713801334"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884251976910946",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-10T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884251976910946"
   },
   {
    "address": "471 5th Ave, Brooklyn, NY 11215, USA",
@@ -1656,6 +1700,17 @@
    "url": "https://playriftbound.com/en-us/events/117813540487581862"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884239854748066",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-14T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884239854748066"
+  },
+  {
    "address": "431 5th Ave 2nd floor, New York, NY 10016, USA",
    "id": "117882824297580918",
    "joined": null,
@@ -1676,6 +1731,17 @@
    "start": "2027-01-15T00:00:00Z",
    "store": "Hex & Company USQ",
    "url": "https://playriftbound.com/en-us/events/117748338260843136"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884245026097247",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-15T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884245026097247"
   },
   {
    "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
@@ -1797,6 +1863,17 @@
    "start": "2027-01-16T22:00:00Z",
    "store": "Niu Gaming By Niu Shop",
    "url": "https://playriftbound.com/en-us/events/117876581743468882"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884253621235969",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-17T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884253621235969"
   },
   {
    "address": "35 S Van Brunt St, Englewood, NJ 07631, USA",
@@ -1931,6 +2008,17 @@
    "url": "https://playriftbound.com/en-us/events/117813545987447533"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884241174311128",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-21T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884241174311128"
+  },
+  {
    "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
    "id": "117786305216208909",
    "joined": null,
@@ -1951,6 +2039,17 @@
    "start": "2027-01-21T21:00:00Z",
    "store": "Montasy Comics NYC, Inc",
    "url": "https://playriftbound.com/en-us/events/117882826138469839"
+  },
+  {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884246343336356",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-22T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884246343336356"
   },
   {
    "address": "591 Summit Ave store 5, Jersey City, NJ 07306, USA",
@@ -3757,6 +3856,17 @@
    "url": "https://playriftbound.com/en-us/events/117718335684044570"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884242185273763",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Wednesday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-28T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884242185273763"
+  },
+  {
    "address": "555A Pompton Ave, Cedar Grove, NJ 07009, USA",
    "id": "117786306892991881",
    "joined": null,
@@ -3845,6 +3955,17 @@
    "url": "https://playriftbound.com/en-us/events/117611265649931459"
   },
   {
+   "address": "41-11 Haight St, Flushing, NY 11355, USA",
+   "id": "117884248350241006",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Thursday Nexus night at Project TCG",
+   "seats": 32,
+   "start": "2027-01-29T00:00:00Z",
+   "store": "Project TCG LLC",
+   "url": "https://playriftbound.com/en-us/events/117884248350241006"
+  },
+  {
    "address": "297 Griffith St, Jersey City, NJ 07307, USA",
    "id": "117714114365083263",
    "joined": null,
@@ -3931,28 +4052,6 @@
    "start": "2027-01-30T20:00:00Z",
    "store": "Card Quest Inc.",
    "url": "https://playriftbound.com/en-us/events/117267203477054015"
-  },
-  {
-   "address": "30 Mott St, New York, NY 10013, USA",
-   "id": "117788712569698856",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
-   "seats": 32,
-   "start": "2027-01-30T20:00:00Z",
-   "store": "Silk Road Gaming",
-   "url": "https://playriftbound.com/en-us/events/117788712569698856"
-  },
-  {
-   "address": "75 Chrystie St, New York, NY 10002, USA",
-   "id": "117876593974090935",
-   "joined": null,
-   "kind": "NEXUS_NIGHT",
-   "name": "Nexus Night @ 5:00pm at Niu Gaming on Saturday 1/30/27",
-   "seats": 16,
-   "start": "2027-01-30T22:00:00Z",
-   "store": "Niu Gaming By Niu Shop",
-   "url": "https://playriftbound.com/en-us/events/117876593974090935"
   }
  ],
  "news": [
