@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T06:24:09+00:00",
+ "checked": "2027-01-01T06:30:19+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T06:24:09+00:00",
+ "events_checked": "2027-01-01T06:30:19+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1207,7 +1207,7 @@
   {
    "address": "1957 86th St, Brooklyn, NY 11214, USA",
    "id": "117700771903566558",
-   "joined": 2,
+   "joined": 3,
    "kind": "NEXUS_NIGHT",
    "name": "FIreside Cafe Nexus Night",
    "seats": 32,
