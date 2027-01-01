@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T19:12:09+00:00",
+ "checked": "2027-01-01T19:18:12+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T19:12:09+00:00",
+ "events_checked": "2027-01-01T19:18:12+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -2252,7 +2252,7 @@
   {
    "address": "enter on 34th st SIDE of building, 766 Broadway Apt 3, Bayonne, NJ 07002, USA",
    "id": "117524831375988681",
-   "joined": 11,
+   "joined": 10,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rfit 1",
    "seats": 24,
