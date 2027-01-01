@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T03:30:22+00:00",
+ "checked": "2027-01-01T03:36:23+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T03:30:22+00:00",
+ "events_checked": "2027-01-01T03:36:23+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1306,7 +1306,7 @@
   {
    "address": "6120 18th Ave, Brooklyn, NY 11204, USA",
    "id": "117769343713794414",
-   "joined": 4,
+   "joined": 5,
    "kind": "NEXUS_NIGHT",
    "name": "Lumius Friday Nexus Night",
    "seats": 16,
@@ -1383,7 +1383,7 @@
   {
    "address": "148 Pierrepont St, Brooklyn, NY 11201, USA",
    "id": "117164880254925796",
-   "joined": 25,
+   "joined": 26,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Brooklyn Strategist Radiance Summoner Skirmish 2!",
    "seats": 32,
