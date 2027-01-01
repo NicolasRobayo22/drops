@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-01T01:30:20+00:00",
+ "checked": "2027-01-01T01:36:10+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-01T01:30:20+00:00",
+ "events_checked": "2027-01-01T01:36:10+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -2670,7 +2670,7 @@
   {
    "address": "1685 E 15th St, Brooklyn, NY 11229, USA",
    "id": "117565871923560595",
-   "joined": 3,
+   "joined": 4,
    "kind": "PRE_RIFT",
    "name": "Kings Games Legacy Pre-Rift I",
    "seats": 32,
@@ -2923,7 +2923,7 @@
   {
    "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
    "id": "117561849961240879",
-   "joined": 6,
+   "joined": 7,
    "kind": "PRE_RIFT",
    "name": "LEGACY PRE-RIFT",
    "seats": 8,
@@ -3110,7 +3110,7 @@
   {
    "address": "1685 E 15th St, Brooklyn, NY 11229, USA",
    "id": "117565874686445922",
-   "joined": 2,
+   "joined": 3,
    "kind": "PRE_RIFT",
    "name": "Kings Games Legacy Pre-Rift II",
    "seats": 22,
@@ -3253,7 +3253,7 @@
   {
    "address": "2918 Avenue R, Brooklyn, NY 11229, USA",
    "id": "117632876435661831",
-   "joined": 1,
+   "joined": 2,
    "kind": "PRE_RIFT",
    "name": "Lucky Hits Inc \u2013 Riftbound: Legacy Pre-Rift",
    "seats": 16,
