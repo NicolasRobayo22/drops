@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T01:54:10+00:00",
+ "checked": "2027-01-02T02:00:19+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T01:54:10+00:00",
+ "events_checked": "2027-01-02T02:00:19+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -753,17 +753,6 @@
  ],
  "listing": true,
  "local_events": [
-  {
-   "address": "116-30 Queens Blvd, Forest Hills, NY 11375, USA",
-   "id": "117889698726527030",
-   "joined": 4,
-   "kind": "NEXUS_NIGHT",
-   "name": "Radiance Nexus Night",
-   "seats": 24,
-   "start": "2027-01-02T02:00:00Z",
-   "store": "Surreal Creamery",
-   "url": "https://playriftbound.com/en-us/events/117889698726527030"
-  },
   {
    "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
    "id": "117068847718649133",
@@ -1515,7 +1504,7 @@
   {
    "address": "185 Broadway, Bayonne, NJ 07002, USA",
    "id": "117186012757415493",
-   "joined": 11,
+   "joined": 12,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Radiance Summoner Skirmish II",
    "seats": 16,
@@ -4052,6 +4041,17 @@
    "start": "2027-01-30T20:00:00Z",
    "store": "Card Quest Inc.",
    "url": "https://playriftbound.com/en-us/events/117267203477054015"
+  },
+  {
+   "address": "30 Mott St, New York, NY 10013, USA",
+   "id": "117788712569698856",
+   "joined": null,
+   "kind": "NEXUS_NIGHT",
+   "name": "Saturday Afternoon Nexus Night @ Silk Road Gaming",
+   "seats": 32,
+   "start": "2027-01-30T20:00:00Z",
+   "store": "Silk Road Gaming",
+   "url": "https://playriftbound.com/en-us/events/117788712569698856"
   }
  ],
  "news": [
