@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T03:18:00+00:00",
+ "checked": "2027-01-02T03:24:08+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T03:18:00+00:00",
+ "events_checked": "2027-01-02T03:24:08+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -3000,7 +3000,7 @@
   {
    "address": "1205 Avenue U, Brooklyn, NY 11229, USA",
    "id": "117561849961240879",
-   "joined": 7,
+   "joined": 8,
    "kind": "PRE_RIFT",
    "name": "LEGACY PRE-RIFT",
    "seats": 8,
@@ -3583,7 +3583,7 @@
   {
    "address": "6607 20th Ave, Brooklyn, NY 11204, USA",
    "id": "117520516922555416",
-   "joined": 6,
+   "joined": 7,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 24,
