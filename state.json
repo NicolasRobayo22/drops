@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T03:48:11+00:00",
+ "checked": "2027-01-02T03:54:10+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T03:48:11+00:00",
+ "events_checked": "2027-01-02T03:54:10+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -3418,7 +3418,7 @@
   {
    "address": "43-30 52nd St unit 1a, Woodside, NY 11377, USA",
    "id": "117566149001382634",
-   "joined": 19,
+   "joined": 20,
    "kind": "PRE_RIFT",
    "name": "CountingCards TCG Legacy Pre-Rift",
    "seats": 36,
