@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T00:42:09+00:00",
+ "checked": "2027-01-02T00:48:25+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T00:42:09+00:00",
+ "events_checked": "2027-01-02T00:48:25+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -1361,7 +1361,7 @@
   {
    "address": "148 Pierrepont St, Brooklyn, NY 11201, USA",
    "id": "117164880254925796",
-   "joined": 27,
+   "joined": 26,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Brooklyn Strategist Radiance Summoner Skirmish 2!",
    "seats": 32,
@@ -1383,7 +1383,7 @@
   {
    "address": "200 W 41st St, New York, NY 10036, USA",
    "id": "117130496505121230",
-   "joined": 26,
+   "joined": 27,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Summoner's Skirmish (January) @ Nxt Legaci Gaming",
    "seats": 32,
@@ -1515,7 +1515,7 @@
   {
    "address": "8648 18th Ave, Brooklyn, NY 11214, USA",
    "id": "117158013965243060",
-   "joined": 17,
+   "joined": 16,
    "kind": "SUMMONER_SKIRMISH",
    "name": "League of Legends : Radiance Summoner Skirmish 2",
    "seats": 36,
