@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T06:24:27+00:00",
+ "checked": "2027-01-02T06:30:16+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T06:24:27+00:00",
+ "events_checked": "2027-01-02T06:30:16+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -756,7 +756,7 @@
   {
    "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
    "id": "117068847718649133",
-   "joined": 24,
+   "joined": 26,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Radiance Skirmish",
    "seats": 26,
@@ -844,7 +844,7 @@
   {
    "address": "75 Chrystie St, New York, NY 10002, USA",
    "id": "117882415856191790",
-   "joined": null,
+   "joined": 1,
    "kind": "NEXUS_NIGHT",
    "name": "Nexus Night at Niu Gaming Saturday 5pm 01/02/27  RADIANCE!",
    "seats": 16,
