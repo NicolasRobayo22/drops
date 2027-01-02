@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T07:54:09+00:00",
+ "checked": "2027-01-02T08:00:19+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T07:54:09+00:00",
+ "events_checked": "2027-01-02T08:00:19+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -2725,7 +2725,7 @@
   {
    "address": "120 Market St, Clifton, NJ 07012, USA",
    "id": "117633760363415134",
-   "joined": 5,
+   "joined": 6,
    "kind": "PRE_RIFT",
    "name": "Legacy Pre-Rift",
    "seats": 16,
