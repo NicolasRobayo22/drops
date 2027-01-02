@@ -293,7 +293,7 @@
    "url": "https://playriftbound.com/en-us/news/announcements/the-radiance-overview"
   }
  ],
- "checked": "2027-01-02T06:18:09+00:00",
+ "checked": "2027-01-02T06:24:27+00:00",
  "coming": [
   {
    "disputed": false,
@@ -407,7 +407,7 @@
    "url": "https://merch.riotgames.com/en-us/product/riftbound-proving-grounds/"
   }
  ],
- "events_checked": "2027-01-02T06:18:09+00:00",
+ "events_checked": "2027-01-02T06:24:27+00:00",
  "glossary": {
   "date": "2026-10-09",
   "keywords": {
@@ -756,7 +756,7 @@
   {
    "address": "Ground Floor, 64-73 Dry Harbor Rd, Middle Village, NY 11379, USA",
    "id": "117068847718649133",
-   "joined": 25,
+   "joined": 24,
    "kind": "SUMMONER_SKIRMISH",
    "name": "Radiance Skirmish",
    "seats": 26,
